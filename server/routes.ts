@@ -106,40 +106,76 @@ export async function registerRoutes(
   app.get("/api/exercises", async (req, res) => {
     const visitorId = req.query.visitorId as string;
     
-    if (!visitorId) {
-      return res.json(exercises);
-    }
-
     try {
+      // Get all exercises from database + static file exercises
+      const dbExercises = await storage.getAllExercises();
+      const converted = dbExercises.map((ex: any) => ({
+        ...ex,
+        instructions: typeof ex.instructions === 'string' ? JSON.parse(ex.instructions) : ex.instructions,
+        hints: typeof ex.hints === 'string' ? JSON.parse(ex.hints) : ex.hints,
+        testCases: typeof ex.testCases === 'string' ? JSON.parse(ex.testCases) : ex.testCases,
+      }));
+      
+      // Combine with static exercises (avoid duplicates)
+      const dbIds = new Set(converted.map((e: any) => e.id));
+      const staticExercises = exercises.filter(e => !dbIds.has(e.id));
+      const allExercises = [...converted, ...staticExercises];
+      
+      if (!visitorId) {
+        return res.json(allExercises.map(e => ({ ...e, status: 'in_progress' as const })));
+      }
+
       const userProgress = await storage.getProgress(visitorId);
       const completedIds = new Set(
         userProgress.filter(p => p.completed).map(p => p.exerciseId)
       );
 
-      const exercisesWithStatus: Exercise[] = exercises.map((exercise) => {
+      const exercisesWithStatus = allExercises.map((exercise: any) => {
         if (completedIds.has(exercise.id)) {
           return { ...exercise, status: 'completed' as const };
         }
-        
         return { ...exercise, status: 'in_progress' as const };
       });
 
       res.json(exercisesWithStatus);
     } catch (error) {
       console.error("Error fetching exercises:", error);
-      res.json(exercises);
+      res.json(exercises.map(e => ({ ...e, status: 'in_progress' as const })));
     }
   });
 
   app.get("/api/exercises/:id", async (req, res) => {
     const { id } = req.params;
-    const exercise = getExerciseById(id);
     
-    if (!exercise) {
-      return res.status(404).json({ error: "Exercise not found" });
+    try {
+      // Try database first
+      const dbExercises = await storage.getAllExercises();
+      const dbEx = dbExercises.find((e: any) => e.id === id);
+      
+      if (dbEx) {
+        return res.json({
+          ...dbEx,
+          instructions: typeof dbEx.instructions === 'string' ? JSON.parse(dbEx.instructions) : dbEx.instructions,
+          hints: typeof dbEx.hints === 'string' ? JSON.parse(dbEx.hints) : dbEx.hints,
+          testCases: typeof dbEx.testCases === 'string' ? JSON.parse(dbEx.testCases) : dbEx.testCases,
+        });
+      }
+      
+      // Fallback to static
+      const exercise = getExerciseById(id);
+      if (exercise) {
+        return res.json(exercise);
+      }
+      
+      res.status(404).json({ error: "Exercise not found" });
+    } catch (error) {
+      console.error("Error fetching exercise:", error);
+      const exercise = getExerciseById(id);
+      if (exercise) {
+        return res.json(exercise);
+      }
+      res.status(404).json({ error: "Exercise not found" });
     }
-
-    res.json(exercise);
   });
 
   const runTestsSchema = z.object({
