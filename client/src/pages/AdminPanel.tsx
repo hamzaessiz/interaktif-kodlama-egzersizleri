@@ -1,4 +1,6 @@
+import { useState, useEffect } from 'react';
 import { useQuery } from '@tanstack/react-query';
+import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -6,10 +8,12 @@ import { Trash2, Edit2, Shield } from 'lucide-react';
 import { queryClient } from '@/lib/queryClient';
 
 export default function AdminPanel() {
+  const [, navigate] = useLocation();
+  const [activeTab, setActiveTab] = useState<'users' | 'exercises'>('users');
   const userId = localStorage.getItem('userId');
 
   // Get current user info to determine their role
-  const { data: currentUser } = useQuery({
+  const { data: currentUser, isLoading: userLoading } = useQuery({
     queryKey: ['/api/auth/me', userId],
     queryFn: async () => {
       if (!userId) return null;
@@ -24,6 +28,14 @@ export default function AdminPanel() {
   const isMasterAdmin = currentUser?.isMasterAdmin;
   const isEditor = currentUser?.isAdmin && !isMasterAdmin;
 
+  // Redirect if not authorized
+  useEffect(() => {
+    if (userLoading) return;
+    if (!currentUser || (!isMasterAdmin && !isEditor)) {
+      navigate('/');
+    }
+  }, [currentUser, userLoading, isMasterAdmin, isEditor, navigate]);
+
   // Only fetch users if master admin
   const { data: users = [], isLoading: usersLoading } = useQuery({
     queryKey: ['/api/admin/users'],
@@ -37,10 +49,10 @@ export default function AdminPanel() {
     },
   });
 
-  // Only fetch exercises if editor
+  // Fetch exercises (both admin and editor)
   const { data: exercises = [], isLoading: exercisesLoading } = useQuery({
     queryKey: ['/api/admin/exercises'],
-    enabled: isEditor,
+    enabled: isMasterAdmin || isEditor,
     queryFn: async () => {
       const res = await fetch('/api/admin/exercises', {
         headers: { 'x-user-id': userId || '' }
@@ -110,71 +122,153 @@ export default function AdminPanel() {
     }
   };
 
-  // Master Admin Panel
+  if (userLoading) {
+    return (
+      <div className="p-6 max-w-6xl mx-auto">
+        <Card className="p-4 text-center text-muted-foreground">
+          Yükleniyor...
+        </Card>
+      </div>
+    );
+  }
+
+  // Master Admin Panel - Both users and exercises
   if (isMasterAdmin) {
     return (
       <div className="p-6 max-w-6xl mx-auto">
         <div className="mb-6">
           <h1 className="text-3xl font-bold mb-2">Admin Paneli</h1>
-          <p className="text-muted-foreground">Kullanıcıları ve rolleri yönetin</p>
+          <p className="text-muted-foreground">Kullanıcıları ve egzersizleri yönetin</p>
         </div>
 
-        <div className="space-y-4">
-          {usersLoading ? (
-            <Card className="p-4 text-center text-muted-foreground">
-              Yükleniyor...
-            </Card>
-          ) : Array.isArray(users) && users.length > 0 ? (
-            users.map((user: any) => (
-              <Card key={user.userId || user.id} className="p-4">
-                <div className="flex items-center justify-between">
-                  <div>
-                    <h3 className="font-semibold">{user.username}</h3>
-                    <p className="text-sm text-muted-foreground">
-                      {user.completed}/{user.total} egzersiz tamamlandı
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Badge variant={user.isMasterAdmin ? 'destructive' : user.isAdmin ? 'default' : 'outline'}>
-                      {user.isMasterAdmin ? 'Master Admin' : user.isAdmin ? 'Admin' : 'Kullanıcı'}
-                    </Badge>
-                    {!user.isMasterAdmin && (
-                      <>
-                        <Button
-                          size="icon"
-                          variant="ghost"
-                          onClick={() => handleToggleAdmin(user.userId, !user.isAdmin)}
-                          data-testid={`button-admin-toggle-${user.userId}`}
-                          title={user.isAdmin ? 'Admin yetkileri kaldır' : 'Admin yap'}
-                        >
-                          <Shield className="w-4 h-4" />
-                        </Button>
-                        <Button
-                          size="icon"
-                          variant="ghost"
-                          className="text-destructive hover:text-destructive"
-                          onClick={() => handleDeleteUser(user.userId)}
-                          data-testid={`button-delete-user-${user.userId}`}
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </Button>
-                      </>
-                    )}
-                  </div>
-                </div>
-              </Card>
-            ))
-          ) : (
-            <Card className="p-4 text-center text-muted-foreground">
-              Henüz kullanıcı yok
-            </Card>
-          )}
+        {/* Tab Navigation */}
+        <div className="flex gap-2 mb-6 bg-sidebar-accent/20 p-1 rounded w-fit">
+          <button
+            onClick={() => setActiveTab('users')}
+            className={`px-4 py-2 text-sm font-medium rounded transition-colors ${
+              activeTab === 'users'
+                ? 'bg-sidebar-accent text-sidebar-accent-foreground'
+                : 'text-muted-foreground hover:text-foreground'
+            }`}
+            data-testid="tab-admin-users"
+          >
+            Kullanıcılar
+          </button>
+          <button
+            onClick={() => setActiveTab('exercises')}
+            className={`px-4 py-2 text-sm font-medium rounded transition-colors ${
+              activeTab === 'exercises'
+                ? 'bg-sidebar-accent text-sidebar-accent-foreground'
+                : 'text-muted-foreground hover:text-foreground'
+            }`}
+            data-testid="tab-admin-exercises"
+          >
+            Egzersizler
+          </button>
         </div>
+
+        {/* Users Tab */}
+        {activeTab === 'users' && (
+          <div className="space-y-4">
+            {usersLoading ? (
+              <Card className="p-4 text-center text-muted-foreground">
+                Yükleniyor...
+              </Card>
+            ) : Array.isArray(users) && users.length > 0 ? (
+              users.map((user: any) => (
+                <Card key={user.userId || user.id} className="p-4">
+                  <div className="flex items-center justify-between">
+                    <div>
+                      <h3 className="font-semibold">{user.username}</h3>
+                      <p className="text-sm text-muted-foreground">
+                        {user.completed}/{user.total} egzersiz tamamlandı
+                      </p>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <Badge variant={user.isMasterAdmin ? 'destructive' : user.isAdmin ? 'default' : 'outline'}>
+                        {user.isMasterAdmin ? 'Master Admin' : user.isAdmin ? 'Admin' : 'Kullanıcı'}
+                      </Badge>
+                      {!user.isMasterAdmin && (
+                        <>
+                          <Button
+                            size="icon"
+                            variant="ghost"
+                            onClick={() => handleToggleAdmin(user.userId, !user.isAdmin)}
+                            data-testid={`button-admin-toggle-${user.userId}`}
+                            title={user.isAdmin ? 'Admin yetkileri kaldır' : 'Admin yap'}
+                          >
+                            <Shield className="w-4 h-4" />
+                          </Button>
+                          <Button
+                            size="icon"
+                            variant="ghost"
+                            className="text-destructive hover:text-destructive"
+                            onClick={() => handleDeleteUser(user.userId)}
+                            data-testid={`button-delete-user-${user.userId}`}
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
+                        </>
+                      )}
+                    </div>
+                  </div>
+                </Card>
+              ))
+            ) : (
+              <Card className="p-4 text-center text-muted-foreground">
+                Henüz kullanıcı yok
+              </Card>
+            )}
+          </div>
+        )}
+
+        {/* Exercises Tab */}
+        {activeTab === 'exercises' && (
+          <div className="space-y-4">
+            {exercisesLoading ? (
+              <Card className="p-4 text-center text-muted-foreground">
+                Yükleniyor...
+              </Card>
+            ) : Array.isArray(exercises) && exercises.length > 0 ? (
+              exercises.map((exercise: any) => (
+                <Card key={exercise.id} className="p-4">
+                  <div className="flex items-center justify-between">
+                    <div className="flex-1">
+                      <h3 className="font-semibold">{exercise.title}</h3>
+                      <div className="flex gap-2 mt-2">
+                        <Badge variant="outline">{exercise.category}</Badge>
+                        <Badge variant="outline">{exercise.difficulty}</Badge>
+                      </div>
+                    </div>
+                    <div className="flex gap-2">
+                      <Button size="icon" variant="ghost">
+                        <Edit2 className="w-4 h-4" />
+                      </Button>
+                      <Button
+                        size="icon"
+                        variant="ghost"
+                        className="text-destructive hover:text-destructive"
+                        onClick={() => handleDeleteExercise(exercise.id)}
+                        data-testid={`button-delete-exercise-${exercise.id}`}
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
+                    </div>
+                  </div>
+                </Card>
+              ))
+            ) : (
+              <Card className="p-4 text-center text-muted-foreground">
+                Henüz egzersiz yok
+              </Card>
+            )}
+          </div>
+        )}
       </div>
     );
   }
 
-  // Editor Panel
+  // Editor Panel - Only exercises
   if (isEditor) {
     return (
       <div className="p-6 max-w-6xl mx-auto">
@@ -226,13 +320,6 @@ export default function AdminPanel() {
     );
   }
 
-  // Not authorized
-  return (
-    <div className="p-6 max-w-6xl mx-auto">
-      <Card className="p-6 text-center">
-        <h2 className="text-xl font-semibold text-destructive">Yetkisiz Erişim</h2>
-        <p className="text-muted-foreground mt-2">Bu sayfaya erişim hakkınız yok</p>
-      </Card>
-    </div>
-  );
+  // No authorization
+  return null;
 }
