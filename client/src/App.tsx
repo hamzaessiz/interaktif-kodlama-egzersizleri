@@ -42,6 +42,7 @@ function LearningPlatform() {
   const [showSuccess, setShowSuccess] = useState(false);
   const [showDashboard, setShowDashboard] = useState(false);
   const [showAdminDashboard, setShowAdminDashboard] = useState(false);
+  const [editorFullScreen, setEditorFullScreen] = useState(false);
 
   const { data: exercises = [], isLoading: exercisesLoading, refetch: refetchExercises } = useQuery<Exercise[]>({
     queryKey: ['/api/exercises'],
@@ -227,6 +228,33 @@ function LearningPlatform() {
 
           {showAdminDashboard ? (
             <AdminDashboard onBack={() => setShowAdminDashboard(false)} />
+          ) : editorFullScreen ? (
+            <main className="flex-1 overflow-hidden p-2 sm:p-4">
+              <div className="h-full flex flex-col gap-3 sm:gap-4">
+                <div className="flex-shrink-0 min-h-0 overflow-y-auto">
+                  <InstructionCard exercise={currentExercise} />
+                </div>
+                <div className="flex-1 min-h-0">
+                  <CodeEditor
+                    code={code}
+                    onChange={handleCodeChange}
+                    onRun={handleRunTests}
+                    onReset={handleResetCode}
+                    isRunning={runTestsMutation.isPending}
+                    exerciseTitle={currentExercise?.title}
+                    fullScreen={editorFullScreen}
+                    onFullScreenChange={setEditorFullScreen}
+                  />
+                </div>
+                <div className="flex-shrink-0 min-h-0 overflow-y-auto">
+                  <TestResults
+                    testCases={testResults}
+                    isRunning={runTestsMutation.isPending}
+                    hasRun={hasRun}
+                  />
+                </div>
+              </div>
+            </main>
           ) : (
             <main className="flex-1 overflow-hidden p-2 sm:p-4">
               <div className="h-full flex flex-col lg:grid lg:grid-cols-5 gap-3 sm:gap-4">
@@ -242,6 +270,8 @@ function LearningPlatform() {
                       onReset={handleResetCode}
                       isRunning={runTestsMutation.isPending}
                       exerciseTitle={currentExercise?.title}
+                      fullScreen={editorFullScreen}
+                      onFullScreenChange={setEditorFullScreen}
                     />
                   </div>
                 </div>

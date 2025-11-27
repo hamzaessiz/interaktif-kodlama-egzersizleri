@@ -3,14 +3,6 @@ import { Button } from '@/components/ui/button';
 import { Play, RotateCcw, ZoomIn, ZoomOut, Maximize2, Minimize2 } from 'lucide-react';
 import { validateCSharpSyntax } from '@/lib/csharpValidator';
 
-interface CodeEditorProps {
-  code: string;
-  onChange: (code: string) => void;
-  onRun: () => void;
-  onReset: () => void;
-  isRunning?: boolean;
-  exerciseTitle?: string;
-}
 
 const csharpSuggestions = [
   'using', 'namespace', 'class', 'public', 'private', 'protected', 'static',
@@ -32,13 +24,23 @@ const autoCloseChars: Record<string, string> = {
   "'": "'",
 };
 
-export default function CodeEditor({ code, onChange, onRun, onReset, isRunning = false, exerciseTitle }: CodeEditorProps) {
+export interface CodeEditorProps {
+  code: string;
+  onChange: (code: string) => void;
+  onRun: () => void;
+  onReset: () => void;
+  isRunning?: boolean;
+  exerciseTitle?: string;
+  fullScreen?: boolean;
+  onFullScreenChange?: (fullScreen: boolean) => void;
+}
+
+export default function CodeEditor({ code, onChange, onRun, onReset, isRunning = false, exerciseTitle, fullScreen = false, onFullScreenChange }: CodeEditorProps) {
   const [fontSize, setFontSize] = useState(14);
   const [lineCount, setLineCount] = useState(1);
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [selectedSuggestionIndex, setSelectedSuggestionIndex] = useState(-1);
   const [suggestionPosition, setSuggestionPosition] = useState({ top: 0, left: 0 });
-  const [fullScreen, setFullScreen] = useState(false);
   const [syntaxErrors, setSyntaxErrors] = useState<Array<{ line: number; message: string; severity: string }>>([]);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
@@ -284,7 +286,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
   }, [onChange, getFilteredSuggestions, calculateSuggestionPosition]);
 
   const editorContent = (
-    <div className={`flex flex-col h-full bg-card rounded-md border border-card-border overflow-hidden ${fullScreen ? 'fixed inset-0 z-50 m-0' : ''}`}>
+    <div className={`flex flex-col h-full bg-card rounded-md border border-card-border overflow-hidden ${fullScreen ? 'fixed inset-0 z-50 m-0 rounded-none' : ''}`}>
       {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b border-card-border bg-sidebar/50">
         <div className="flex items-center gap-2 flex-wrap">
@@ -319,7 +321,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
           <Button size="icon" variant="ghost" onClick={() => setFontSize(prev => Math.min(prev + 2, 24))} data-testid="button-zoom-in">
             <ZoomIn className="w-3 h-3 sm:w-4 sm:h-4" />
           </Button>
-          <Button size="icon" variant="ghost" onClick={() => setFullScreen(!fullScreen)} data-testid="button-fullscreen">
+          <Button size="icon" variant="ghost" onClick={() => onFullScreenChange?.(!fullScreen)} data-testid="button-fullscreen">
             {fullScreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           </Button>
         </div>

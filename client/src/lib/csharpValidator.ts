@@ -64,6 +64,33 @@ export function validateCSharpSyntax(code: string): SyntaxError[] {
       });
     }
 
+    // Check for missing semicolon
+    if (trimmed.length > 0 && 
+        !trimmed.endsWith('{') && 
+        !trimmed.endsWith('}') && 
+        !trimmed.endsWith('(') &&
+        !trimmed.startsWith('//') &&
+        !trimmed.startsWith('*') &&
+        !trimmed.startsWith('/*') &&
+        !inMultilineComment) {
+      
+      // Lines that typically need semicolons
+      const hasConsoleCall = trimmed.includes('Console.Write') || trimmed.includes('Console.WriteLine');
+      const hasVariableDecl = trimmed.match(/^(var |int |string |bool |double |float |char )/);
+      const hasReturn = trimmed.startsWith('return ');
+      const hasBreak = trimmed === 'break' || trimmed === 'continue';
+      const closesParenthesis = trimmed.match(/\);$/);
+      
+      if ((hasConsoleCall || hasVariableDecl || hasReturn || hasBreak || closesParenthesis) && 
+          !trimmed.endsWith(';')) {
+        errors.push({
+          line: i + 1,
+          message: "Satır ; ile sonlandırılmalı",
+          severity: 'warning'
+        });
+      }
+    }
+
   }
 
   if (bracketCount !== 0) {
