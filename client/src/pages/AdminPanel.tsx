@@ -16,6 +16,8 @@ export default function AdminPanel() {
   const [editingExercise, setEditingExercise] = useState<Exercise | null>(null);
   const [searchUser, setSearchUser] = useState('');
   const [searchExercise, setSearchExercise] = useState('');
+  const [userPage, setUserPage] = useState(1);
+  const USERS_PER_PAGE = 9;
   const userId = localStorage.getItem('userId');
 
   // Get current user info to determine their role
@@ -257,37 +259,43 @@ export default function AdminPanel() {
                 Yükleniyor...
               </Card>
             ) : Array.isArray(exercises) && exercises.length > 0 ? (
-              exercises.map((exercise: any) => (
-                <Card key={exercise.id} className="p-4">
-                  <div className="flex items-center justify-between">
-                    <div className="flex-1">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {exercises
+                  .filter((exercise: any) =>
+                    exercise.title.toLowerCase().includes(searchExercise.toLowerCase()) ||
+                    exercise.category.toLowerCase().includes(searchExercise.toLowerCase())
+                  )
+                  .map((exercise: any) => (
+                  <Card key={exercise.id} className="p-4">
+                    <div className="space-y-3">
                       <h3 className="font-semibold">{exercise.title}</h3>
-                      <div className="flex gap-2 mt-2">
-                        <Badge variant="outline">{exercise.category}</Badge>
-                        <Badge variant="outline">{exercise.difficulty}</Badge>
+                      <div className="flex gap-2 flex-wrap">
+                        <Badge variant="outline" className="text-xs">{exercise.category}</Badge>
+                        <Badge variant="outline" className="text-xs">{exercise.difficulty}</Badge>
+                      </div>
+                      <div className="flex gap-2 pt-2">
+                        <Button 
+                          size="icon" 
+                          variant="ghost"
+                          className="flex-1"
+                          onClick={() => setEditingExercise(exercise)}
+                        >
+                          <Edit2 className="w-4 h-4" />
+                        </Button>
+                        <Button
+                          size="icon"
+                          variant="ghost"
+                          className="text-destructive hover:text-destructive flex-1"
+                          onClick={() => handleDeleteExercise(exercise.id)}
+                          data-testid={`button-delete-exercise-${exercise.id}`}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
                       </div>
                     </div>
-                    <div className="flex gap-2">
-                      <Button 
-                        size="icon" 
-                        variant="ghost"
-                        onClick={() => setEditingExercise(exercise)}
-                      >
-                        <Edit2 className="w-4 h-4" />
-                      </Button>
-                      <Button
-                        size="icon"
-                        variant="ghost"
-                        className="text-destructive hover:text-destructive"
-                        onClick={() => handleDeleteExercise(exercise.id)}
-                        data-testid={`button-delete-exercise-${exercise.id}`}
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </Button>
-                    </div>
-                  </div>
-                </Card>
-              ))
+                  </Card>
+                  ))}
+              </div>
             ) : (
               <Card className="p-4 text-center text-muted-foreground">
                 Henüz egzersiz yok
@@ -409,12 +417,14 @@ export default function AdminPanel() {
                   Yükleniyor...
                 </Card>
               ) : Array.isArray(users) && users.length > 0 ? (
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {users
-                    .filter((user: any) =>
-                      user.username.toLowerCase().includes(searchUser.toLowerCase())
-                    )
-                    .map((user: any) => (
+                <>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {users
+                      .filter((user: any) =>
+                        user.username.toLowerCase().includes(searchUser.toLowerCase())
+                      )
+                      .slice((userPage - 1) * USERS_PER_PAGE, userPage * USERS_PER_PAGE)
+                      .map((user: any) => (
                   <Card key={user.userId || user.id} className="p-4">
                     <div className="flex items-center justify-between">
                       <div>
@@ -452,8 +462,40 @@ export default function AdminPanel() {
                       </div>
                     </div>
                   </Card>
-                    ))}
-                </div>
+                      ))}
+                  </div>
+                  {users.filter((user: any) =>
+                    user.username.toLowerCase().includes(searchUser.toLowerCase())
+                  ).length > USERS_PER_PAGE && (
+                    <div className="flex justify-center gap-2 mt-6">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setUserPage(p => Math.max(1, p - 1))}
+                        disabled={userPage === 1}
+                        data-testid="button-prev-page"
+                      >
+                        Önceki
+                      </Button>
+                      <span className="text-sm text-muted-foreground">
+                        Sayfa {userPage} / {Math.ceil(users.filter((user: any) =>
+                          user.username.toLowerCase().includes(searchUser.toLowerCase())
+                        ).length / USERS_PER_PAGE)}
+                      </span>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setUserPage(p => p + 1)}
+                        disabled={userPage * USERS_PER_PAGE >= users.filter((user: any) =>
+                          user.username.toLowerCase().includes(searchUser.toLowerCase())
+                        ).length}
+                        data-testid="button-next-page"
+                      >
+                        Sonraki
+                      </Button>
+                    </div>
+                  )}
+                </>
               ) : (
                 <Card className="p-4 text-center text-muted-foreground">
                   Henüz kullanıcı yok
@@ -551,37 +593,43 @@ export default function AdminPanel() {
                 Yükleniyor...
               </Card>
             ) : Array.isArray(exercises) && exercises.length > 0 ? (
-              exercises.map((exercise: any) => (
-                <Card key={exercise.id} className="p-4">
-                  <div className="flex items-center justify-between">
-                    <div className="flex-1">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {exercises
+                  .filter((exercise: any) =>
+                    exercise.title.toLowerCase().includes(searchExercise.toLowerCase()) ||
+                    exercise.category.toLowerCase().includes(searchExercise.toLowerCase())
+                  )
+                  .map((exercise: any) => (
+                  <Card key={exercise.id} className="p-4">
+                    <div className="space-y-3">
                       <h3 className="font-semibold">{exercise.title}</h3>
-                      <div className="flex gap-2 mt-2">
-                        <Badge variant="outline">{exercise.category}</Badge>
-                        <Badge variant="outline">{exercise.difficulty}</Badge>
+                      <div className="flex gap-2 flex-wrap">
+                        <Badge variant="outline" className="text-xs">{exercise.category}</Badge>
+                        <Badge variant="outline" className="text-xs">{exercise.difficulty}</Badge>
+                      </div>
+                      <div className="flex gap-2 pt-2">
+                        <Button 
+                          size="icon" 
+                          variant="ghost"
+                          className="flex-1"
+                          onClick={() => setEditingExercise(exercise)}
+                        >
+                          <Edit2 className="w-4 h-4" />
+                        </Button>
+                        <Button
+                          size="icon"
+                          variant="ghost"
+                          className="text-destructive hover:text-destructive flex-1"
+                          onClick={() => handleDeleteExercise(exercise.id)}
+                          data-testid={`button-delete-exercise-${exercise.id}`}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
                       </div>
                     </div>
-                    <div className="flex gap-2">
-                      <Button 
-                        size="icon" 
-                        variant="ghost"
-                        onClick={() => setEditingExercise(exercise)}
-                      >
-                        <Edit2 className="w-4 h-4" />
-                      </Button>
-                      <Button
-                        size="icon"
-                        variant="ghost"
-                        className="text-destructive hover:text-destructive"
-                        onClick={() => handleDeleteExercise(exercise.id)}
-                        data-testid={`button-delete-exercise-${exercise.id}`}
-                      >
-                        <Trash2 className="w-4 h-4" />
-                      </Button>
-                    </div>
-                  </div>
-                </Card>
-              ))
+                  </Card>
+                  ))}
+              </div>
             ) : (
               <Card className="p-4 text-center text-muted-foreground">
                 Henüz egzersiz yok
