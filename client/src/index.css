@@ -285,4 +285,46 @@
   .border.hover-elevate:not(.no-hover-interaction-elevate)::after {
     inset: -1px;
   }
+
+  /* Custom rounded scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted) / 0.5);
+    border-radius: 4px;
+    transition: background 0.2s;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted));
+  }
+
+  .dark::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+
+  .dark::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted) / 0.6);
+  }
+
+  .dark::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted) / 0.9);
+  }
+
+  /* Firefox scrollbar styling */
+  * {
+    scrollbar-color: hsl(var(--muted) / 0.5) hsl(var(--background));
+    scrollbar-width: thin;
+  }
+
+  .dark * {
+    scrollbar-color: hsl(var(--muted) / 0.6) hsl(var(--background));
+  }
 }
