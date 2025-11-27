@@ -23,21 +23,12 @@ export async function registerRoutes(
         userProgress.filter(p => p.completed).map(p => p.exerciseId)
       );
 
-      const exercisesWithStatus: Exercise[] = exercises.map((exercise, index) => {
+      const exercisesWithStatus: Exercise[] = exercises.map((exercise) => {
         if (completedIds.has(exercise.id)) {
           return { ...exercise, status: 'completed' as const };
         }
         
-        if (index === 0) {
-          return { ...exercise, status: 'in_progress' as const };
-        }
-        
-        const prevExercise = exercises[index - 1];
-        if (completedIds.has(prevExercise.id)) {
-          return { ...exercise, status: 'in_progress' as const };
-        }
-        
-        return { ...exercise, status: 'locked' as const };
+        return { ...exercise, status: 'in_progress' as const };
       });
 
       res.json(exercisesWithStatus);
@@ -79,20 +70,7 @@ export async function registerRoutes(
       if (allPassed) {
         await storage.updateProgress(visitorId, exerciseId, true, code);
         
-        const currentIndex = exercises.findIndex(e => e.id === exerciseId);
-        if (currentIndex < exercises.length - 1) {
-          const nextExercise = exercises[currentIndex + 1];
-          const nextProgress = await storage.getProgressByExercise(visitorId, nextExercise.id);
-          if (!nextProgress) {
-            await storage.saveProgress({
-              visitorId,
-              exerciseId: nextExercise.id,
-              completed: false,
-              code: null,
-            });
-          }
-        }
-      } else {
+        } else {
         await storage.updateProgress(visitorId, exerciseId, false, code);
       }
 
@@ -118,14 +96,13 @@ export async function registerRoutes(
       const completed = progress.filter(p => p.completed).length;
       const total = exercises.length;
       
-      const categoryProgress = {
-        variables: { completed: 0, total: 0 },
-        conditionals: { completed: 0, total: 0 },
-        loops: { completed: 0, total: 0 },
-      };
+      const categoryProgress: Record<string, { completed: number; total: number }> = {};
 
       exercises.forEach(exercise => {
         const category = exercise.category;
+        if (!categoryProgress[category]) {
+          categoryProgress[category] = { completed: 0, total: 0 };
+        }
         categoryProgress[category].total++;
 
         if (progress.find(p => p.exerciseId === exercise.id && p.completed)) {
