@@ -12,6 +12,8 @@ export async function registerRoutes(
 ): Promise<Server> {
   
   // Register user endpoint
+  const MASTER_ADMIN_ID = 'da8f90fc-540b-4faa-ae0e-8531f4c4d251';
+
   app.post("/api/auth/register", async (req, res) => {
     try {
       const { username, password, languages } = req.body;
@@ -25,10 +27,13 @@ export async function registerRoutes(
         password: hashedPassword 
       });
       
+      const isMasterAdmin = user.id === MASTER_ADMIN_ID;
+      
       res.json({ 
         id: user.id, 
         username: user.username,
         isAdmin: user.isAdmin || false,
+        isMasterAdmin,
         languages: languages || ['csharp']
       });
     } catch (error: any) {
@@ -57,10 +62,13 @@ export async function registerRoutes(
         return res.status(401).json({ error: "Invalid password" });
       }
       
+      const isMasterAdmin = user.id === MASTER_ADMIN_ID;
+      
       res.json({ 
         id: user.id, 
         username: user.username,
         isAdmin: user.isAdmin || false,
+        isMasterAdmin,
         languages: languages || ['csharp']
       });
     } catch (error) {
@@ -81,7 +89,6 @@ export async function registerRoutes(
         return res.status(404).json({ error: "User not found" });
       }
 
-      const MASTER_ADMIN_ID = 'da8f90fc-540b-4faa-ae0e-8531f4c4d251';
       const isMasterAdmin = user.id === MASTER_ADMIN_ID;
 
       res.json({
