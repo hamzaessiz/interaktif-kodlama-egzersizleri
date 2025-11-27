@@ -1,0 +1,148 @@
+import { useState } from 'react';
+import { 
+  Sidebar, 
+  SidebarContent, 
+  SidebarGroup, 
+  SidebarGroupContent, 
+  SidebarGroupLabel,
+  SidebarMenu,
+  SidebarMenuItem,
+  SidebarMenuButton,
+  SidebarHeader,
+} from '@/components/ui/sidebar';
+import { Badge } from '@/components/ui/badge';
+import { Progress } from '@/components/ui/progress';
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
+import { ChevronDown, Check, Circle, Lock, Variable, GitBranch, Repeat } from 'lucide-react';
+import type { Exercise, Category } from '@/lib/exercises';
+import { categoryNames, getCategoryProgress } from '@/lib/exercises';
+
+interface ExerciseSidebarProps {
+  exercises: Exercise[];
+  currentExerciseId: string;
+  onSelectExercise: (exerciseId: string) => void;
+}
+
+const categoryIcons: Record<Category, typeof Variable> = {
+  variables: Variable,
+  conditionals: GitBranch,
+  loops: Repeat,
+};
+
+function StatusIcon({ status }: { status: Exercise['status'] }) {
+  if (status === 'completed') {
+    return <Check className="w-4 h-4 text-chart-2" />;
+  }
+  if (status === 'in_progress') {
+    return <Circle className="w-4 h-4 text-chart-1 fill-chart-1" />;
+  }
+  return <Lock className="w-4 h-4 text-muted-foreground" />;
+}
+
+function DifficultyBadge({ difficulty }: { difficulty: Exercise['difficulty'] }) {
+  const variants: Record<string, string> = {
+    'Kolay': 'bg-chart-2/10 text-chart-2 border-chart-2/20',
+    'Orta': 'bg-chart-4/10 text-chart-4 border-chart-4/20',
+    'Zor': 'bg-destructive/10 text-destructive border-destructive/20',
+  };
+  
+  return (
+    <Badge variant="outline" className={`text-xs ${variants[difficulty]}`}>
+      {difficulty}
+    </Badge>
+  );
+}
+
+export default function ExerciseSidebar({ exercises, currentExerciseId, onSelectExercise }: ExerciseSidebarProps) {
+  const [openCategories, setOpenCategories] = useState<Record<Category, boolean>>({
+    variables: true,
+    conditionals: true,
+    loops: true,
+  });
+
+  const categories: Category[] = ['variables', 'conditionals', 'loops'];
+
+  const toggleCategory = (category: Category) => {
+    setOpenCategories(prev => ({ ...prev, [category]: !prev[category] }));
+  };
+
+  const exercisesByCategory = (category: Category) => 
+    exercises.filter(e => e.category === category);
+
+  return (
+    <Sidebar>
+      <SidebarHeader className="border-b border-sidebar-border p-4">
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 rounded-md bg-primary flex items-center justify-center">
+            <span className="text-primary-foreground font-bold text-sm">C#</span>
+          </div>
+          <div>
+            <h1 className="font-semibold text-sm">C# Öğren</h1>
+            <p className="text-xs text-muted-foreground">İnteraktif Eğitim</p>
+          </div>
+        </div>
+      </SidebarHeader>
+
+      <SidebarContent>
+        {categories.map((category) => {
+          const Icon = categoryIcons[category];
+          const progress = getCategoryProgress(category);
+          const progressPercent = (progress.completed / progress.total) * 100;
+
+          return (
+            <Collapsible
+              key={category}
+              open={openCategories[category]}
+              onOpenChange={() => toggleCategory(category)}
+            >
+              <SidebarGroup>
+                <CollapsibleTrigger asChild>
+                  <SidebarGroupLabel className="cursor-pointer hover-elevate px-4 py-3">
+                    <div className="flex items-center justify-between w-full">
+                      <div className="flex items-center gap-2">
+                        <Icon className="w-4 h-4" />
+                        <span>{categoryNames[category]}</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs text-muted-foreground">
+                          {progress.completed}/{progress.total}
+                        </span>
+                        <ChevronDown className={`w-4 h-4 transition-transform ${openCategories[category] ? '' : '-rotate-90'}`} />
+                      </div>
+                    </div>
+                  </SidebarGroupLabel>
+                </CollapsibleTrigger>
+                
+                <div className="px-4 pb-2">
+                  <Progress value={progressPercent} className="h-1" />
+                </div>
+
+                <CollapsibleContent>
+                  <SidebarGroupContent>
+                    <SidebarMenu>
+                      {exercisesByCategory(category).map((exercise) => (
+                        <SidebarMenuItem key={exercise.id}>
+                          <SidebarMenuButton
+                            onClick={() => exercise.status !== 'locked' && onSelectExercise(exercise.id)}
+                            isActive={exercise.id === currentExerciseId}
+                            disabled={exercise.status === 'locked'}
+                            className={exercise.status === 'locked' ? 'opacity-50 cursor-not-allowed' : ''}
+                            data-testid={`button-exercise-${exercise.id}`}
+                          >
+                            <StatusIcon status={exercise.status} />
+                            <span className="flex-1 truncate">{exercise.title}</span>
+                            <DifficultyBadge difficulty={exercise.difficulty} />
+                          </SidebarMenuButton>
+                        </SidebarMenuItem>
+                      ))}
+                    </SidebarMenu>
+                  </SidebarGroupContent>
+                </CollapsibleContent>
+              </SidebarGroup>
+            </Collapsible>
+          );
+        })}
+      </SidebarContent>
+    </Sidebar>
+  );
+}

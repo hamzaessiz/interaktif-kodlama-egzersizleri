@@ -1,0 +1,139 @@
+import { useState, useEffect, useCallback } from 'react';
+import { Button } from '@/components/ui/button';
+import { Play, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react';
+
+interface CodeEditorProps {
+  code: string;
+  onChange: (code: string) => void;
+  onRun: () => void;
+  onReset: () => void;
+  isRunning?: boolean;
+}
+
+const csharpKeywords = [
+  'using', 'namespace', 'class', 'public', 'private', 'protected', 'static',
+  'void', 'int', 'string', 'bool', 'double', 'float', 'char', 'var', 'const',
+  'if', 'else', 'switch', 'case', 'default', 'break', 'continue', 'return',
+  'for', 'foreach', 'while', 'do', 'in', 'new', 'true', 'false', 'null',
+];
+
+function highlightCSharp(code: string): string {
+  let highlighted = code
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+  
+  highlighted = highlighted.replace(/(\/\/.*$)/gm, '<span class="text-muted-foreground">$1</span>');
+  highlighted = highlighted.replace(/("(?:[^"\\]|\\.)*")/g, '<span class="text-chart-2">$1</span>');
+  
+  const keywordPattern = new RegExp(`\\b(${csharpKeywords.join('|')})\\b`, 'g');
+  highlighted = highlighted.replace(keywordPattern, '<span class="text-chart-1 font-medium">$1</span>');
+  
+  highlighted = highlighted.replace(/\b(\d+\.?\d*)\b/g, '<span class="text-chart-4">$1</span>');
+  highlighted = highlighted.replace(/\b(Console|System|Math|String|Convert)\b/g, '<span class="text-chart-3">$1</span>');
+  highlighted = highlighted.replace(/\b(WriteLine|Write|Parse|ToString)\b/g, '<span class="text-chart-5">$1</span>');
+  
+  return highlighted;
+}
+
+export default function CodeEditor({ code, onChange, onRun, onReset, isRunning = false }: CodeEditorProps) {
+  const [fontSize, setFontSize] = useState(14);
+  const [lineNumbers, setLineNumbers] = useState<string[]>([]);
+
+  useEffect(() => {
+    const lines = code.split('\n');
+    setLineNumbers(lines.map((_, i) => String(i + 1)));
+  }, [code]);
+
+  const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key === 'Tab') {
+      e.preventDefault();
+      const target = e.target as HTMLTextAreaElement;
+      const start = target.selectionStart;
+      const end = target.selectionEnd;
+      const newCode = code.substring(0, start) + '    ' + code.substring(end);
+      onChange(newCode);
+      setTimeout(() => {
+        target.selectionStart = target.selectionEnd = start + 4;
+      }, 0);
+    }
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      onRun();
+    }
+  }, [code, onChange, onRun]);
+
+  const increaseFontSize = () => setFontSize(prev => Math.min(prev + 2, 24));
+  const decreaseFontSize = () => setFontSize(prev => Math.max(prev - 2, 10));
+
+  return (
+    <div className="flex flex-col h-full bg-card rounded-md border border-card-border overflow-hidden">
+      <div className="flex items-center justify-between gap-2 px-4 py-2 border-b border-card-border bg-sidebar/50">
+        <div className="flex items-center gap-2">
+          <Button
+            size="sm"
+            onClick={onRun}
+            disabled={isRunning}
+            data-testid="button-run-tests"
+          >
+            <Play className="w-4 h-4 mr-1" />
+            {isRunning ? 'Çalışıyor...' : 'Testleri Çalıştır'}
+          </Button>
+          <Button
+            size="sm"
+            variant="ghost"
+            onClick={onReset}
+            data-testid="button-reset-code"
+          >
+            <RotateCcw className="w-4 h-4 mr-1" />
+            Sıfırla
+          </Button>
+        </div>
+        <div className="flex items-center gap-1">
+          <Button size="icon" variant="ghost" onClick={decreaseFontSize} data-testid="button-zoom-out">
+            <ZoomOut className="w-4 h-4" />
+          </Button>
+          <span className="text-xs text-muted-foreground w-8 text-center">{fontSize}px</span>
+          <Button size="icon" variant="ghost" onClick={increaseFontSize} data-testid="button-zoom-in">
+            <ZoomIn className="w-4 h-4" />
+          </Button>
+        </div>
+      </div>
+
+      <div className="flex-1 relative overflow-auto">
+        <div className="absolute inset-0 flex">
+          <div 
+            className="flex-shrink-0 py-4 px-2 text-right select-none bg-sidebar/30 border-r border-card-border text-muted-foreground font-mono"
+            style={{ fontSize: `${fontSize}px`, lineHeight: '1.5' }}
+          >
+            {lineNumbers.map((num, i) => (
+              <div key={i} className="px-2">{num}</div>
+            ))}
+          </div>
+
+          <div className="flex-1 relative">
+            <pre
+              className="absolute inset-0 p-4 font-mono whitespace-pre overflow-hidden pointer-events-none"
+              style={{ fontSize: `${fontSize}px`, lineHeight: '1.5' }}
+              aria-hidden="true"
+              dangerouslySetInnerHTML={{ __html: highlightCSharp(code) }}
+            />
+            <textarea
+              value={code}
+              onChange={(e) => onChange(e.target.value)}
+              onKeyDown={handleKeyDown}
+              className="absolute inset-0 p-4 font-mono bg-transparent text-transparent caret-foreground resize-none outline-none"
+              style={{ fontSize: `${fontSize}px`, lineHeight: '1.5' }}
+              spellCheck={false}
+              data-testid="input-code-editor"
+            />
+          </div>
+        </div>
+      </div>
+
+      <div className="px-4 py-2 border-t border-card-border bg-sidebar/30 text-xs text-muted-foreground">
+        <kbd className="px-1.5 py-0.5 bg-muted rounded text-xs">Ctrl</kbd> + <kbd className="px-1.5 py-0.5 bg-muted rounded text-xs">Enter</kbd> ile testleri çalıştırın
+      </div>
+    </div>
+  );
+}
