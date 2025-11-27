@@ -102,8 +102,16 @@ export default function ExerciseSidebar({ exercises, currentExerciseId, onSelect
     setOpenCategories(prev => ({ ...prev, [category]: !prev[category] }));
   };
 
+  const difficultyOrder: Record<string, number> = { 'Kolay': 0, 'Orta': 1, 'Zor': 2 };
+  
   const exercisesByCategory = (category: Category) => 
-    exercises.filter(e => e.category === category);
+    exercises
+      .filter(e => e.category === category)
+      .sort((a, b) => {
+        const aDiff = difficultyOrder[a.difficulty] ?? 999;
+        const bDiff = difficultyOrder[b.difficulty] ?? 999;
+        return aDiff - bDiff;
+      });
 
   const getCategoryProgress = (category: Category) => {
     const categoryExercises = exercisesByCategory(category);
