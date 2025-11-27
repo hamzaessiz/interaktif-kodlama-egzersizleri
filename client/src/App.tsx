@@ -43,6 +43,8 @@ function LearningPlatform() {
   const [showDashboard, setShowDashboard] = useState(false);
   const [showAdminDashboard, setShowAdminDashboard] = useState(false);
   const [editorFullScreen, setEditorFullScreen] = useState(false);
+  const [fullScreenShowInstructions, setFullScreenShowInstructions] = useState(false);
+  const [fullScreenShowTests, setFullScreenShowTests] = useState(false);
 
   const { data: exercises = [], isLoading: exercisesLoading, refetch: refetchExercises } = useQuery<Exercise[]>({
     queryKey: ['/api/exercises'],
@@ -251,9 +253,11 @@ function LearningPlatform() {
           ) : editorFullScreen ? (
             <main className="flex-1 overflow-hidden p-2 sm:p-4">
               <div className="h-full flex flex-col gap-3 sm:gap-4">
-                <div className="flex-shrink-0 min-h-0 overflow-y-auto">
-                  <InstructionCard exercise={currentExercise} />
-                </div>
+                {fullScreenShowInstructions && (
+                  <div className="flex-shrink-0 min-h-0 overflow-y-auto">
+                    <InstructionCard exercise={currentExercise} />
+                  </div>
+                )}
                 <div className="flex-1 min-h-0">
                   <CodeEditor
                     code={code}
@@ -265,15 +269,21 @@ function LearningPlatform() {
                     fullScreen={editorFullScreen}
                     onFullScreenChange={setEditorFullScreen}
                     variableNames={extractVariableNames(code)}
+                    showInstructions={fullScreenShowInstructions}
+                    onInstructionsToggle={setFullScreenShowInstructions}
+                    showTests={fullScreenShowTests}
+                    onTestsToggle={setFullScreenShowTests}
                   />
                 </div>
-                <div className="flex-shrink-0 min-h-0 overflow-y-auto">
-                  <TestResults
-                    testCases={testResults}
-                    isRunning={runTestsMutation.isPending}
-                    hasRun={hasRun}
-                  />
-                </div>
+                {fullScreenShowTests && (
+                  <div className="flex-shrink-0 min-h-0 overflow-y-auto">
+                    <TestResults
+                      testCases={testResults}
+                      isRunning={runTestsMutation.isPending}
+                      hasRun={hasRun}
+                    />
+                  </div>
+                )}
               </div>
             </main>
           ) : (
@@ -294,6 +304,10 @@ function LearningPlatform() {
                       fullScreen={editorFullScreen}
                       onFullScreenChange={setEditorFullScreen}
                       variableNames={extractVariableNames(code)}
+                      showInstructions={fullScreenShowInstructions}
+                      onInstructionsToggle={setFullScreenShowInstructions}
+                      showTests={fullScreenShowTests}
+                      onTestsToggle={setFullScreenShowTests}
                     />
                   </div>
                 </div>

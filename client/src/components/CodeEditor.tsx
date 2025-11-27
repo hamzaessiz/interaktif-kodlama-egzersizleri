@@ -34,9 +34,13 @@ export interface CodeEditorProps {
   fullScreen?: boolean;
   onFullScreenChange?: (fullScreen: boolean) => void;
   variableNames?: string[];
+  showInstructions?: boolean;
+  onInstructionsToggle?: (show: boolean) => void;
+  showTests?: boolean;
+  onTestsToggle?: (show: boolean) => void;
 }
 
-export default function CodeEditor({ code, onChange, onRun, onReset, isRunning = false, exerciseTitle, fullScreen = false, onFullScreenChange, variableNames = [] }: CodeEditorProps) {
+export default function CodeEditor({ code, onChange, onRun, onReset, isRunning = false, exerciseTitle, fullScreen = false, onFullScreenChange, variableNames = [], showInstructions = false, onInstructionsToggle, showTests = false, onTestsToggle }: CodeEditorProps) {
   const [fontSize, setFontSize] = useState(14);
   const [lineCount, setLineCount] = useState(1);
   const [suggestions, setSuggestions] = useState<string[]>([]);
@@ -317,6 +321,26 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
             <RotateCcw className="w-4 h-4 mr-1" />
             <span className="hidden sm:inline">Sıfırla</span>
           </Button>
+          {fullScreen && (
+            <>
+              <Button
+                size="sm"
+                variant={showInstructions ? "default" : "ghost"}
+                onClick={() => onInstructionsToggle?.(!showInstructions)}
+                data-testid="button-toggle-instructions"
+              >
+                <span className="text-xs">Açıklama {showInstructions ? '▼' : '▶'}</span>
+              </Button>
+              <Button
+                size="sm"
+                variant={showTests ? "default" : "ghost"}
+                onClick={() => onTestsToggle?.(!showTests)}
+                data-testid="button-toggle-tests"
+              >
+                <span className="text-xs">Testler {showTests ? '▼' : '▶'}</span>
+              </Button>
+            </>
+          )}
         </div>
         <div className="flex items-center gap-1">
           <Button size="icon" variant="ghost" onClick={() => setFontSize(prev => Math.max(prev - 2, 10))} data-testid="button-zoom-out">
