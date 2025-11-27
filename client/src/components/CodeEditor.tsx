@@ -17,21 +17,58 @@ const csharpKeywords = [
   'for', 'foreach', 'while', 'do', 'in', 'new', 'true', 'false', 'null',
 ];
 
+// CSS colors mapped from theme
+const colors = {
+  comment: '#999999',
+  string: '#22c55e',
+  keyword: '#3b82f6',
+  number: '#eab308',
+  namespace: '#06b6d4',
+  method: '#ec4899',
+};
+
 function highlightCSharp(code: string): string {
   let highlighted = code
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
   
-  highlighted = highlighted.replace(/(\/\/.*$)/gm, '<span class="text-muted-foreground">$1</span>');
-  highlighted = highlighted.replace(/("(?:[^"\\]|\\.)*")/g, '<span class="text-chart-2">$1</span>');
+  // Comments
+  highlighted = highlighted.replace(
+    /(\/\/.*$)/gm, 
+    `<span style="color: ${colors.comment};">$1</span>`
+  );
   
+  // Strings
+  highlighted = highlighted.replace(
+    /("(?:[^"\\]|\\.)*")/g, 
+    `<span style="color: ${colors.string};">$1</span>`
+  );
+  
+  // Keywords
   const keywordPattern = new RegExp(`\\b(${csharpKeywords.join('|')})\\b`, 'g');
-  highlighted = highlighted.replace(keywordPattern, '<span class="text-chart-1">$1</span>');
+  highlighted = highlighted.replace(
+    keywordPattern, 
+    `<span style="color: ${colors.keyword};">$1</span>`
+  );
   
-  highlighted = highlighted.replace(/\b(\d+\.?\d*)\b/g, '<span class="text-chart-4">$1</span>');
-  highlighted = highlighted.replace(/\b(Console|System|Math|String|Convert)\b/g, '<span class="text-chart-3">$1</span>');
-  highlighted = highlighted.replace(/\b(WriteLine|Write|Parse|ToString)\b/g, '<span class="text-chart-5">$1</span>');
+  // Numbers
+  highlighted = highlighted.replace(
+    /\b(\d+\.?\d*)\b/g, 
+    `<span style="color: ${colors.number};">$1</span>`
+  );
+  
+  // Namespaces (System, Console, etc.)
+  highlighted = highlighted.replace(
+    /\b(Console|System|Math|String|Convert)\b/g, 
+    `<span style="color: ${colors.namespace};">$1</span>`
+  );
+  
+  // Methods
+  highlighted = highlighted.replace(
+    /\b(WriteLine|Write|Parse|ToString)\b/g, 
+    `<span style="color: ${colors.method};">$1</span>`
+  );
   
   return highlighted;
 }
@@ -115,7 +152,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
             ))}
           </div>
 
-          <div className="flex-1 relative font-mono">
+          <div className="flex-1 relative">
             <pre
               className="absolute inset-0 p-3 sm:p-4 font-mono whitespace-pre overflow-hidden pointer-events-none text-sm"
               style={{ fontSize: `${fontSize}px`, lineHeight: '1.5' }}
