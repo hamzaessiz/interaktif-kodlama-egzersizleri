@@ -47,6 +47,12 @@ function LearningPlatform() {
     }
     return false;
   });
+  const [isMasterAdmin, setIsMasterAdmin] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('isMasterAdmin') === 'true';
+    }
+    return false;
+  });
   const [showUsernameModal, setShowUsernameModal] = useState(false);
   const [selectedLanguages, setSelectedLanguages] = useState<('csharp' | 'python')[]>(() => {
     if (typeof window !== 'undefined') {
@@ -235,9 +241,11 @@ function LearningPlatform() {
     localStorage.removeItem('username');
     localStorage.removeItem('userId');
     localStorage.removeItem('isAdmin');
+    localStorage.removeItem('isMasterAdmin');
     localStorage.removeItem('languages');
     setUsername('');
     setIsAdmin(false);
+    setIsMasterAdmin(false);
     setIsAuthenticated(false);
     setSelectedLanguages(['csharp', 'python']);
   }, []);
@@ -273,9 +281,43 @@ function LearningPlatform() {
           setUsername(username);
           setSelectedLanguages(langs);
           setIsAdmin(localStorage.getItem('isAdmin') === 'true');
+          setIsMasterAdmin(localStorage.getItem('isMasterAdmin') === 'true');
           setIsAuthenticated(true);
         }}
       />
+    );
+  }
+
+  // Master admin only sees AdminPanel
+  if (isMasterAdmin) {
+    return (
+      <SidebarProvider style={sidebarStyle}>
+        <div className="flex h-screen w-full bg-background flex-col">
+          <header className="flex items-center justify-between p-4 border-b">
+            <h1 className="text-2xl font-bold">Admin Paneli</h1>
+            <button
+              onClick={() => {
+                localStorage.removeItem('username');
+                localStorage.removeItem('userId');
+                localStorage.removeItem('isAdmin');
+                localStorage.removeItem('isMasterAdmin');
+                localStorage.removeItem('languages');
+                setUsername('');
+                setIsAdmin(false);
+                setIsMasterAdmin(false);
+                setIsAuthenticated(false);
+                setSelectedLanguages(['csharp', 'python']);
+              }}
+              className="text-sm px-3 py-2 hover:bg-sidebar/20 rounded"
+            >
+              Çıkış
+            </button>
+          </header>
+          <main className="flex-1 overflow-hidden">
+            <AdminPanel />
+          </main>
+        </div>
+      </SidebarProvider>
     );
   }
 

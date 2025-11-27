@@ -57,6 +57,7 @@ export default function LoginPage({ onSubmit }: LoginPageProps) {
       localStorage.setItem('userId', user.id);
       localStorage.setItem('username', username.trim());
       localStorage.setItem('isAdmin', user.isAdmin ? 'true' : 'false');
+      localStorage.setItem('isMasterAdmin', user.isMasterAdmin ? 'true' : 'false');
       localStorage.setItem('languages', JSON.stringify(selected));
       
       onSubmit(username.trim(), selected);
