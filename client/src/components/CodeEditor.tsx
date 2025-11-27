@@ -14,21 +14,10 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
   const [fontSize, setFontSize] = useState(14);
   const [lineCount, setLineCount] = useState(1);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setLineCount(code.split('\n').length);
   }, [code]);
-
-  const handleScroll = useCallback(() => {
-    if (containerRef.current && textareaRef.current) {
-      const highlightContainer = containerRef.current.querySelector('[data-highlight]') as HTMLElement;
-      if (highlightContainer) {
-        highlightContainer.scrollTop = textareaRef.current.scrollTop;
-        highlightContainer.scrollLeft = textareaRef.current.scrollLeft;
-      }
-    }
-  }, []);
 
   const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Tab') {
@@ -48,29 +37,6 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
       onRun();
     }
   }, [code, onChange, onRun]);
-
-  // Simplified highlight - just color specific patterns
-  const renderHighlight = () => {
-    let html = code
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
-
-    // Keywords
-    html = html.replace(/\b(using|namespace|class|public|private|protected|static|void|int|string|bool|double|float|char|var|const|if|else|switch|case|default|break|continue|return|for|foreach|while|do|in|new|true|false|null)\b/g, 
-      '<span style="color:#3b82f6">$1</span>');
-
-    // Strings (after keywords to avoid conflict)
-    html = html.replace(/"[^"]*"/g, '<span style="color:#22c55e">$&</span>');
-
-    // Comments
-    html = html.replace(/\/\/.*/g, '<span style="color:#999">$&</span>');
-
-    // Numbers
-    html = html.replace(/\b\d+(?:\.\d+)?\b/g, '<span style="color:#eab308">$&</span>');
-
-    return html;
-  };
 
   return (
     <div className="flex flex-col h-full bg-card rounded-md border border-card-border overflow-hidden">
@@ -110,7 +76,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
       </div>
 
       {/* Editor Container */}
-      <div className="flex-1 flex overflow-hidden" ref={containerRef}>
+      <div className="flex-1 flex overflow-hidden">
         {/* Line Numbers */}
         <div className="flex-shrink-0 select-none bg-sidebar/30 border-r border-card-border text-muted-foreground text-right text-xs sm:text-sm p-2 sm:p-3 font-mono overflow-hidden"
           style={{ fontSize: `${fontSize}px`, lineHeight: '1.5', width: 'auto', minWidth: '2.5rem' }}>
@@ -119,26 +85,15 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
           ))}
         </div>
 
-        {/* Code Editor with Highlight */}
-        <div className="flex-1 relative overflow-hidden">
-          {/* Highlight layer */}
-          <pre
-            data-highlight="true"
-            className="absolute inset-0 p-2 sm:p-3 font-mono whitespace-pre text-sm pointer-events-none m-0"
-            style={{ fontSize: `${fontSize}px`, lineHeight: '1.5' }}
-            aria-hidden="true"
-            dangerouslySetInnerHTML={{ __html: renderHighlight() }}
-          />
-          
-          {/* Textarea layer */}
+        {/* Code Area - Textarea only */}
+        <div className="flex-1 overflow-hidden">
           <textarea
             ref={textareaRef}
             value={code}
             onChange={(e) => onChange(e.target.value)}
             onKeyDown={handleKeyDown}
-            onScroll={handleScroll}
-            className="absolute inset-0 p-2 sm:p-3 font-mono resize-none bg-transparent text-transparent caret-white outline-none text-sm m-0"
-            style={{ fontSize: `${fontSize}px`, lineHeight: '1.5' }}
+            className="w-full h-full p-2 sm:p-3 font-mono resize-none bg-background text-foreground outline-none text-sm"
+            style={{ fontSize: `${fontSize}px`, lineHeight: '1.5', margin: 0 }}
             spellCheck={false}
             data-testid="input-code-editor"
           />
