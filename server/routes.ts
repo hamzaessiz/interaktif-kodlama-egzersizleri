@@ -188,6 +188,13 @@ export async function registerRoutes(
   // Admin endpoints
   app.get("/api/admin/users", async (req, res) => {
     try {
+      const adminUserId = req.headers['x-user-id'] as string;
+      const adminUser = adminUserId ? await storage.getUser(adminUserId) : null;
+      
+      if (!adminUser?.isAdmin) {
+        return res.status(403).json({ error: "Unauthorized" });
+      }
+
       const allUsers = await storage.getAllUsers();
       const allProgress = await storage.getAllProgress();
 
@@ -257,6 +264,13 @@ export async function registerRoutes(
 
   app.get("/api/admin/exercises", async (req, res) => {
     try {
+      const adminUserId = req.headers['x-user-id'] as string;
+      const adminUser = adminUserId ? await storage.getUser(adminUserId) : null;
+      
+      if (!adminUser?.isAdmin) {
+        return res.status(403).json({ error: "Unauthorized" });
+      }
+
       const dbExercises = await storage.getAllExercises();
       res.json(dbExercises);
     } catch (error) {
@@ -267,6 +281,13 @@ export async function registerRoutes(
 
   app.post("/api/admin/exercises", async (req, res) => {
     try {
+      const adminUserId = req.headers['x-user-id'] as string;
+      const adminUser = adminUserId ? await storage.getUser(adminUserId) : null;
+      
+      if (!adminUser?.isAdmin) {
+        return res.status(403).json({ error: "Unauthorized" });
+      }
+
       const exercise = req.body;
       const created = await storage.createExercise(exercise);
       res.json(created);
@@ -278,6 +299,13 @@ export async function registerRoutes(
 
   app.patch("/api/admin/exercises/:id", async (req, res) => {
     try {
+      const adminUserId = req.headers['x-user-id'] as string;
+      const adminUser = adminUserId ? await storage.getUser(adminUserId) : null;
+      
+      if (!adminUser?.isAdmin) {
+        return res.status(403).json({ error: "Unauthorized" });
+      }
+
       const { id } = req.params;
       const exercise = req.body;
       const updated = await storage.updateExercise(id, exercise);
@@ -293,6 +321,13 @@ export async function registerRoutes(
 
   app.delete("/api/admin/exercises/:id", async (req, res) => {
     try {
+      const adminUserId = req.headers['x-user-id'] as string;
+      const adminUser = adminUserId ? await storage.getUser(adminUserId) : null;
+      
+      if (!adminUser?.isAdmin) {
+        return res.status(403).json({ error: "Unauthorized" });
+      }
+
       const { id } = req.params;
       await storage.deleteExercise(id);
       res.json({ success: true });

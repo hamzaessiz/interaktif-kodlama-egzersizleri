@@ -11,18 +11,32 @@ export default function AdminPanel() {
 
   const { data: users = [], refetch: refetchUsers } = useQuery({
     queryKey: ['/api/admin/users'],
-    queryFn: () => fetch('/api/admin/users').then(r => r.json()).catch(() => []),
+    queryFn: async () => {
+      const userId_local = localStorage.getItem('userId');
+      const res = await fetch('/api/admin/users', {
+        headers: { 'x-user-id': userId_local || '' }
+      });
+      if (!res.ok) return [];
+      return res.json();
+    },
   });
 
   const { data: exercises = [] } = useQuery({
     queryKey: ['/api/admin/exercises'],
-    queryFn: () => fetch('/api/admin/exercises').then(r => r.json()).catch(() => []),
+    queryFn: async () => {
+      const userId_local = localStorage.getItem('userId');
+      const res = await fetch('/api/admin/exercises', {
+        headers: { 'x-user-id': userId_local || '' }
+      });
+      if (!res.ok) return [];
+      return res.json();
+    },
   });
 
   const handleToggleAdmin = async (userId: string, isAdmin: boolean) => {
     try {
       const userId_local = localStorage.getItem('userId');
-      await fetch(`/api/admin/users/${userId}`, {
+      const res = await fetch(`/api/admin/users/${userId}`, {
         method: 'PATCH',
         headers: { 
           'Content-Type': 'application/json',
@@ -30,6 +44,11 @@ export default function AdminPanel() {
         },
         body: JSON.stringify({ isAdmin: !isAdmin }),
       });
+      if (!res.ok) {
+        const error = await res.json();
+        console.error('Error updating user:', error);
+        return;
+      }
       queryClient.invalidateQueries({ queryKey: ['/api/admin/users'] });
     } catch (error) {
       console.error('Error updating user:', error);
@@ -40,12 +59,17 @@ export default function AdminPanel() {
     if (confirm('Bu kullanıcıyı silmek istediğinize emin misiniz?')) {
       try {
         const userId_local = localStorage.getItem('userId');
-        await fetch(`/api/admin/users/${userId}`, { 
+        const res = await fetch(`/api/admin/users/${userId}`, { 
           method: 'DELETE',
           headers: {
             'x-user-id': userId_local || ''
           }
         });
+        if (!res.ok) {
+          const error = await res.json();
+          console.error('Error deleting user:', error);
+          return;
+        }
         queryClient.invalidateQueries({ queryKey: ['/api/admin/users'] });
       } catch (error) {
         console.error('Error deleting user:', error);
