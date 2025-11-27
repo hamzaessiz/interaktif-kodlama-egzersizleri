@@ -314,26 +314,27 @@ export default function AdminPanel() {
           {/* Exercises Tab */}
           {activeTab === 'exercises' && (
             <div className="space-y-4">
-              {/* Language Tabs */}
-              <div className="flex gap-2">
-                <Button
-                  onClick={() => setLanguageTab('csharp')}
-                  variant={languageTab === 'csharp' ? 'default' : 'outline'}
-                  size="sm"
-                >
-                  C#
-                </Button>
-                <Button
-                  onClick={() => setLanguageTab('python')}
-                  variant={languageTab === 'python' ? 'default' : 'outline'}
-                  size="sm"
-                >
-                  Python
-                </Button>
-              </div>
+              {/* Language and Actions */}
+              <div className="flex items-center gap-3 mb-6">
+                <div className="flex gap-1 bg-muted p-1 rounded-lg">
+                  <Button
+                    onClick={() => setLanguageTab('csharp')}
+                    variant={languageTab === 'csharp' ? 'default' : 'ghost'}
+                    size="sm"
+                    className="rounded-md"
+                  >
+                    C#
+                  </Button>
+                  <Button
+                    onClick={() => setLanguageTab('python')}
+                    variant={languageTab === 'python' ? 'default' : 'ghost'}
+                    size="sm"
+                    className="rounded-md"
+                  >
+                    Python
+                  </Button>
+                </div>
 
-              {/* Search and Actions */}
-              <div className="flex gap-2">
                 <div className="relative flex-1">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                   <Input
@@ -343,12 +344,14 @@ export default function AdminPanel() {
                     className="pl-10"
                   />
                 </div>
+
                 <Button
                   onClick={() => setEditingExercise('new')}
                   size="sm"
+                  className="gap-2"
                   data-testid="button-add-exercise"
                 >
-                  <Plus className="w-4 h-4 mr-1" />
+                  <Plus className="w-4 h-4" />
                   Ekle
                 </Button>
                 <Button
@@ -356,30 +359,34 @@ export default function AdminPanel() {
                   disabled={isImporting || exercises.length > 0}
                   size="sm"
                   variant="outline"
+                  className="gap-2"
                 >
-                  <Download className="w-4 h-4 mr-1" />
+                  <Download className="w-4 h-4" />
                   {isImporting ? 'Yükleniyor...' : 'Yükle'}
                 </Button>
               </div>
 
               {/* Exercises Grid */}
               {exercisesLoading ? (
-                <Card className="p-4">Yükleniyor...</Card>
+                <div className="flex items-center justify-center py-12">
+                  <div className="animate-spin w-8 h-8 border-4 border-primary/20 border-t-primary rounded-full"></div>
+                </div>
               ) : filteredExercises.length > 0 ? (
-                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 max-h-[calc(100vh-300px)] overflow-y-auto pr-4">
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                   {filteredExercises.map((ex: Exercise) => (
-                    <Card key={ex.id} className="p-4 flex flex-col">
-                      <h3 className="font-bold text-sm">{ex.title}</h3>
-                      <p className="text-xs text-muted-foreground mt-1 mb-3">{ex.description}</p>
-                      <div className="flex gap-2 flex-wrap mb-3 flex-1">
-                        <Badge variant="outline" className="text-xs">{ex.category}</Badge>
-                        <Badge variant="outline" className="text-xs">{ex.difficulty}</Badge>
+                    <Card key={ex.id} className="p-4 flex flex-col hover-elevate transition-all">
+                      <div className="mb-3">
+                        <h3 className="font-bold text-sm line-clamp-2">{ex.title}</h3>
+                        <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{ex.description}</p>
                       </div>
-                      <div className="flex gap-2 pt-3 border-t">
+                      <div className="flex gap-1 flex-wrap mb-3">
+                        <Badge variant="secondary" className="text-xs">{ex.difficulty}</Badge>
+                        <Badge variant="outline" className="text-xs">{ex.category}</Badge>
+                      </div>
+                      <div className="mt-auto flex gap-2 pt-3 border-t">
                         <Button
                           onClick={() => setEditingExercise(ex)}
                           size="sm"
-                          variant="outline"
                           className="flex-1"
                         >
                           <Edit2 className="w-3 h-3 mr-1" />
@@ -389,18 +396,21 @@ export default function AdminPanel() {
                           onClick={() => handleDeleteExercise(ex.id)}
                           size="sm"
                           variant="ghost"
-                          className="text-destructive"
+                          className="px-2"
                         >
-                          <Trash2 className="w-3 h-3" />
+                          <Trash2 className="w-4 h-4" />
                         </Button>
                       </div>
                     </Card>
                   ))}
                 </div>
               ) : (
-                <Card className="p-8 text-center text-muted-foreground">
-                  Egzersiz yok
-                </Card>
+                <div className="col-span-full flex items-center justify-center py-12">
+                  <Card className="p-8 text-center text-muted-foreground max-w-sm">
+                    <p className="mb-2">Egzersiz yok</p>
+                    <p className="text-xs">Yeni egzersiz eklemek için "Ekle" butonuna tıklayın</p>
+                  </Card>
+                </div>
               )}
             </div>
           )}

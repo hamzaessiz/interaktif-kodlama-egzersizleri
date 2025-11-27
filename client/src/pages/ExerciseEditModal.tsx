@@ -70,24 +70,50 @@ export default function ExerciseEditModal({
   onSave,
 }: ExerciseEditModalProps) {
   const isNew = exercise === 'new';
-  const [title, setTitle] = useState(exercise && exercise !== 'new' ? exercise.title : '');
-  const [description, setDescription] = useState(exercise && exercise !== 'new' ? exercise.description : '');
-  const [starterCode, setStarterCode] = useState(exercise && exercise !== 'new' ? exercise.starterCode : '');
-  const [difficulty, setDifficulty] = useState(exercise && exercise !== 'new' ? exercise.difficulty : 'Kolay');
-  const [category, setCategory] = useState(exercise && exercise !== 'new' ? exercise.category : 'variables');
-  const [solution, setSolution] = useState(exercise && exercise !== 'new' ? exercise.solution : '');
-  const [instructions, setInstructions] = useState<string[]>(exercise && exercise !== 'new' ? exercise.instructions : []);
-  const [hints, setHints] = useState<string[]>(exercise && exercise !== 'new' ? exercise.hints : []);
-  const [testCases, setTestCases] = useState<TestCase[]>(exercise && exercise !== 'new' ? exercise.testCases : []);
+  const [title, setTitle] = useState('');
+  const [description, setDescription] = useState('');
+  const [starterCode, setStarterCode] = useState('');
+  const [difficulty, setDifficulty] = useState<'Kolay' | 'Orta' | 'Zor'>('Kolay');
+  const [category, setCategory] = useState('variables');
+  const [solution, setSolution] = useState('');
+  const [instructions, setInstructions] = useState<string[]>([]);
+  const [hints, setHints] = useState<string[]>([]);
+  const [testCases, setTestCases] = useState<TestCase[]>([]);
 
-  // Auto-fill boilerplate code when category changes
+  // Load exercise data when exercise changes
   useEffect(() => {
+    if (exercise && exercise !== 'new') {
+      setTitle(exercise.title);
+      setDescription(exercise.description);
+      setStarterCode(exercise.starterCode);
+      setDifficulty(exercise.difficulty);
+      setCategory(exercise.category);
+      setSolution(exercise.solution);
+      setInstructions(exercise.instructions || []);
+      setHints(exercise.hints || []);
+      setTestCases(exercise.testCases || []);
+    } else {
+      setTitle('');
+      setDescription('');
+      setStarterCode('');
+      setDifficulty('Kolay');
+      setCategory('variables');
+      setSolution('');
+      setInstructions([]);
+      setHints([]);
+      setTestCases([]);
+    }
+  }, [exercise]);
+
+  // Auto-fill boilerplate code when category changes (only for new exercises)
+  useEffect(() => {
+    if (!isNew) return;
     const key = category as keyof typeof BOILERPLATE_CODE;
     if (BOILERPLATE_CODE[key]) {
       setStarterCode(BOILERPLATE_CODE[key].starter);
       setSolution(BOILERPLATE_CODE[key].solution);
     }
-  }, [category]);
+  }, [category, isNew]);
 
   const handleSave = () => {
     if (!exercise) return;
