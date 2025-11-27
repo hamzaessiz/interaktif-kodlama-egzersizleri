@@ -34,6 +34,13 @@ const categoryIcons: Record<Category, typeof Variable> = {
   operators: Plus,
   functions: Code2,
   classes: User,
+  py_variables: Variable,
+  py_conditionals: GitBranch,
+  py_loops: Repeat,
+  py_operators: Plus,
+  py_functions: Code2,
+  py_lists: Code2,
+  py_dictionaries: Code2,
 };
 
 function StatusIcon({ status }: { status: Exercise['status'] }) {
@@ -68,9 +75,16 @@ export default function ExerciseSidebar({ exercises, currentExerciseId, onSelect
     loops: false,
     functions: false,
     classes: false,
+    py_variables: false,
+    py_operators: false,
+    py_conditionals: false,
+    py_loops: false,
+    py_functions: false,
+    py_lists: false,
+    py_dictionaries: false,
   });
 
-  const categories: Category[] = ['variables', 'operators', 'conditionals', 'loops', 'functions', 'classes'];
+  const categories: Category[] = ['variables', 'operators', 'conditionals', 'loops', 'functions', 'classes', 'py_variables', 'py_operators', 'py_conditionals', 'py_loops', 'py_functions', 'py_lists', 'py_dictionaries'];
 
   const toggleCategory = (category: Category) => {
     setOpenCategories(prev => ({ ...prev, [category]: !prev[category] }));

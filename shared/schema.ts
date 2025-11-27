@@ -38,7 +38,7 @@ export type UserProgress = typeof userProgress.$inferSelect;
 
 export type Difficulty = 'Kolay' | 'Orta' | 'Zor';
 export type ExerciseStatus = 'completed' | 'in_progress' | 'locked';
-export type Category = 'variables' | 'operators' | 'conditionals' | 'loops' | 'functions' | 'classes';
+export type Category = 'variables' | 'operators' | 'conditionals' | 'loops' | 'functions' | 'classes' | 'py_variables' | 'py_operators' | 'py_conditionals' | 'py_loops' | 'py_functions' | 'py_lists' | 'py_dictionaries';
 
 export interface TestCase {
   id: string;
@@ -72,4 +72,11 @@ export const categoryNames: Record<Category, string> = {
   loops: 'Döngüler',
   functions: 'Fonksiyonlar',
   classes: 'Sınıflar ve Nesneler',
+  py_variables: '[Python] Değişkenler',
+  py_operators: '[Python] Operatörler',
+  py_conditionals: '[Python] Koşullar',
+  py_loops: '[Python] Döngüler',
+  py_functions: '[Python] Fonksiyonlar',
+  py_lists: '[Python] Listeler',
+  py_dictionaries: '[Python] Sözlükler',
 };

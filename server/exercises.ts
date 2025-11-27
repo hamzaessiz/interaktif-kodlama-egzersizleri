@@ -1567,6 +1567,808 @@ class Program
     ],
     status: 'in_progress',
   },
+
+  // PYTHON - Değişkenler
+  {
+    id: 'py-var-1',
+    title: 'İlk Değişken',
+    category: 'py_variables',
+    difficulty: 'Kolay',
+    description: 'Python dilinde değişken tanımlamayı öğrenin.',
+    instructions: [
+      'Bir değişken tanımlayın ve adını `sayi` koyun.',
+      'Bu değişkene `42` değerini atayın.',
+      'Değişkeni yazdırın.',
+    ],
+    hints: [
+      'Python\'da değişken tanımı: degiskenAdi = deger',
+      'print() fonksiyonu ile yazdırabilirsiniz.',
+    ],
+    starterCode: `# Buraya kodunuzu yazın
+
+`,
+    solution: `sayi = 42
+print(sayi)
+`,
+    testCases: [
+      { id: 't1', name: 'Değişken tanımlı mı?', description: 'sayi değişkeni tanımlanmalı', expected: 'sayi = 42', pattern: 'sayi\\s*=\\s*42' },
+      { id: 't2', name: 'Yazdırıldı mı?', description: 'print fonksiyonu kullanılmalı', expected: 'print(sayi)', pattern: 'print\\s*\\(\\s*sayi\\s*\\)' },
+    ],
+    status: 'in_progress',
+  },
+  {
+    id: 'py-var-2',
+    title: 'String Değişken',
+    category: 'py_variables',
+    difficulty: 'Kolay',
+    description: 'Metin türünde değişken tanımlayın.',
+    instructions: [
+      'String bir değişken tanımlayın: `mesaj = "Merhaba Python!"`',
+      'Değişkeni yazdırın.',
+    ],
+    hints: [
+      'String\'ler çift veya tek tırnak ile tanımlanır.',
+    ],
+    starterCode: `# Buraya kodunuzu yazın
+
+`,
+    solution: `mesaj = "Merhaba Python!"
+print(mesaj)
+`,
+    testCases: [
+      { id: 't1', name: 'String tanımlı mı?', description: 'mesaj değişkeni tanımlanmalı', expected: 'mesaj =', pattern: 'mesaj\\s*=' },
+      { id: 't2', name: 'Yazdırıldı mı?', description: 'print kullanılmalı', expected: 'print', pattern: 'print' },
+    ],
+    status: 'in_progress',
+  },
+  {
+    id: 'py-var-3',
+    title: 'Çoklu Değişken',
+    category: 'py_variables',
+    difficulty: 'Kolay',
+    description: 'Aynı satırda birden fazla değişken tanımlayın.',
+    instructions: [
+      'a, b, c = 1, 2, 3 ile birden fazla değişken tanımlayın.',
+      'Hepsini yazdırın.',
+    ],
+    hints: [
+      'Python\'da aynı satırda birden fazla atama yapılabilir.',
+    ],
+    starterCode: `# Buraya kodunuzu yazın
+
+`,
+    solution: `a, b, c = 1, 2, 3
+print(a)
+print(b)
+print(c)
+`,
+    testCases: [
+      { id: 't1', name: 'Çoklu atama var mı?', description: 'a, b, c = atması olmalı', expected: 'a, b, c', pattern: '[a-z],\\s*[a-z],\\s*[a-z]' },
+      { id: 't2', name: 'Yazdırılıyor mu?', description: 'print kullanılmalı', expected: 'print', pattern: 'print' },
+    ],
+    status: 'in_progress',
+  },
+  {
+    id: 'py-var-4',
+    title: 'Değişken Türü',
+    category: 'py_variables',
+    difficulty: 'Orta',
+    description: 'Değişkenlerin türünü öğrenin.',
+    instructions: [
+      'x = 10, y = "metin", z = 3.14 tanımlayın.',
+      'Her birinin türünü type() ile bulun ve yazdırın.',
+    ],
+    hints: [
+      'type() fonksiyonu değişkenin türünü gösterir.',
+      'type(x) kullanabilirsiniz.',
+    ],
+    starterCode: `# Buraya kodunuzu yazın
+
+`,
+    solution: `x = 10
+y = "metin"
+z = 3.14
+print(type(x))
+print(type(y))
+print(type(z))
+`,
+    testCases: [
+      { id: 't1', name: 'type() kullanıldı mı?', description: 'type() fonksiyonu kullanılmalı', expected: 'type', pattern: 'type' },
+      { id: 't2', name: 'Yazdırılıyor mu?', description: 'print ile yazdırılmalı', expected: 'print', pattern: 'print' },
+    ],
+    status: 'in_progress',
+  },
+
+  // PYTHON - Operatörler
+  {
+    id: 'py-op-1',
+    title: 'Aritmetik Operatörler',
+    category: 'py_operators',
+    difficulty: 'Kolay',
+    description: 'Temel matematik işlemleri yapın.',
+    instructions: [
+      'a = 10, b = 3 tanımlayın.',
+      '+, -, *, /, % işlemlerini yapıp yazdırın.',
+    ],
+    hints: [
+      '+ toplama, - çıkarma, * çarpma, / bölme, % mod',
+    ],
+    starterCode: `# Buraya kodunuzu yazın
+
+`,
+    solution: `a = 10
+b = 3
+print(a + b)
+print(a - b)
+print(a * b)
+print(a / b)
+print(a % b)
+`,
+    testCases: [
+      { id: 't1', name: 'Toplama var mı?', description: '+', expected: '+', pattern: '\\+' },
+      { id: 't2', name: 'Mod var mı?', description: '%', expected: '%', pattern: '%' },
+    ],
+    status: 'in_progress',
+  },
+  {
+    id: 'py-op-2',
+    title: 'Karşılaştırma Operatörleri',
+    category: 'py_operators',
+    difficulty: 'Kolay',
+    description: 'Değerleri karşılaştırın.',
+    instructions: [
+      'a = 5, b = 8 tanımlayın.',
+      '==, !=, <, >, <=, >= karşılaştırmasını yapıp yazdırın.',
+    ],
+    hints: [
+      '== eşit, != eşit değil, < küçük',
+    ],
+    starterCode: `# Buraya kodunuzu yazın
+
+`,
+    solution: `a = 5
+b = 8
+print(a == b)
+print(a != b)
+print(a < b)
+print(a > b)
+print(a <= b)
+print(a >= b)
+`,
+    testCases: [
+      { id: 't1', name: 'Eşit var mı?', description: '==', expected: '==', pattern: '==' },
+      { id: 't2', name: 'Küçük var mı?', description: '<', expected: '<', pattern: '<' },
+    ],
+    status: 'in_progress',
+  },
+  {
+    id: 'py-op-3',
+    title: 'Mantıksal Operatörler',
+    category: 'py_operators',
+    difficulty: 'Orta',
+    description: 'and, or, not operatörlerini kullanın.',
+    instructions: [
+      'a = True, b = False tanımlayın.',
+      'and, or, not işlemlerini yapıp yazdırın.',
+    ],
+    hints: [
+      'and, or, not Python\'da mantıksal operatörlerdir.',
+    ],
+    starterCode: `# Buraya kodunuzu yazın
+
+`,
+    solution: `a = True
+b = False
+print(a and b)
+print(a or b)
+print(not a)
+`,
+    testCases: [
+      { id: 't1', name: 'and var mı?', description: 'and', expected: 'and', pattern: 'and' },
+      { id: 't2', name: 'or var mı?', description: 'or', expected: 'or', pattern: 'or' },
+      { id: 't3', name: 'not var mı?', description: 'not', expected: 'not', pattern: 'not' },
+    ],
+    status: 'in_progress',
+  },
+  {
+    id: 'py-op-4',
+    title: 'Atama Operatörleri',
+    category: 'py_operators',
+    difficulty: 'Orta',
+    description: '+=, -=, *=, /= gibi kısayolları kullanın.',
+    instructions: [
+      'x = 10 tanımlayın.',
+      '+=, -=, *=, /= kullanıp sonuçları yazdırın.',
+    ],
+    hints: [
+      'x += 5 aynı x = x + 5 ile',
+    ],
+    starterCode: `# Buraya kodunuzu yazın
+
+`,
+    solution: `x = 10
+x += 5
+print(x)
+x -= 3
+print(x)
+x *= 2
+print(x)
+x /= 4
+print(x)
+`,
+    testCases: [
+      { id: 't1', name: '+= var mı?', description: '+=', expected: '+=', pattern: '\\+=' },
+      { id: 't2', name: '-= var mı?', description: '-=', expected: '-=', pattern: '-=' },
+    ],
+    status: 'in_progress',
+  },
+
+  // PYTHON - Koşullar
+  {
+    id: 'py-cond-1',
+    title: 'If Yapısı',
+    category: 'py_conditionals',
+    difficulty: 'Kolay',
+    description: 'if koşulunu kullanın.',
+    instructions: [
+      'yas = 18 tanımlayın.',
+      'Eğer yas >= 18 ise "Yetişkin" yazdırın.',
+    ],
+    hints: [
+      'if koşul:',
+      '    # kod',
+    ],
+    starterCode: `# Buraya kodunuzu yazın
+
+`,
+    solution: `yas = 18
+if yas >= 18:
+    print("Yetişkin")
+`,
+    testCases: [
+      { id: 't1', name: 'if var mı?', description: 'if', expected: 'if', pattern: 'if' },
+      { id: 't2', name: 'Koşul doğru mu?', description: '>=', expected: '>=', pattern: '>=' },
+      { id: 't3', name: 'Yazdırıldı mı?', description: 'print', expected: 'Yetişkin', pattern: 'Yetişkin' },
+    ],
+    status: 'in_progress',
+  },
+  {
+    id: 'py-cond-2',
+    title: 'If-Else Yapısı',
+    category: 'py_conditionals',
+    difficulty: 'Kolay',
+    description: 'if-else koşulunu kullanın.',
+    instructions: [
+      'sayi = 7 tanımlayın.',
+      'Çift ise "Çift", değilse "Tek" yazdırın.',
+    ],
+    hints: [
+      'sayi % 2 == 0 ile çift kontrolü yapabilirsiniz.',
+    ],
+    starterCode: `# Buraya kodunuzu yazın
+
+`,
+    solution: `sayi = 7
+if sayi % 2 == 0:
+    print("Çift")
+else:
+    print("Tek")
+`,
+    testCases: [
+      { id: 't1', name: 'if var mı?', description: 'if', expected: 'if', pattern: 'if' },
+      { id: 't2', name: 'else var mı?', description: 'else', expected: 'else', pattern: 'else' },
+      { id: 't3', name: 'Mod var mı?', description: '%', expected: '%', pattern: '%' },
+    ],
+    status: 'in_progress',
+  },
+  {
+    id: 'py-cond-3',
+    title: 'elif Zinciri',
+    category: 'py_conditionals',
+    difficulty: 'Orta',
+    description: 'elif ile birden fazla koşul kontrolü yapın.',
+    instructions: [
+      'puan = 75 tanımlayın.',
+      '>= 90: AA, >= 80: BA, >= 70: BB, diğer: CC yazdırın.',
+    ],
+    hints: [
+      'elif anahtar kelimesini kullanın.',
+    ],
+    starterCode: `# Buraya kodunuzu yazın
+
+`,
+    solution: `puan = 75
+if puan >= 90:
+    print("AA")
+elif puan >= 80:
+    print("BA")
+elif puan >= 70:
+    print("BB")
+else:
+    print("CC")
+`,
+    testCases: [
+      { id: 't1', name: 'elif var mı?', description: 'elif', expected: 'elif', pattern: 'elif' },
+      { id: 't2', name: 'Koşullar doğru mu?', description: '>=', expected: '>=', pattern: '>=' },
+    ],
+    status: 'in_progress',
+  },
+  {
+    id: 'py-cond-4',
+    title: 'Ternary (Üçlü) Operatör',
+    category: 'py_conditionals',
+    difficulty: 'Orta',
+    description: 'Kısa koşul ifadesini kullanın.',
+    instructions: [
+      'puan = 65 tanımlayın.',
+      'puan >= 50 ise "Geçti" değilse "Kaldı" atayıp yazdırın.',
+    ],
+    hints: [
+      'Python\'da: sonuc = "Geçti" if koşul else "Kaldı"',
+    ],
+    starterCode: `# Buraya kodunuzu yazın
+
+`,
+    solution: `puan = 65
+sonuc = "Geçti" if puan >= 50 else "Kaldı"
+print(sonuc)
+`,
+    testCases: [
+      { id: 't1', name: 'if-else var mı?', description: 'if', expected: 'if', pattern: 'if' },
+      { id: 't2', name: '"Geçti" var mı?', description: 'Geçti', expected: 'Geçti', pattern: 'Geçti' },
+    ],
+    status: 'in_progress',
+  },
+
+  // PYTHON - Döngüler
+  {
+    id: 'py-loop-1',
+    title: 'For Döngüsü',
+    category: 'py_loops',
+    difficulty: 'Kolay',
+    description: 'for döngüsü ile tekrar yapın.',
+    instructions: [
+      'for i in range(1, 6) ile 1\'den 5\'e kadar yazdırın.',
+    ],
+    hints: [
+      'for i in range(1, 6):',
+      '    print(i)',
+    ],
+    starterCode: `# Buraya kodunuzu yazın
+
+`,
+    solution: `for i in range(1, 6):
+    print(i)
+`,
+    testCases: [
+      { id: 't1', name: 'for var mı?', description: 'for', expected: 'for', pattern: 'for' },
+      { id: 't2', name: 'range var mı?', description: 'range', expected: 'range', pattern: 'range' },
+      { id: 't3', name: 'print var mı?', description: 'print', expected: 'print', pattern: 'print' },
+    ],
+    status: 'in_progress',
+  },
+  {
+    id: 'py-loop-2',
+    title: 'While Döngüsü',
+    category: 'py_loops',
+    difficulty: 'Kolay',
+    description: 'while döngüsü ile geri sayım yapın.',
+    instructions: [
+      'sayac = 5 ile başlayıp 1\'e kadar geri sayım yapın.',
+    ],
+    hints: [
+      'while sayac >= 1:',
+      '    print(sayac)',
+      '    sayac -= 1',
+    ],
+    starterCode: `# Buraya kodunuzu yazın
+
+`,
+    solution: `sayac = 5
+while sayac >= 1:
+    print(sayac)
+    sayac -= 1
+`,
+    testCases: [
+      { id: 't1', name: 'while var mı?', description: 'while', expected: 'while', pattern: 'while' },
+      { id: 't2', name: 'Azaltma var mı?', description: '-=', expected: '-=', pattern: '-=' },
+    ],
+    status: 'in_progress',
+  },
+  {
+    id: 'py-loop-3',
+    title: 'List Üzerinde Döngü',
+    category: 'py_loops',
+    difficulty: 'Orta',
+    description: 'Liste üzerinde for döngüsü yapın.',
+    instructions: [
+      'meyveler = ["Elma", "Armut", "Muz"] tanımlayın.',
+      'for ile tüm meyveleri yazdırın.',
+    ],
+    hints: [
+      'for meyve in meyveler:',
+      '    print(meyve)',
+    ],
+    starterCode: `# Buraya kodunuzu yazın
+
+`,
+    solution: `meyveler = ["Elma", "Armut", "Muz"]
+for meyve in meyveler:
+    print(meyve)
+`,
+    testCases: [
+      { id: 't1', name: 'Liste var mı?', description: 'meyveler', expected: 'meyveler', pattern: 'meyveler' },
+      { id: 't2', name: 'for var mı?', description: 'for', expected: 'for', pattern: 'for' },
+      { id: 't3', name: 'in var mı?', description: 'in', expected: 'in', pattern: 'in' },
+    ],
+    status: 'in_progress',
+  },
+  {
+    id: 'py-loop-4',
+    title: 'Break ve Continue',
+    category: 'py_loops',
+    difficulty: 'Orta',
+    description: 'break ve continue kullanın.',
+    instructions: [
+      'for i in range(1, 6) döngüsü içinde 3\'e gelince break yapın.',
+    ],
+    hints: [
+      'if i == 3:',
+      '    break',
+    ],
+    starterCode: `# Buraya kodunuzu yazın
+
+`,
+    solution: `for i in range(1, 6):
+    if i == 3:
+        break
+    print(i)
+`,
+    testCases: [
+      { id: 't1', name: 'for var mı?', description: 'for', expected: 'for', pattern: 'for' },
+      { id: 't2', name: 'if var mı?', description: 'if', expected: 'if', pattern: 'if' },
+      { id: 't3', name: 'break var mı?', description: 'break', expected: 'break', pattern: 'break' },
+    ],
+    status: 'in_progress',
+  },
+
+  // PYTHON - Fonksiyonlar
+  {
+    id: 'py-func-1',
+    title: 'İlk Fonksiyon',
+    category: 'py_functions',
+    difficulty: 'Kolay',
+    description: 'Basit bir fonksiyon yazın.',
+    instructions: [
+      'merhaba isminde fonksiyon oluşturun.',
+      'Bu fonksiyon "Merhaba Dünya!" yazdırsın.',
+      'Fonksiyonu çağırın.',
+    ],
+    hints: [
+      'def merhaba():',
+      '    print("Merhaba Dünya!")',
+    ],
+    starterCode: `# Buraya kodunuzu yazın
+
+`,
+    solution: `def merhaba():
+    print("Merhaba Dünya!")
+
+merhaba()
+`,
+    testCases: [
+      { id: 't1', name: 'def var mı?', description: 'def', expected: 'def', pattern: 'def' },
+      { id: 't2', name: 'Fonksiyon adı doğru mu?', description: 'merhaba', expected: 'merhaba', pattern: 'merhaba' },
+      { id: 't3', name: 'Çağrılıyor mu?', description: 'merhaba()', expected: 'merhaba()', pattern: 'merhaba\\s*\\(\\s*\\)' },
+    ],
+    status: 'in_progress',
+  },
+  {
+    id: 'py-func-2',
+    title: 'Parametreli Fonksiyon',
+    category: 'py_functions',
+    difficulty: 'Kolay',
+    description: 'Parametre alan fonksiyon yazın.',
+    instructions: [
+      'selamla isminde fonksiyon oluşturun.',
+      'Parametre olarak isim alıp yazdırsın.',
+      'Fonksiyonu "Ali" ile çağırın.',
+    ],
+    hints: [
+      'def selamla(ad):',
+      '    print("Merhaba " + ad)',
+    ],
+    starterCode: `# Buraya kodunuzu yazın
+
+`,
+    solution: `def selamla(ad):
+    print("Merhaba " + ad)
+
+selamla("Ali")
+`,
+    testCases: [
+      { id: 't1', name: 'def var mı?', description: 'def', expected: 'def', pattern: 'def' },
+      { id: 't2', name: 'Parametre var mı?', description: 'ad', expected: 'ad', pattern: '\\(ad\\)' },
+      { id: 't3', name: '"Ali" ile çağrılıyor mu?', description: 'Ali', expected: 'Ali', pattern: '"Ali"' },
+    ],
+    status: 'in_progress',
+  },
+  {
+    id: 'py-func-3',
+    title: 'Return ile Değer Döndürme',
+    category: 'py_functions',
+    difficulty: 'Orta',
+    description: 'Fonksiyondan değer döndürün.',
+    instructions: [
+      'topla isminde fonksiyon oluşturun.',
+      'a + b işlemini return edin.',
+      'Sonucu yazdırın.',
+    ],
+    hints: [
+      'def topla(a, b):',
+      '    return a + b',
+    ],
+    starterCode: `# Buraya kodunuzu yazın
+
+`,
+    solution: `def topla(a, b):
+    return a + b
+
+sonuc = topla(5, 3)
+print(sonuc)
+`,
+    testCases: [
+      { id: 't1', name: 'def var mı?', description: 'def', expected: 'def', pattern: 'def' },
+      { id: 't2', name: 'return var mı?', description: 'return', expected: 'return', pattern: 'return' },
+      { id: 't3', name: 'topla(5, 3) var mı?', description: 'topla', expected: 'topla(5, 3)', pattern: 'topla\\s*\\(\\s*5' },
+    ],
+    status: 'in_progress',
+  },
+  {
+    id: 'py-func-4',
+    title: 'Varsayılan Parametre',
+    category: 'py_functions',
+    difficulty: 'Orta',
+    description: 'Varsayılan parametre ile fonksiyon yazın.',
+    instructions: [
+      'selamla(ad, dil="Türkçe") fonksiyonu oluşturun.',
+      'Selamlamayı yazdırın.',
+      'Fonksiyonu "Ali" ile ve "İngilizce" parametresiyle çağırın.',
+    ],
+    hints: [
+      'def selamla(ad, dil="Türkçe"):',
+    ],
+    starterCode: `# Buraya kodunuzu yazın
+
+`,
+    solution: `def selamla(ad, dil="Türkçe"):
+    print(f"Merhaba {ad} ({dil})")
+
+selamla("Ali")
+selamla("Bob", "İngilizce")
+`,
+    testCases: [
+      { id: 't1', name: 'def var mı?', description: 'def', expected: 'def', pattern: 'def' },
+      { id: 't2', name: 'Varsayılan var mı?', description: '=', expected: '=', pattern: '=' },
+      { id: 't3', name: 'Çağrılar var mı?', description: 'selamla', expected: 'selamla', pattern: 'selamla' },
+    ],
+    status: 'in_progress',
+  },
+
+  // PYTHON - Listeler
+  {
+    id: 'py-list-1',
+    title: 'Liste Oluşturma',
+    category: 'py_lists',
+    difficulty: 'Kolay',
+    description: 'Liste oluşturup eleman ekleyin.',
+    instructions: [
+      'sayilar = [1, 2, 3] listesi oluşturun.',
+      'Listeyi yazdırın.',
+      'append() ile 4 ekleyin ve tekrar yazdırın.',
+    ],
+    hints: [
+      'append() metodu liste sonuna eleman ekler.',
+    ],
+    starterCode: `# Buraya kodunuzu yazın
+
+`,
+    solution: `sayilar = [1, 2, 3]
+print(sayilar)
+sayilar.append(4)
+print(sayilar)
+`,
+    testCases: [
+      { id: 't1', name: 'Liste var mı?', description: 'sayilar', expected: 'sayilar', pattern: 'sayilar\\s*=\\s*\\[' },
+      { id: 't2', name: 'append var mı?', description: 'append', expected: 'append', pattern: 'append' },
+      { id: 't3', name: 'print var mı?', description: 'print', expected: 'print', pattern: 'print' },
+    ],
+    status: 'in_progress',
+  },
+  {
+    id: 'py-list-2',
+    title: 'Liste İndeksleme',
+    category: 'py_lists',
+    difficulty: 'Kolay',
+    description: 'Liste elemanlarına erişin.',
+    instructions: [
+      'meyveler = ["Elma", "Armut", "Muz"] tanımlayın.',
+      'İlk elemanı, son elemanı yazdırın.',
+      'Slice ile [0:2] yazdırın.',
+    ],
+    hints: [
+      'İlk eleman: meyveler[0]',
+      'Son eleman: meyveler[-1]',
+      'Slice: meyveler[0:2]',
+    ],
+    starterCode: `# Buraya kodunuzu yazın
+
+`,
+    solution: `meyveler = ["Elma", "Armut", "Muz"]
+print(meyveler[0])
+print(meyveler[-1])
+print(meyveler[0:2])
+`,
+    testCases: [
+      { id: 't1', name: 'İndeks var mı?', description: '[0]', expected: '[0]', pattern: '\\[0\\]' },
+      { id: 't2', name: 'Negatif İndeks var mı?', description: '[-1]', expected: '[-1]', pattern: '\\[-1\\]' },
+      { id: 't3', name: 'Slice var mı?', description: '[0:2]', expected: '[0:2]', pattern: '\\[0:2\\]' },
+    ],
+    status: 'in_progress',
+  },
+  {
+    id: 'py-list-3',
+    title: 'Liste Metotları',
+    category: 'py_lists',
+    difficulty: 'Orta',
+    description: 'Liste metotlarını kullanın.',
+    instructions: [
+      'liste = [3, 1, 4, 1, 5] oluşturun.',
+      'remove(1) ile ilk 1\'i silin.',
+      'sort() ile sıralayıp yazdırın.',
+      'len() ile uzunluğu yazdırın.',
+    ],
+    hints: [
+      'remove() ilk bulunan elemanı siler.',
+      'sort() listeyi sıralar.',
+      'len() uzunluğu döndürür.',
+    ],
+    starterCode: `# Buraya kodunuzu yazın
+
+`,
+    solution: `liste = [3, 1, 4, 1, 5]
+liste.remove(1)
+liste.sort()
+print(liste)
+print(len(liste))
+`,
+    testCases: [
+      { id: 't1', name: 'remove var mı?', description: 'remove', expected: 'remove', pattern: 'remove' },
+      { id: 't2', name: 'sort var mı?', description: 'sort', expected: 'sort', pattern: 'sort' },
+      { id: 't3', name: 'len var mı?', description: 'len', expected: 'len', pattern: 'len' },
+    ],
+    status: 'in_progress',
+  },
+  {
+    id: 'py-list-4',
+    title: 'List Comprehension',
+    category: 'py_lists',
+    difficulty: 'Zor',
+    description: 'List comprehension kullanın.',
+    instructions: [
+      '1\'den 5\'e kadar sayıların karelerini oluşturun.',
+      '[x**2 for x in range(1, 6)] kullanıp yazdırın.',
+    ],
+    hints: [
+      'List comprehension: [eleman for eleman in iterable]',
+      'x**2 karesi hesaplar.',
+    ],
+    starterCode: `# Buraya kodunuzu yazın
+
+`,
+    solution: `kareler = [x**2 for x in range(1, 6)]
+print(kareler)
+`,
+    testCases: [
+      { id: 't1', name: 'Comprehension var mı?', description: '[...]', expected: '[x**2 for x in range', pattern: '\\[.*for.*in.*\\]' },
+      { id: 't2', name: '** var mı?', description: '**', expected: '**', pattern: '\\*\\*' },
+      { id: 't3', name: 'print var mı?', description: 'print', expected: 'print', pattern: 'print' },
+    ],
+    status: 'in_progress',
+  },
+
+  // PYTHON - Sözlükler
+  {
+    id: 'py-dict-1',
+    title: 'Sözlük Oluşturma',
+    category: 'py_dictionaries',
+    difficulty: 'Kolay',
+    description: 'Sözlük oluşturun ve erişin.',
+    instructions: [
+      'person = {"ad": "Ali", "yas": 25} sözlüğü oluşturun.',
+      'ad ve yaş değerlerini yazdırın.',
+    ],
+    hints: [
+      'Sözlük: {"anahtar": "değer"}',
+      'Erişim: sozluk["anahtar"]',
+    ],
+    starterCode: `# Buraya kodunuzu yazın
+
+`,
+    solution: `person = {"ad": "Ali", "yas": 25}
+print(person["ad"])
+print(person["yas"])
+`,
+    testCases: [
+      { id: 't1', name: 'Sözlük var mı?', description: '{}', expected: '{', pattern: '\\{' },
+      { id: 't2', name: 'Anahtarlar var mı?', description: 'ad, yas', expected: 'ad', pattern: '"ad"' },
+      { id: 't3', name: 'Erişim var mı?', description: '["ad"]', expected: '["ad"]', pattern: '\\["ad"\\]' },
+    ],
+    status: 'in_progress',
+  },
+  {
+    id: 'py-dict-2',
+    title: 'Sözlüğe Eleman Ekleme',
+    category: 'py_dictionaries',
+    difficulty: 'Kolay',
+    description: 'Sözlüğe eleman ekleyin.',
+    instructions: [
+      'person = {"ad": "Ali"} oluşturun.',
+      'yas ve sehir anahtarları ekleyin.',
+      'Sözlüğü yazdırın.',
+    ],
+    hints: [
+      'person["yas"] = 25',
+      'person["sehir"] = "İstanbul"',
+    ],
+    starterCode: `# Buraya kodunuzu yazın
+
+`,
+    solution: `person = {"ad": "Ali"}
+person["yas"] = 25
+person["sehir"] = "İstanbul"
+print(person)
+`,
+    testCases: [
+      { id: 't1', name: 'Sözlük var mı?', description: 'person', expected: 'person', pattern: 'person\\s*=' },
+      { id: 't2', name: 'Eleman ekleme var mı?', description: 'person["yas"]', expected: 'person["yas"]', pattern: 'person\\[' },
+      { id: 't3', name: 'print var mı?', description: 'print', expected: 'print', pattern: 'print' },
+    ],
+    status: 'in_progress',
+  },
+  {
+    id: 'py-dict-3',
+    title: 'Sözlük Metotları',
+    category: 'py_dictionaries',
+    difficulty: 'Orta',
+    description: 'Sözlük metotlarını kullanın.',
+    instructions: [
+      'person = {"ad": "Ali", "yas": 25} oluşturun.',
+      'keys(), values(), items() metotlarını yazdırın.',
+      '"ad" anahtarını silin (del) ve yazdırın.',
+    ],
+    hints: [
+      'keys() tüm anahtarları döndürür.',
+      'values() tüm değerleri döndürür.',
+      'del sozluk["anahtar"] ile siler.',
+    ],
+    starterCode: `# Buraya kodunuzu yazın
+
+`,
+    solution: `person = {"ad": "Ali", "yas": 25}
+print(person.keys())
+print(person.values())
+print(person.items())
+del person["ad"]
+print(person)
+`,
+    testCases: [
+      { id: 't1', name: 'keys var mı?', description: 'keys', expected: 'keys', pattern: 'keys' },
+      { id: 't2', name: 'values var mı?', description: 'values', expected: 'values', pattern: 'values' },
+      { id: 't3', name: 'del var mı?', description: 'del', expected: 'del', pattern: 'del' },
+    ],
+    status: 'in_progress',
+  },
 ];
 
 export function getExerciseById(id: string): Exercise | undefined {
