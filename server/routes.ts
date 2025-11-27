@@ -206,10 +206,12 @@ export async function registerRoutes(
           .map(p => p.exerciseId);
 
         const MASTER_ADMIN_ID = 'da8f90fc-540b-4faa-ae0e-8531f4c4d251';
+        const isMasterAdmin = user.id === MASTER_ADMIN_ID;
         return {
           userId: user.id,
           username: user.username,
-          role: user.id === MASTER_ADMIN_ID ? 'master_admin' : (user.role || 'user'),
+          isAdmin: user.isAdmin,
+          isMasterAdmin,
           completed,
           total: exercises.length,
           completedExercises,
@@ -226,14 +228,13 @@ export async function registerRoutes(
   app.patch("/api/admin/users/:id", async (req, res) => {
     try {
       const { id } = req.params;
-      const { role } = req.body;
+      const { isAdmin } = req.body;
       const adminUserId = req.headers['x-user-id'] as string;
-      const adminUser = adminUserId ? await storage.getUser(adminUserId) : null;
       const MASTER_ADMIN_ID = 'da8f90fc-540b-4faa-ae0e-8531f4c4d251';
       
-      // Only master admin can change roles
+      // Only master admin can modify users
       if (adminUserId !== MASTER_ADMIN_ID) {
-        return res.status(403).json({ error: "Only master admin can change roles" });
+        return res.status(403).json({ error: "Only master admin can modify users" });
       }
       
       // Master admin cannot be changed
@@ -241,7 +242,7 @@ export async function registerRoutes(
         return res.status(403).json({ error: "Master admin cannot be modified" });
       }
       
-      const updated = await storage.updateUser(id, { role });
+      const updated = await storage.updateUser(id, { isAdmin });
       if (!updated) {
         return res.status(404).json({ error: "User not found" });
       }
@@ -299,8 +300,8 @@ export async function registerRoutes(
       const adminUser = adminUserId ? await storage.getUser(adminUserId) : null;
       const MASTER_ADMIN_ID = 'da8f90fc-540b-4faa-ae0e-8531f4c4d251';
       
-      // Master admin and editors can create exercises
-      if (adminUserId !== MASTER_ADMIN_ID && adminUser?.role !== 'editor') {
+      // Master admin can create exercises
+      if (adminUserId !== MASTER_ADMIN_ID) {
         return res.status(403).json({ error: "Unauthorized" });
       }
 
@@ -316,11 +317,10 @@ export async function registerRoutes(
   app.patch("/api/admin/exercises/:id", async (req, res) => {
     try {
       const adminUserId = req.headers['x-user-id'] as string;
-      const adminUser = adminUserId ? await storage.getUser(adminUserId) : null;
       const MASTER_ADMIN_ID = 'da8f90fc-540b-4faa-ae0e-8531f4c4d251';
       
-      // Master admin and editors can update exercises
-      if (adminUserId !== MASTER_ADMIN_ID && adminUser?.role !== 'editor') {
+      // Master admin can update exercises
+      if (adminUserId !== MASTER_ADMIN_ID) {
         return res.status(403).json({ error: "Unauthorized" });
       }
 
@@ -340,11 +340,10 @@ export async function registerRoutes(
   app.delete("/api/admin/exercises/:id", async (req, res) => {
     try {
       const adminUserId = req.headers['x-user-id'] as string;
-      const adminUser = adminUserId ? await storage.getUser(adminUserId) : null;
       const MASTER_ADMIN_ID = 'da8f90fc-540b-4faa-ae0e-8531f4c4d251';
       
-      // Master admin and editors can delete exercises
-      if (adminUserId !== MASTER_ADMIN_ID && adminUser?.role !== 'editor') {
+      // Master admin can delete exercises
+      if (adminUserId !== MASTER_ADMIN_ID) {
         return res.status(403).json({ error: "Unauthorized" });
       }
 

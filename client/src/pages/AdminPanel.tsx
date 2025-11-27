@@ -40,7 +40,7 @@ export default function AdminPanel() {
     },
   });
 
-  const handleToggleAdmin = async (userId: string, newRole: 'editor' | 'user') => {
+  const handleToggleAdmin = async (userId: string, newIsAdmin: boolean) => {
     try {
       const userId_local = localStorage.getItem('userId');
       const res = await fetch(`/api/admin/users/${userId}`, {
@@ -49,7 +49,7 @@ export default function AdminPanel() {
           'Content-Type': 'application/json',
           'x-user-id': userId_local || ''
         },
-        body: JSON.stringify({ role: newRole }),
+        body: JSON.stringify({ isAdmin: newIsAdmin }),
       });
       if (!res.ok) {
         const error = await res.json();
@@ -155,17 +155,17 @@ export default function AdminPanel() {
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Badge variant={user.role === 'master_admin' ? 'destructive' : user.role === 'editor' ? 'default' : 'outline'}>
-                      {user.role === 'master_admin' ? 'Master Admin' : user.role === 'editor' ? 'Editor' : 'Kullanıcı'}
+                    <Badge variant={user.isMasterAdmin ? 'destructive' : user.isAdmin ? 'default' : 'outline'}>
+                      {user.isMasterAdmin ? 'Master Admin' : user.isAdmin ? 'Admin' : 'Kullanıcı'}
                     </Badge>
-                    {user.role !== 'master_admin' && (
+                    {!user.isMasterAdmin && (
                       <>
                         <Button
                           size="icon"
                           variant="ghost"
-                          onClick={() => handleToggleAdmin(user.userId, user.role === 'editor' ? 'user' : 'editor')}
+                          onClick={() => handleToggleAdmin(user.userId, !user.isAdmin)}
                           data-testid={`button-admin-toggle-${user.userId}`}
-                          title={user.role === 'editor' ? 'Editör yetkileri kaldır' : 'Editör yap'}
+                          title={user.isAdmin ? 'Admin yetkileri kaldır' : 'Admin yap'}
                         >
                           <Shield className="w-4 h-4" />
                         </Button>
