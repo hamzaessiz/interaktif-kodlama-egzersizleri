@@ -33,7 +33,7 @@ function TestCaseItem({ testCase, hasRun }: { testCase: TestCase; hasRun: boolea
 
   return (
     <div 
-      className={`p-4 rounded-md border ${
+      className={`p-2 sm:p-4 rounded-md border text-xs sm:text-sm ${
         !hasRun 
           ? 'border-border bg-card' 
           : testCase.passed 
@@ -43,31 +43,31 @@ function TestCaseItem({ testCase, hasRun }: { testCase: TestCase; hasRun: boolea
       data-testid={`test-result-${testCase.id}`}
     >
       <div className="flex items-start justify-between gap-2">
-        <div className="flex items-start gap-3">
-          <div className="mt-0.5">{getStatusIcon()}</div>
-          <div>
-            <p className="font-medium text-sm">{testCase.name}</p>
-            <p className="text-xs text-muted-foreground mt-0.5">{testCase.description}</p>
+        <div className="flex items-start gap-2 sm:gap-3 min-w-0">
+          <div className="mt-0.5 flex-shrink-0">{getStatusIcon()}</div>
+          <div className="min-w-0">
+            <p className="font-medium text-xs sm:text-sm break-words">{testCase.name}</p>
+            <p className="text-xs text-muted-foreground mt-0.5 break-words">{testCase.description}</p>
           </div>
         </div>
-        {getStatusBadge()}
+        <div className="flex-shrink-0">{getStatusBadge()}</div>
       </div>
 
       {hasRun && !testCase.passed && (
-        <div className="mt-3 ml-7 space-y-2">
-          <div className="p-2 bg-background rounded border border-border">
-            <p className="text-xs text-muted-foreground mb-1">Beklenen:</p>
-            <code className="text-xs font-mono text-chart-2">{testCase.expected}</code>
+        <div className="mt-2 ml-6 sm:ml-7 space-y-2">
+          <div className="p-2 bg-background rounded border border-border text-xs overflow-x-auto">
+            <p className="text-muted-foreground mb-1">Beklenen:</p>
+            <code className="text-xs font-mono text-chart-2 break-words">{testCase.expected}</code>
           </div>
           {testCase.actual && (
-            <div className="p-2 bg-background rounded border border-border">
-              <p className="text-xs text-muted-foreground mb-1">Sonuç:</p>
-              <code className="text-xs font-mono text-destructive">{testCase.actual}</code>
+            <div className="p-2 bg-background rounded border border-border text-xs overflow-x-auto">
+              <p className="text-muted-foreground mb-1">Sonuç:</p>
+              <code className="text-xs font-mono text-destructive break-words">{testCase.actual}</code>
             </div>
           )}
           {testCase.errorMessage && (
-            <div className="p-2 bg-destructive/10 rounded border border-destructive/20">
-              <p className="text-xs text-destructive">{testCase.errorMessage}</p>
+            <div className="p-2 bg-destructive/10 rounded border border-destructive/20 text-xs">
+              <p className="text-destructive break-words">{testCase.errorMessage}</p>
             </div>
           )}
         </div>
@@ -83,22 +83,22 @@ export default function TestResults({ testCases, isRunning, hasRun }: TestResult
 
   return (
     <Card className="h-full flex flex-col border-card-border">
-      <CardHeader className="pb-4 border-b border-card-border">
+      <CardHeader className="pb-3 sm:pb-4 border-b border-card-border">
         <div className="flex items-center justify-between gap-2 flex-wrap">
-          <CardTitle className="flex items-center gap-2 text-lg">
-            <FlaskConical className="w-5 h-5" />
-            Test Sonuçları
+          <CardTitle className="flex items-center gap-2 text-base sm:text-lg">
+            <FlaskConical className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" />
+            <span className="truncate">Test Sonuçları</span>
           </CardTitle>
           {isRunning ? (
-            <Badge variant="secondary" className="animate-pulse">
+            <Badge variant="secondary" className="animate-pulse text-xs">
               Çalışıyor...
             </Badge>
           ) : hasRun ? (
-            <Badge className={allPassed ? 'bg-chart-2/10 text-chart-2' : 'bg-destructive/10 text-destructive'}>
-              {passedCount}/{totalCount} Başarılı
+            <Badge className={`text-xs whitespace-nowrap ${allPassed ? 'bg-chart-2/10 text-chart-2' : 'bg-destructive/10 text-destructive'}`}>
+              {passedCount}/{totalCount}
             </Badge>
           ) : (
-            <Badge variant="secondary">
+            <Badge variant="secondary" className="text-xs">
               {totalCount} Test
             </Badge>
           )}
@@ -107,7 +107,7 @@ export default function TestResults({ testCases, isRunning, hasRun }: TestResult
 
       <CardContent className="flex-1 p-0">
         <ScrollArea className="h-full">
-          <div className="p-4 space-y-3">
+          <div className="p-2 sm:p-4 space-y-2 sm:space-y-3">
             {testCases.map((testCase) => (
               <TestCaseItem key={testCase.id} testCase={testCase} hasRun={hasRun} />
             ))}

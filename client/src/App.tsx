@@ -183,14 +183,14 @@ function LearningPlatform() {
 
   return (
     <SidebarProvider style={sidebarStyle}>
-      <div className="flex h-screen w-full bg-background">
+      <div className="flex h-screen w-full bg-background flex-col md:flex-row">
         <ExerciseSidebar
           exercises={exercises}
           currentExerciseId={currentExerciseId || ''}
           onSelectExercise={handleSelectExercise}
         />
 
-        <div className="flex flex-col flex-1 overflow-hidden">
+        <div className="flex flex-col flex-1 overflow-hidden w-full">
           <ProgressHeader
             isDarkMode={isDarkMode}
             onToggleDarkMode={() => setIsDarkMode(!isDarkMode)}
@@ -198,10 +198,10 @@ function LearningPlatform() {
             progressData={progressData}
           />
 
-          <main className="flex-1 overflow-hidden p-4">
-            <div className="h-full grid grid-cols-1 lg:grid-cols-5 gap-4">
-              <div className="lg:col-span-3 flex flex-col gap-4 overflow-hidden">
-                <div className="flex-shrink-0">
+          <main className="flex-1 overflow-hidden p-2 sm:p-4">
+            <div className="h-full flex flex-col lg:grid lg:grid-cols-5 gap-3 sm:gap-4">
+              <div className="lg:col-span-3 flex flex-col gap-3 sm:gap-4 overflow-hidden min-h-0">
+                <div className="flex-shrink-0 min-h-0 overflow-y-auto">
                   <InstructionCard exercise={currentExercise} />
                 </div>
                 <div className="flex-1 min-h-0">
@@ -215,7 +215,7 @@ function LearningPlatform() {
                 </div>
               </div>
 
-              <div className="lg:col-span-2 overflow-hidden">
+              <div className="lg:col-span-2 overflow-hidden min-h-0">
                 <TestResults
                   testCases={testResults}
                   isRunning={runTestsMutation.isPending}

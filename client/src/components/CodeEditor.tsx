@@ -27,7 +27,7 @@ function highlightCSharp(code: string): string {
   highlighted = highlighted.replace(/("(?:[^"\\]|\\.)*")/g, '<span class="text-chart-2">$1</span>');
   
   const keywordPattern = new RegExp(`\\b(${csharpKeywords.join('|')})\\b`, 'g');
-  highlighted = highlighted.replace(keywordPattern, '<span class="text-chart-1 font-medium">$1</span>');
+  highlighted = highlighted.replace(keywordPattern, '<span class="text-chart-1">$1</span>');
   
   highlighted = highlighted.replace(/\b(\d+\.?\d*)\b/g, '<span class="text-chart-4">$1</span>');
   highlighted = highlighted.replace(/\b(Console|System|Math|String|Convert)\b/g, '<span class="text-chart-3">$1</span>');
@@ -69,25 +69,28 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
 
   return (
     <div className="flex flex-col h-full bg-card rounded-md border border-card-border overflow-hidden">
-      <div className="flex items-center justify-between gap-2 px-4 py-2 border-b border-card-border bg-sidebar/50">
-        <div className="flex items-center gap-2">
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 px-3 sm:px-4 py-2 border-b border-card-border bg-sidebar/50">
+        <div className="flex items-center gap-2 w-full sm:w-auto">
           <Button
             size="sm"
             onClick={onRun}
             disabled={isRunning}
             data-testid="button-run-tests"
+            className="flex-1 sm:flex-none"
           >
             <Play className="w-4 h-4 mr-1" />
-            {isRunning ? 'Çalışıyor...' : 'Testleri Çalıştır'}
+            <span className="hidden sm:inline">{isRunning ? 'Çalışıyor...' : 'Testleri Çalıştır'}</span>
+            <span className="sm:hidden">{isRunning ? '...' : 'Çalıştır'}</span>
           </Button>
           <Button
             size="sm"
             variant="ghost"
             onClick={onReset}
             data-testid="button-reset-code"
+            className="flex-1 sm:flex-none"
           >
             <RotateCcw className="w-4 h-4 mr-1" />
-            Sıfırla
+            <span className="hidden sm:inline">Sıfırla</span>
           </Button>
         </div>
         <div className="flex items-center gap-1">
@@ -101,7 +104,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
         </div>
       </div>
 
-      <div className="flex-1 relative overflow-auto font-mono">
+      <div className="flex-1 relative overflow-auto">
         <div className="absolute inset-0 flex">
           <div 
             className="flex-shrink-0 py-4 px-2 text-right select-none bg-sidebar/30 border-r border-card-border text-muted-foreground"
@@ -112,9 +115,9 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
             ))}
           </div>
 
-          <div className="flex-1 relative">
+          <div className="flex-1 relative font-mono">
             <pre
-              className="absolute inset-0 p-4 font-mono whitespace-pre overflow-hidden pointer-events-none"
+              className="absolute inset-0 p-3 sm:p-4 font-mono whitespace-pre overflow-hidden pointer-events-none text-sm"
               style={{ fontSize: `${fontSize}px`, lineHeight: '1.5' }}
               aria-hidden="true"
               dangerouslySetInnerHTML={{ __html: highlightCSharp(code) }}
@@ -124,7 +127,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
               value={code}
               onChange={(e) => onChange(e.target.value)}
               onKeyDown={handleKeyDown}
-              className="absolute inset-0 p-4 font-mono bg-transparent text-transparent caret-foreground resize-none outline-none"
+              className="absolute inset-0 p-3 sm:p-4 font-mono bg-transparent text-transparent caret-foreground resize-none outline-none text-sm"
               style={{ fontSize: `${fontSize}px`, lineHeight: '1.5' }}
               spellCheck={false}
               data-testid="input-code-editor"
@@ -133,8 +136,9 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
         </div>
       </div>
 
-      <div className="px-4 py-2 border-t border-card-border bg-sidebar/30 text-xs text-muted-foreground">
-        <kbd className="px-1.5 py-0.5 bg-muted rounded text-xs">Ctrl</kbd> + <kbd className="px-1.5 py-0.5 bg-muted rounded text-xs">Enter</kbd> ile testleri çalıştırın
+      <div className="px-3 sm:px-4 py-2 border-t border-card-border bg-sidebar/30 text-xs text-muted-foreground overflow-x-auto">
+        <span className="hidden sm:inline"><kbd className="px-1.5 py-0.5 bg-muted rounded text-xs">Ctrl</kbd> + <kbd className="px-1.5 py-0.5 bg-muted rounded text-xs">Enter</kbd> ile testleri çalıştırın</span>
+        <span className="sm:hidden">Ctrl+Enter = Çalıştır</span>
       </div>
     </div>
   );
