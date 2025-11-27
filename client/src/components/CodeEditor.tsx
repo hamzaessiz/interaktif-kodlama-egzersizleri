@@ -186,7 +186,24 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
       }
 
       let newCode: string;
-      if (selected) {
+      let cursorOffset = 1;
+      
+      if (char === '{') {
+        // Special handling for { - add newline with indentation and }
+        const textBefore = code.substring(0, pos);
+        const lines = textBefore.split('\n');
+        const currentLine = lines[lines.length - 1];
+        const indentation = getLineIndentation(currentLine);
+        const innerIndentation = indentation + '    ';
+        
+        if (selected) {
+          newCode = code.substring(0, start) + char + '\n' + innerIndentation + selected + '\n' + indentation + closingChar + code.substring(end);
+          cursorOffset = 1 + innerIndentation.length;
+        } else {
+          newCode = code.substring(0, pos) + char + '\n' + innerIndentation + '\n' + indentation + closingChar + code.substring(pos);
+          cursorOffset = 1 + innerIndentation.length;
+        }
+      } else if (selected) {
         // Wrap selection
         newCode = code.substring(0, start) + char + selected + closingChar + code.substring(end);
       } else {
@@ -198,11 +215,11 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
 
       setTimeout(() => {
         if (textarea) {
-          if (selected) {
+          if (selected && char !== '{') {
             textarea.selectionStart = start;
             textarea.selectionEnd = start + selected.length + 2;
           } else {
-            textarea.selectionStart = textarea.selectionEnd = pos + 1;
+            textarea.selectionStart = textarea.selectionEnd = pos + cursorOffset;
           }
         }
       }, 0);

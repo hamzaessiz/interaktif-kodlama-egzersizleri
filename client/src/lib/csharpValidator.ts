@@ -64,30 +64,6 @@ export function validateCSharpSyntax(code: string): SyntaxError[] {
       });
     }
 
-    // Check for missing semicolon on statement lines
-    if (trimmed.length > 0 && 
-        !trimmed.endsWith('{') && 
-        !trimmed.endsWith('}') && 
-        !trimmed.endsWith('(') &&
-        !trimmed.startsWith('//') &&
-        !trimmed.startsWith('*') &&
-        !trimmed.startsWith('/*') &&
-        !trimmed.includes('/*') &&
-        !inMultilineComment) {
-      
-      // Lines that should end with semicolon
-      const shouldHaveSemicolon = trimmed.match(/^(Console\.|var |int |string |bool |double |float |char |return |break |continue )/) ||
-                                 trimmed.match(/\);$/) ||
-                                 (trimmed.includes('=') && !trimmed.endsWith('{'));
-      
-      if (shouldHaveSemicolon && !trimmed.endsWith(';') && !trimmed.endsWith('{')) {
-        errors.push({
-          line: i + 1,
-          message: "Satır ; ile sonlandırılmalı",
-          severity: 'warning'
-        });
-      }
-    }
   }
 
   if (bracketCount !== 0) {
