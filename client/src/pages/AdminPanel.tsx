@@ -40,7 +40,7 @@ export default function AdminPanel() {
     },
   });
 
-  const handleToggleAdmin = async (userId: string, isAdmin: boolean) => {
+  const handleToggleAdmin = async (userId: string, newRole: 'editor' | 'user') => {
     try {
       const userId_local = localStorage.getItem('userId');
       const res = await fetch(`/api/admin/users/${userId}`, {
@@ -49,7 +49,7 @@ export default function AdminPanel() {
           'Content-Type': 'application/json',
           'x-user-id': userId_local || ''
         },
-        body: JSON.stringify({ isAdmin: !isAdmin }),
+        body: JSON.stringify({ role: newRole }),
       });
       if (!res.ok) {
         const error = await res.json();
@@ -155,16 +155,17 @@ export default function AdminPanel() {
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
-                    <Badge variant={user.isAdmin ? 'default' : 'outline'}>
-                      {user.isAdmin ? 'Admin' : 'Kullanıcı'}
+                    <Badge variant={user.role === 'master_admin' ? 'destructive' : user.role === 'editor' ? 'default' : 'outline'}>
+                      {user.role === 'master_admin' ? 'Master Admin' : user.role === 'editor' ? 'Editor' : 'Kullanıcı'}
                     </Badge>
-                    {!user.isMasterAdmin && (
+                    {user.role !== 'master_admin' && (
                       <>
                         <Button
                           size="icon"
                           variant="ghost"
-                          onClick={() => handleToggleAdmin(user.userId, user.isAdmin)}
+                          onClick={() => handleToggleAdmin(user.userId, user.role === 'editor' ? 'user' : 'editor')}
                           data-testid={`button-admin-toggle-${user.userId}`}
+                          title={user.role === 'editor' ? 'Editör yetkileri kaldır' : 'Editör yap'}
                         >
                           <Shield className="w-4 h-4" />
                         </Button>
@@ -178,9 +179,6 @@ export default function AdminPanel() {
                           <Trash2 className="w-4 h-4" />
                         </Button>
                       </>
-                    )}
-                    {user.isMasterAdmin && (
-                      <Badge variant="destructive">Master Admin</Badge>
                     )}
                   </div>
                 </div>

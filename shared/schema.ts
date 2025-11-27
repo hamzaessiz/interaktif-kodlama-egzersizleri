@@ -7,8 +7,7 @@ export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   username: text("username").notNull().unique(),
   password: text("password").notNull(),
-  isAdmin: boolean("is_admin").default(false),
-  isMasterAdmin: boolean("is_master_admin").default(false),
+  role: text("role").default("user"), // "user", "editor", "master_admin"
   createdAt: timestamp("created_at").default(sql`now()`),
 });
 
