@@ -2,7 +2,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
-import { Trophy, Clock, Target, Variable, GitBranch, Repeat, ArrowRight, X } from 'lucide-react';
+import { Trophy, Clock, Target, Variable, GitBranch, Repeat, ArrowRight } from 'lucide-react';
 import type { Category } from '@shared/schema';
 import type { ProgressData } from '@/lib/api';
 
@@ -41,12 +41,7 @@ export default function Dashboard({ open, onClose, onContinue, progressData }: D
     <Dialog open={open} onOpenChange={onClose}>
       <DialogContent className="sm:max-w-2xl max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <div className="flex items-center justify-between">
-            <DialogTitle className="text-2xl">İlerleme Durumu</DialogTitle>
-            <Button size="icon" variant="ghost" onClick={onClose}>
-              <X className="w-4 h-4" />
-            </Button>
-          </div>
+          <DialogTitle className="text-2xl">İlerleme Durumu</DialogTitle>
         </DialogHeader>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">

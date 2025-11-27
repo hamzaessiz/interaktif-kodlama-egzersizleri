@@ -26,12 +26,15 @@ export default function ExerciseEditModal({
 
   const handleSave = () => {
     if (!exercise) return;
+    const validDifficulty = (difficulty === 'Kolay' || difficulty === 'Orta' || difficulty === 'Zor') 
+      ? difficulty 
+      : exercise.difficulty;
     onSave({
       ...exercise,
       title,
       description,
       starterCode,
-      difficulty: (difficulty === 'beginner' || difficulty === 'intermediate' || difficulty === 'advanced') ? difficulty : exercise.difficulty,
+      difficulty: validDifficulty as any,
       category: category as any,
     });
     onClose();
