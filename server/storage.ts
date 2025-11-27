@@ -49,6 +49,7 @@ export class MemStorage implements IStorage {
       ...insertUser, 
       id,
       isAdmin: false,
+      isMasterAdmin: false,
       createdAt: new Date(),
     };
     this.usersMap.set(id, user);

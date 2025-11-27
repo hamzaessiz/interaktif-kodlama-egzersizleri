@@ -8,6 +8,7 @@ export const users = pgTable("users", {
   username: text("username").notNull().unique(),
   password: text("password").notNull(),
   isAdmin: boolean("is_admin").default(false),
+  isMasterAdmin: boolean("is_master_admin").default(false),
   createdAt: timestamp("created_at").default(sql`now()`),
 });
 

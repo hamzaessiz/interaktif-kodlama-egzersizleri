@@ -205,10 +205,12 @@ export async function registerRoutes(
           .filter(p => p.completed)
           .map(p => p.exerciseId);
 
+        const MASTER_ADMIN_ID = 'da8f90fc-540b-4faa-ae0e-8531f4c4d251';
         return {
           userId: user.id,
           username: user.username,
           isAdmin: user.isAdmin,
+          isMasterAdmin: user.id === MASTER_ADMIN_ID || user.isMasterAdmin || false,
           completed,
           total: exercises.length,
           completedExercises,
@@ -233,6 +235,12 @@ export async function registerRoutes(
         return res.status(403).json({ error: "Unauthorized" });
       }
       
+      // Master admin cannot be changed (hardcoded master admin)
+      const MASTER_ADMIN_ID = 'da8f90fc-540b-4faa-ae0e-8531f4c4d251';
+      if (id === MASTER_ADMIN_ID) {
+        return res.status(403).json({ error: "Master admin cannot be modified" });
+      }
+      
       const updated = await storage.updateUser(id, { isAdmin });
       if (!updated) {
         return res.status(404).json({ error: "User not found" });
@@ -252,6 +260,12 @@ export async function registerRoutes(
       
       if (!adminUser?.isAdmin) {
         return res.status(403).json({ error: "Unauthorized" });
+      }
+      
+      // Master admin cannot be deleted (hardcoded master admin)
+      const MASTER_ADMIN_ID = 'da8f90fc-540b-4faa-ae0e-8531f4c4d251';
+      if (id === MASTER_ADMIN_ID) {
+        return res.status(403).json({ error: "Master admin cannot be deleted" });
       }
       
       await storage.deleteUser(id);

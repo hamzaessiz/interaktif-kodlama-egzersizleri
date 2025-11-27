@@ -158,23 +158,30 @@ export default function AdminPanel() {
                     <Badge variant={user.isAdmin ? 'default' : 'outline'}>
                       {user.isAdmin ? 'Admin' : 'Kullanıcı'}
                     </Badge>
-                    <Button
-                      size="icon"
-                      variant="ghost"
-                      onClick={() => handleToggleAdmin(user.userId, user.isAdmin)}
-                      data-testid={`button-admin-toggle-${user.userId}`}
-                    >
-                      <Shield className="w-4 h-4" />
-                    </Button>
-                    <Button
-                      size="icon"
-                      variant="ghost"
-                      className="text-destructive hover:text-destructive"
-                      onClick={() => handleDeleteUser(user.userId)}
-                      data-testid={`button-delete-user-${user.userId}`}
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </Button>
+                    {!user.isMasterAdmin && (
+                      <>
+                        <Button
+                          size="icon"
+                          variant="ghost"
+                          onClick={() => handleToggleAdmin(user.userId, user.isAdmin)}
+                          data-testid={`button-admin-toggle-${user.userId}`}
+                        >
+                          <Shield className="w-4 h-4" />
+                        </Button>
+                        <Button
+                          size="icon"
+                          variant="ghost"
+                          className="text-destructive hover:text-destructive"
+                          onClick={() => handleDeleteUser(user.userId)}
+                          data-testid={`button-delete-user-${user.userId}`}
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </Button>
+                      </>
+                    )}
+                    {user.isMasterAdmin && (
+                      <Badge variant="destructive">Master Admin</Badge>
+                    )}
                   </div>
                 </div>
               </Card>
