@@ -12,6 +12,7 @@ interface LoginPageProps {
 
 export default function LoginPage({ onSubmit }: LoginPageProps) {
   const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
   const [languages, setLanguages] = useState({ csharp: true, python: true });
   const [error, setError] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -20,6 +21,10 @@ export default function LoginPage({ onSubmit }: LoginPageProps) {
   const handleSubmit = async () => {
     if (!username.trim()) {
       setError('Lütfen bir kullanıcı adı girin');
+      return;
+    }
+    if (!password.trim()) {
+      setError('Lütfen bir şifre girin');
       return;
     }
     
@@ -38,7 +43,7 @@ export default function LoginPage({ onSubmit }: LoginPageProps) {
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username: username.trim(), languages: selected })
+        body: JSON.stringify({ username: username.trim(), password: password.trim(), languages: selected })
       });
       
       if (!response.ok) {
@@ -123,6 +128,24 @@ export default function LoginPage({ onSubmit }: LoginPageProps) {
               />
             </div>
 
+            <div className="space-y-2">
+              <Label htmlFor="password">Şifre</Label>
+              <Input
+                id="password"
+                type="password"
+                placeholder={isNewUser ? "İstediğiniz şifreyi girin" : "Şifreniz"}
+                value={password}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  setError('');
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') handleSubmit();
+                }}
+                data-testid="input-password"
+              />
+            </div>
+
             {/* Language selection */}
             <div className="space-y-3">
               <Label>Dil Seçimi</Label>
@@ -182,12 +205,13 @@ export default function LoginPage({ onSubmit }: LoginPageProps) {
             </Button>
           </div>
 
-          {/* Demo info */}
+          {/* Admin info */}
           <div className="pt-4 border-t">
-            <p className="text-xs text-muted-foreground mb-2">📌 Demo Kullanıcı:</p>
+            <p className="text-xs text-muted-foreground mb-2">📌 Admin Hesabı:</p>
             <div className="space-y-1 text-xs font-mono bg-muted p-2 rounded">
-              <p><span className="text-foreground font-bold">Admin:</span> admin</p>
-              <p className="text-muted-foreground">(Egzersiz yönetimi)</p>
+              <p><span className="text-foreground font-bold">Kullanıcı:</span> admin</p>
+              <p><span className="text-foreground font-bold">Şifre:</span> admin123</p>
+              <p className="text-muted-foreground text-xs mt-1">(Egzersiz yönetimi)</p>
             </div>
           </div>
         </CardContent>

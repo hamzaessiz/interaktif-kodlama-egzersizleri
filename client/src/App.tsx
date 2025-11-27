@@ -29,13 +29,19 @@ function LearningPlatform() {
     }
     return false;
   });
+  const [isAuthenticated, setIsAuthenticated] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return !!localStorage.getItem('userId');
+    }
+    return false;
+  });
   const [username, setUsername] = useState(() => {
     if (typeof window !== 'undefined') {
       return localStorage.getItem('username') || '';
     }
     return '';
   });
-  const [showUsernameModal, setShowUsernameModal] = useState(!username);
+  const [showUsernameModal, setShowUsernameModal] = useState(false);
   const [selectedLanguages, setSelectedLanguages] = useState<('csharp' | 'python')[]>(() => {
     if (typeof window !== 'undefined') {
       const saved = localStorage.getItem('languages');
@@ -224,8 +230,8 @@ function LearningPlatform() {
     localStorage.removeItem('userId');
     localStorage.removeItem('languages');
     setUsername('');
+    setIsAuthenticated(false);
     setSelectedLanguages(['csharp', 'python']);
-    setShowUsernameModal(true);
   }, []);
 
   const sidebarStyle = {
@@ -249,6 +255,18 @@ function LearningPlatform() {
       <div className="flex items-center justify-center h-screen bg-background">
         <p className="text-muted-foreground">Alıştırma bulunamadı</p>
       </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return (
+      <LoginPage
+        onSubmit={(username, langs) => {
+          setUsername(username);
+          setSelectedLanguages(langs);
+          setIsAuthenticated(true);
+        }}
+      />
     );
   }
 
@@ -395,14 +413,6 @@ function LearningPlatform() {
           progressData={progressData}
         />
 
-        {showUsernameModal && (
-          <LoginPage
-            onSubmit={(username, langs) => {
-              handleSetUsername(username);
-              setSelectedLanguages(langs);
-            }}
-          />
-        )}
       </div>
     </SidebarProvider>
   );

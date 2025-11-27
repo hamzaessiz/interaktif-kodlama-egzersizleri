@@ -14,12 +14,12 @@ export async function registerRoutes(
   // Register user endpoint
   app.post("/api/auth/register", async (req, res) => {
     try {
-      const { username, languages } = req.body;
-      if (!username) {
-        return res.status(400).json({ error: "Username required" });
+      const { username, password, languages } = req.body;
+      if (!username || !password) {
+        return res.status(400).json({ error: "Username and password required" });
       }
       
-      const hashedPassword = await bcrypt.hash("temp", 10);
+      const hashedPassword = await bcrypt.hash(password, 10);
       const user = await storage.createUser({ 
         username, 
         password: hashedPassword 
@@ -28,6 +28,7 @@ export async function registerRoutes(
       res.json({ 
         id: user.id, 
         username: user.username,
+        isAdmin: user.isAdmin || false,
         languages: languages || ['csharp']
       });
     } catch (error: any) {
@@ -41,9 +42,9 @@ export async function registerRoutes(
 
   app.post("/api/auth/login", async (req, res) => {
     try {
-      const { username, languages } = req.body;
-      if (!username) {
-        return res.status(400).json({ error: "Username required" });
+      const { username, password, languages } = req.body;
+      if (!username || !password) {
+        return res.status(400).json({ error: "Username and password required" });
       }
       
       const user = await storage.getUserByUsername(username);
@@ -51,10 +52,15 @@ export async function registerRoutes(
         return res.status(401).json({ error: "User not found" });
       }
       
+      const passwordMatch = await bcrypt.compare(password, user.password);
+      if (!passwordMatch) {
+        return res.status(401).json({ error: "Invalid password" });
+      }
+      
       res.json({ 
         id: user.id, 
         username: user.username,
-        isAdmin: user.isAdmin,
+        isAdmin: user.isAdmin || false,
         languages: languages || ['csharp']
       });
     } catch (error) {
