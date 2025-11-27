@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
-import { Trash2, Edit2, Search, Plus, Download, LogOut } from 'lucide-react';
+import { Trash2, Edit2, Search, Plus, Download, Settings } from 'lucide-react';
 import { queryClient } from '@/lib/queryClient';
 import ExerciseEditModal from './ExerciseEditModal';
 import { useToast } from '@/hooks/use-toast';
@@ -86,10 +86,6 @@ export default function AdminPanel() {
   });
 
   // Handlers
-  const handleLogout = () => {
-    localStorage.removeItem('userId');
-    navigate('/');
-  };
 
   const handleDeleteExercise = async (exerciseId: string) => {
     if (!confirm('Sil?')) return;
@@ -199,35 +195,31 @@ export default function AdminPanel() {
     <>
       <div className="min-h-screen bg-background">
         {/* Header */}
-        <div className="border-b bg-card p-4">
-          <div className="max-w-7xl mx-auto flex items-center justify-between">
-            <div>
-              <h1 className="text-2xl font-bold">Yönetim Paneli</h1>
-              <p className="text-xs text-muted-foreground mt-1">
-                {isMasterAdmin ? 'Master Admin' : 'Editor'}
-              </p>
+        <div className="border-b bg-gradient-to-r from-primary/5 to-primary/10 backdrop-blur-sm">
+          <div className="max-w-7xl mx-auto px-4 py-6 flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <div className="p-2 rounded-lg bg-primary/10">
+                <Settings className="w-5 h-5 text-primary" />
+              </div>
+              <div>
+                <p className="text-xs font-medium text-primary uppercase tracking-wider">
+                  {isMasterAdmin ? 'Master Admin' : 'Editor'}
+                </p>
+              </div>
             </div>
-            <Button
-              onClick={handleLogout}
-              variant="outline"
-              size="sm"
-              data-testid="button-logout"
-            >
-              <LogOut className="w-4 h-4 mr-2" />
-              Çıkış
-            </Button>
           </div>
         </div>
 
         {/* Content */}
-        <div className="max-w-7xl mx-auto p-4">
+        <div className="max-w-7xl mx-auto p-6">
           {/* Tab Navigation */}
-          <div className="flex gap-2 mb-6 border-b">
+          <div className="flex gap-1 mb-8 bg-muted p-1 rounded-lg w-fit">
             {isMasterAdmin && (
               <Button
                 onClick={() => setActiveTab('users')}
                 variant={activeTab === 'users' ? 'default' : 'ghost'}
                 size="sm"
+                className="rounded-md"
               >
                 Kullanıcılar
               </Button>
@@ -236,6 +228,7 @@ export default function AdminPanel() {
               onClick={() => setActiveTab('exercises')}
               variant={activeTab === 'exercises' ? 'default' : 'ghost'}
               size="sm"
+              className="rounded-md"
             >
               Egzersizler
             </Button>
