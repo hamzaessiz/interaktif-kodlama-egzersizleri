@@ -1,6 +1,6 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Play, RotateCcw, ZoomIn, ZoomOut, X } from 'lucide-react';
+import { Play, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react';
 
 interface CodeEditorProps {
   code: string;
@@ -16,10 +16,9 @@ const csharpSuggestions = [
   'void', 'int', 'string', 'bool', 'double', 'float', 'char', 'var', 'const',
   'if', 'else', 'switch', 'case', 'default', 'break', 'continue', 'return',
   'for', 'foreach', 'while', 'do', 'in', 'new', 'true', 'false', 'null',
-  // Common methods
-  'WriteLine', 'Write', 'Parse', 'ToString', 'ReadLine',
-  // Common types/namespaces
-  'Console', 'System', 'Math', 'String', 'Convert',
+  // Common methods - full forms
+  'Console', 'WriteLine', 'Write', 'ReadLine',
+  'Parse', 'ToString', 'Convert', 'System', 'Math',
 ];
 
 export default function CodeEditor({ code, onChange, onRun, onReset, isRunning = false }: CodeEditorProps) {
@@ -29,7 +28,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
   const [selectedSuggestionIndex, setSelectedSuggestionIndex] = useState(-1);
   const [suggestionPosition, setSuggestionPosition] = useState({ top: 0, left: 0 });
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const suggestionsRef = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setLineCount(code.split('\n').length);
@@ -43,6 +42,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
     const pos = textarea.selectionStart;
     let start = pos;
     
+    // Go back to find word boundary (letters, numbers, underscore)
     while (start > 0 && /[a-zA-Z0-9_]/.test(text[start - 1])) {
       start--;
     }
@@ -52,10 +52,38 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
 
   const getFilteredSuggestions = useCallback((word: string) => {
     if (word.length < 1) return [];
-    return csharpSuggestions.filter(s => 
-      s.toLowerCase().startsWith(word.toLowerCase())
-    ).slice(0, 8);
+    const lower = word.toLowerCase();
+    return csharpSuggestions
+      .filter(s => s.toLowerCase().startsWith(lower))
+      .sort((a, b) => {
+        // Exact match first
+        if (a.toLowerCase() === lower) return -1;
+        if (b.toLowerCase() === lower) return 1;
+        // Then by length (shorter first)
+        return a.length - b.length;
+      })
+      .slice(0, 10);
   }, []);
+
+  const calculateSuggestionPosition = useCallback(() => {
+    const textarea = textareaRef.current;
+    if (!textarea) return { top: 0, left: 0 };
+
+    const pos = textarea.selectionStart;
+    const text = textarea.value.substring(0, pos);
+    const lines = text.split('\n');
+    const currentLine = lines.length - 1;
+    const charPosInLine = lines[lines.length - 1].length;
+
+    // Calculate position based on line height and character width
+    const lineHeight = parseInt(window.getComputedStyle(textarea).lineHeight);
+    const charWidth = fontSize * 0.6; // Rough estimate for monospace
+
+    return {
+      top: currentLine * lineHeight + 20,
+      left: Math.max(50, charPosInLine * charWidth),
+    };
+  }, [fontSize]);
 
   const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (suggestions.length > 0) {
@@ -73,14 +101,15 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
         );
         return;
       }
-      if (e.key === 'Enter') {
-        e.preventDefault();
+      if (e.key === 'Enter' || e.key === ' ') {
+        if (e.key === 'Enter') e.preventDefault();
         insertSuggestion(suggestions[selectedSuggestionIndex]);
         return;
       }
       if (e.key === 'Escape') {
         e.preventDefault();
         setSuggestions([]);
+        setSelectedSuggestionIndex(-1);
         return;
       }
     }
@@ -105,12 +134,13 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
 
   const insertSuggestion = useCallback((suggestion: string) => {
     const textarea = textareaRef.current;
-    if (!textarea) return;
+    if (!textarea || !suggestion) return;
 
     const text = textarea.value;
     const pos = textarea.selectionStart;
     let start = pos;
     
+    // Find word start
     while (start > 0 && /[a-zA-Z0-9_]/.test(text[start - 1])) {
       start--;
     }
@@ -132,26 +162,28 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
     const newCode = e.currentTarget.value;
     onChange(newCode);
 
-    const word = getCurrentWord();
+    // Get current word being typed
+    const textarea = e.currentTarget;
+    const text = textarea.value;
+    const pos = textarea.selectionStart;
+    let start = pos;
+    
+    while (start > 0 && /[a-zA-Z0-9_]/.test(text[start - 1])) {
+      start--;
+    }
+    
+    const word = text.substring(start, pos);
     const filtered = getFilteredSuggestions(word);
     
     if (filtered.length > 0) {
       setSuggestions(filtered);
       setSelectedSuggestionIndex(0);
-      
-      const textarea = e.currentTarget;
-      const lines = textarea.value.substring(0, textarea.selectionStart).split('\n');
-      const currentLine = lines.length - 1;
-      const charPos = lines[lines.length - 1].length;
-      
-      setSuggestionPosition({
-        top: currentLine * parseInt(window.getComputedStyle(textarea).lineHeight) + 20,
-        left: charPos * (fontSize * 0.6),
-      });
+      setSuggestionPosition(calculateSuggestionPosition());
     } else {
       setSuggestions([]);
+      setSelectedSuggestionIndex(-1);
     }
-  }, [onChange, getCurrentWord, getFilteredSuggestions, fontSize]);
+  }, [onChange, getFilteredSuggestions, calculateSuggestionPosition]);
 
   return (
     <div className="flex flex-col h-full bg-card rounded-md border border-card-border overflow-hidden">
@@ -191,7 +223,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
       </div>
 
       {/* Editor Container */}
-      <div className="flex-1 flex overflow-hidden relative">
+      <div className="flex-1 flex overflow-hidden" ref={containerRef}>
         {/* Line Numbers */}
         <div className="flex-shrink-0 select-none bg-sidebar/30 border-r border-card-border text-muted-foreground text-right text-xs sm:text-sm p-2 sm:p-3 font-mono overflow-hidden"
           style={{ fontSize: `${fontSize}px`, lineHeight: '1.5', width: 'auto', minWidth: '2.5rem' }}>
@@ -200,7 +232,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
           ))}
         </div>
 
-        {/* Code Area */}
+        {/* Code Area with Autocomplete */}
         <div className="flex-1 overflow-hidden relative">
           <textarea
             ref={textareaRef}
@@ -216,21 +248,22 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
           {/* Autocomplete Dropdown */}
           {suggestions.length > 0 && (
             <div
-              ref={suggestionsRef}
-              className="absolute bg-card border border-card-border rounded-md shadow-lg z-50 max-h-48 overflow-y-auto"
+              className="absolute bg-card border border-primary rounded-md shadow-lg z-50 min-w-32"
               style={{
                 top: `${suggestionPosition.top}px`,
                 left: `${suggestionPosition.left}px`,
+                maxHeight: '200px',
+                overflowY: 'auto',
               }}
             >
               {suggestions.map((suggestion, index) => (
                 <button
                   key={suggestion}
                   onClick={() => insertSuggestion(suggestion)}
-                  className={`w-full px-3 py-2 text-left text-sm font-mono whitespace-nowrap ${
+                  className={`w-full px-3 py-2 text-left text-sm font-mono whitespace-nowrap text-start transition-colors ${
                     index === selectedSuggestionIndex
                       ? 'bg-primary text-primary-foreground'
-                      : 'hover:bg-sidebar/50'
+                      : 'text-foreground hover:bg-sidebar/50'
                   }`}
                   data-testid={`suggestion-${suggestion}`}
                 >
@@ -244,8 +277,8 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
 
       {/* Footer */}
       <div className="px-2 sm:px-3 py-1 border-t border-card-border bg-sidebar/30 text-xs text-muted-foreground overflow-x-auto">
-        <span className="hidden sm:inline"><kbd className="px-1 py-0.5 bg-muted rounded text-xs">Ctrl+Enter</kbd> ile çalıştırın • Yazarken <kbd className="px-1 py-0.5 bg-muted rounded text-xs">↓↑ Enter</kbd> tamamlamak için</span>
-        <span className="sm:hidden">Ctrl+Enter | Yazarken tamamla</span>
+        <span className="hidden sm:inline"><kbd className="px-1 py-0.5 bg-muted rounded text-xs">Ctrl+Enter</kbd> çalıştır • <kbd className="px-1 py-0.5 bg-muted rounded text-xs">↓↑</kbd> seç • <kbd className="px-1 py-0.5 bg-muted rounded text-xs">Enter</kbd> tamamla</span>
+        <span className="sm:hidden">Ctrl+Enter | Autocomplete: ↓↑ Enter</span>
       </div>
     </div>
   );
