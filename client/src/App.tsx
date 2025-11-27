@@ -14,7 +14,7 @@ import CodeEditor from '@/components/CodeEditor';
 import TestResults from '@/components/TestResults';
 import SuccessModal from '@/components/SuccessModal';
 import Dashboard from '@/components/Dashboard';
-import UsernameModal from '@/components/UsernameModal';
+import LoginPage from '@/pages/LoginPage';
 import AdminDashboard from '@/pages/AdminDashboard';
 import AdminPanel from '@/pages/AdminPanel';
 
@@ -395,10 +395,14 @@ function LearningPlatform() {
           progressData={progressData}
         />
 
-        <UsernameModal
-          open={showUsernameModal}
-          onSubmit={handleSetUsername}
-        />
+        {showUsernameModal && (
+          <LoginPage
+            onSubmit={(username, langs) => {
+              handleSetUsername(username);
+              setSelectedLanguages(langs);
+            }}
+          />
+        )}
       </div>
     </SidebarProvider>
   );
