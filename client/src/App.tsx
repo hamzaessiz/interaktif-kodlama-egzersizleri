@@ -15,6 +15,7 @@ import TestResults from '@/components/TestResults';
 import SuccessModal from '@/components/SuccessModal';
 import Dashboard from '@/components/Dashboard';
 import UsernameModal from '@/components/UsernameModal';
+import AdminDashboard from '@/pages/AdminDashboard';
 
 import { fetchExercises, runTests, fetchProgress, saveCode, type ProgressData } from '@/lib/api';
 import type { Exercise, TestCase, Category } from '@shared/schema';
@@ -40,6 +41,7 @@ function LearningPlatform() {
   const [testResults, setTestResults] = useState<TestCase[]>([]);
   const [showSuccess, setShowSuccess] = useState(false);
   const [showDashboard, setShowDashboard] = useState(false);
+  const [showAdminDashboard, setShowAdminDashboard] = useState(false);
 
   const { data: exercises = [], isLoading: exercisesLoading, refetch: refetchExercises } = useQuery<Exercise[]>({
     queryKey: ['/api/exercises'],
@@ -217,37 +219,42 @@ function LearningPlatform() {
             isDarkMode={isDarkMode}
             onToggleDarkMode={() => setIsDarkMode(!isDarkMode)}
             onShowDashboard={() => setShowDashboard(true)}
+            onShowAdmin={() => setShowAdminDashboard(true)}
             progressData={progressData}
             username={username}
             onLogout={handleLogout}
           />
 
-          <main className="flex-1 overflow-hidden p-2 sm:p-4">
-            <div className="h-full flex flex-col lg:grid lg:grid-cols-5 gap-3 sm:gap-4">
-              <div className="lg:col-span-3 flex flex-col gap-3 sm:gap-4 overflow-hidden min-h-0">
-                <div className="flex-shrink-0 min-h-0 overflow-y-auto">
-                  <InstructionCard exercise={currentExercise} />
+          {showAdminDashboard ? (
+            <AdminDashboard onBack={() => setShowAdminDashboard(false)} />
+          ) : (
+            <main className="flex-1 overflow-hidden p-2 sm:p-4">
+              <div className="h-full flex flex-col lg:grid lg:grid-cols-5 gap-3 sm:gap-4">
+                <div className="lg:col-span-3 flex flex-col gap-3 sm:gap-4 overflow-hidden min-h-0">
+                  <div className="flex-shrink-0 min-h-0 overflow-y-auto">
+                    <InstructionCard exercise={currentExercise} />
+                  </div>
+                  <div className="flex-1 min-h-0">
+                    <CodeEditor
+                      code={code}
+                      onChange={handleCodeChange}
+                      onRun={handleRunTests}
+                      onReset={handleResetCode}
+                      isRunning={runTestsMutation.isPending}
+                    />
+                  </div>
                 </div>
-                <div className="flex-1 min-h-0">
-                  <CodeEditor
-                    code={code}
-                    onChange={handleCodeChange}
-                    onRun={handleRunTests}
-                    onReset={handleResetCode}
+
+                <div className="lg:col-span-2 overflow-hidden min-h-0">
+                  <TestResults
+                    testCases={testResults}
                     isRunning={runTestsMutation.isPending}
+                    hasRun={hasRun}
                   />
                 </div>
               </div>
-
-              <div className="lg:col-span-2 overflow-hidden min-h-0">
-                <TestResults
-                  testCases={testResults}
-                  isRunning={runTestsMutation.isPending}
-                  hasRun={hasRun}
-                />
-              </div>
-            </div>
-          </main>
+            </main>
+          )}
         </div>
 
         <SuccessModal

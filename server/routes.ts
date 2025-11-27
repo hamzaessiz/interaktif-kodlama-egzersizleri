@@ -123,20 +123,25 @@ export async function registerRoutes(
         conditionals: { completed: 0, total: 0 },
         loops: { completed: 0, total: 0 },
       };
-      
-      for (const exercise of exercises) {
-        categoryProgress[exercise.category].total++;
-        const p = progress.find(pr => pr.exerciseId === exercise.id);
-        if (p?.completed) {
-          categoryProgress[exercise.category].completed++;
+
+      exercises.forEach(exercise => {
+        const category = exercise.category;
+        categoryProgress[category].total++;
+
+        if (progress.find(p => p.exerciseId === exercise.id && p.completed)) {
+          categoryProgress[category].completed++;
         }
-      }
+      });
+
+      const progressList = progress.sort((a, b) => 
+        new Date(b.completedAt || 0).getTime() - new Date(a.completedAt || 0).getTime()
+      );
 
       res.json({
         completed,
         total,
         categoryProgress,
-        progressList: progress,
+        progressList,
       });
     } catch (error) {
       console.error("Error fetching progress:", error);
@@ -144,31 +149,31 @@ export async function registerRoutes(
     }
   });
 
-  app.post("/api/progress/save-code", async (req, res) => {
+  // Admin endpoints
+  app.get("/api/admin/users", async (req, res) => {
     try {
-      const { visitorId, exerciseId, code } = req.body;
-      
-      if (!visitorId || !exerciseId) {
-        return res.status(400).json({ error: "Missing required fields" });
-      }
+      const allUsers = await storage.getAllUsers();
+      const allProgress = await storage.getAllProgress();
 
-      const existing = await storage.getProgressByExercise(visitorId, exerciseId);
-      
-      if (existing) {
-        const updated = await storage.updateProgress(visitorId, exerciseId, existing.completed ?? false, code);
-        return res.json(updated);
-      }
+      const usersWithProgress = allUsers.map(user => {
+        const userProgress = allProgress.filter(p => p.visitorId === user.id);
+        const completed = userProgress.filter(p => p.completed).length;
+        const completedExercises = userProgress
+          .filter(p => p.completed)
+          .map(p => p.exerciseId);
 
-      const progress = await storage.saveProgress({
-        visitorId,
-        exerciseId,
-        completed: false,
-        code,
+        return {
+          userId: user.id,
+          username: user.username,
+          completed,
+          total: exercises.length,
+          completedExercises,
+        };
       });
 
-      res.json(progress);
+      res.json(usersWithProgress);
     } catch (error) {
-      console.error("Error saving code:", error);
+      console.error("Error fetching users:", error);
       res.status(500).json({ error: "Internal server error" });
     }
   });

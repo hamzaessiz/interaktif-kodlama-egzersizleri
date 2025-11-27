@@ -7,11 +7,13 @@ export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  getAllUsers(): Promise<User[]>;
   
   getProgress(visitorId: string): Promise<UserProgress[]>;
   getProgressByExercise(visitorId: string, exerciseId: string): Promise<UserProgress | undefined>;
   saveProgress(progress: InsertUserProgress): Promise<UserProgress>;
   updateProgress(visitorId: string, exerciseId: string, completed: boolean, code?: string): Promise<UserProgress>;
+  getAllProgress(): Promise<UserProgress[]>;
 }
 
 export class MemStorage implements IStorage {
@@ -35,9 +37,18 @@ export class MemStorage implements IStorage {
 
   async createUser(insertUser: InsertUser): Promise<User> {
     const id = randomUUID();
-    const user: User = { ...insertUser, id };
+    const user: User = { 
+      ...insertUser, 
+      id,
+      isAdmin: false,
+      createdAt: new Date(),
+    };
     this.usersMap.set(id, user);
     return user;
+  }
+
+  async getAllUsers(): Promise<User[]> {
+    return Array.from(this.usersMap.values());
   }
 
   async getProgress(visitorId: string): Promise<UserProgress[]> {
@@ -88,6 +99,10 @@ export class MemStorage implements IStorage {
       code: code ?? null,
     });
   }
+
+  async getAllProgress(): Promise<UserProgress[]> {
+    return Array.from(this.progressMap.values());
+  }
 }
 
 export class DatabaseStorage implements IStorage {
@@ -112,6 +127,10 @@ export class DatabaseStorage implements IStorage {
   async createUser(insertUser: InsertUser): Promise<User> {
     const [user] = await db.insert(users).values(insertUser).returning();
     return user;
+  }
+
+  async getAllUsers(): Promise<User[]> {
+    return await db.select().from(users);
   }
 
   async getProgress(visitorId: string): Promise<UserProgress[]> {
@@ -169,6 +188,10 @@ export class DatabaseStorage implements IStorage {
       completed,
       code: code ?? null,
     });
+  }
+
+  async getAllProgress(): Promise<UserProgress[]> {
+    return await db.select().from(userProgress);
   }
 }
 

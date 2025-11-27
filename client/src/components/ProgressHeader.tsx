@@ -8,12 +8,13 @@ interface ProgressHeaderProps {
   isDarkMode: boolean;
   onToggleDarkMode: () => void;
   onShowDashboard: () => void;
+  onShowAdmin?: () => void;
   progressData?: ProgressData;
   username?: string;
   onLogout?: () => void;
 }
 
-export default function ProgressHeader({ isDarkMode, onToggleDarkMode, onShowDashboard, progressData, username, onLogout }: ProgressHeaderProps) {
+export default function ProgressHeader({ isDarkMode, onToggleDarkMode, onShowDashboard, onShowAdmin, progressData, username, onLogout }: ProgressHeaderProps) {
   const completed = progressData?.completed ?? 0;
   const total = progressData?.total ?? 16;
   const progressPercent = total > 0 ? (completed / total) * 100 : 0;
@@ -45,9 +46,21 @@ export default function ProgressHeader({ isDarkMode, onToggleDarkMode, onShowDas
           variant="ghost" 
           onClick={onShowDashboard}
           data-testid="button-show-dashboard"
+          title="Pano"
         >
           <BarChart3 className="w-4 h-4" />
         </Button>
+        {onShowAdmin && (
+          <Button 
+            size="icon" 
+            variant="ghost" 
+            onClick={onShowAdmin}
+            data-testid="button-show-admin"
+            title="Admin"
+          >
+            <BarChart3 className="w-4 h-4" />
+          </Button>
+        )}
         <Button 
           size="icon" 
           variant="ghost" 

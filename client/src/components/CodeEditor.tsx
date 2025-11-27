@@ -1,6 +1,7 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Play, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react';
+import { Play, RotateCcw, ZoomIn, ZoomOut, Maximize2, Minimize2 } from 'lucide-react';
+import { validateCSharpSyntax } from '@/lib/csharpValidator';
 
 interface CodeEditorProps {
   code: string;
@@ -11,15 +12,12 @@ interface CodeEditorProps {
 }
 
 const csharpSuggestions = [
-  // Keywords
   'using', 'namespace', 'class', 'public', 'private', 'protected', 'static',
   'void', 'int', 'string', 'bool', 'double', 'float', 'char', 'var', 'const',
   'if', 'else', 'switch', 'case', 'default', 'break', 'continue', 'return',
   'for', 'foreach', 'while', 'do', 'in', 'new', 'true', 'false', 'null',
-  // Full method calls
   'Console.WriteLine', 'Console.Write', 'Console.ReadLine',
   'int.Parse', 'Convert.ToInt32', 'Convert.ToDouble',
-  // Standalone words
   'Console', 'WriteLine', 'Write', 'ReadLine',
   'Parse', 'ToString', 'Convert', 'System', 'Math',
   'Array', 'List', 'String', 'Random',
@@ -31,26 +29,15 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [selectedSuggestionIndex, setSelectedSuggestionIndex] = useState(-1);
   const [suggestionPosition, setSuggestionPosition] = useState({ top: 0, left: 0 });
+  const [fullScreen, setFullScreen] = useState(false);
+  const [syntaxErrors, setSyntaxErrors] = useState<Array<{ line: number; message: string; severity: string }>>([]);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setLineCount(code.split('\n').length);
+    setSyntaxErrors(validateCSharpSyntax(code));
   }, [code]);
-
-  const getCurrentWord = useCallback(() => {
-    const textarea = textareaRef.current;
-    if (!textarea) return '';
-    
-    const text = textarea.value;
-    const pos = textarea.selectionStart;
-    let start = pos;
-    
-    while (start > 0 && /[a-zA-Z0-9_.]/.test(text[start - 1])) {
-      start--;
-    }
-    
-    return text.substring(start, pos);
-  }, []);
 
   const getFilteredSuggestions = useCallback((word: string) => {
     if (word.length < 1) return [];
@@ -63,27 +50,23 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
         if (a.includes('.') && !b.includes('.')) return -1;
         if (!a.includes('.') && b.includes('.')) return 1;
         return a.length - b.length;
-      })
-      .slice(0, 12);
+      });
   }, []);
 
   const calculateSuggestionPosition = useCallback(() => {
     const textarea = textareaRef.current;
     if (!textarea) return { top: 0, left: 0 };
 
-    // Get cursor position in text
     const pos = textarea.selectionStart;
     const text = textarea.value.substring(0, pos);
     const lines = text.split('\n');
     const currentLineNum = lines.length - 1;
     const charPosInLine = lines[lines.length - 1].length;
 
-    // Get textarea position and dimensions
     const rect = textarea.getBoundingClientRect();
     const lineHeight = parseInt(window.getComputedStyle(textarea).lineHeight) || 20;
     const charWidth = fontSize * 0.55;
 
-    // Calculate position in viewport
     const top = rect.top + (currentLineNum * lineHeight) + lineHeight + 8;
     const left = rect.left + 20 + (charPosInLine * charWidth);
 
@@ -188,8 +171,8 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
     }
   }, [onChange, getFilteredSuggestions, calculateSuggestionPosition]);
 
-  return (
-    <div className="flex flex-col h-full bg-card rounded-md border border-card-border overflow-hidden">
+  const editorContent = (
+    <div className={`flex flex-col h-full bg-card rounded-md border border-card-border overflow-hidden ${fullScreen ? 'fixed inset-0 z-50' : ''}`}>
       {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b border-card-border bg-sidebar/50">
         <div className="flex items-center gap-2 flex-wrap">
@@ -211,7 +194,6 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
           >
             <RotateCcw className="w-4 h-4 mr-1" />
             <span className="hidden sm:inline">Sıfırla</span>
-            <span className="sm:hidden">↻</span>
           </Button>
         </div>
         <div className="flex items-center gap-1">
@@ -222,8 +204,22 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
           <Button size="icon" variant="ghost" onClick={() => setFontSize(prev => Math.min(prev + 2, 24))} data-testid="button-zoom-in">
             <ZoomIn className="w-3 h-3 sm:w-4 sm:h-4" />
           </Button>
+          <Button size="icon" variant="ghost" onClick={() => setFullScreen(!fullScreen)} data-testid="button-fullscreen">
+            {fullScreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+          </Button>
         </div>
       </div>
+
+      {/* Syntax Errors */}
+      {syntaxErrors.length > 0 && (
+        <div className="px-3 py-2 bg-red-50 dark:bg-red-950 border-b border-red-200 dark:border-red-900 max-h-20 overflow-y-auto">
+          {syntaxErrors.map((error, idx) => (
+            <div key={idx} className="text-xs text-red-700 dark:text-red-300">
+              <span className="font-semibold">Satır {error.line}:</span> {error.message}
+            </div>
+          ))}
+        </div>
+      )}
 
       {/* Editor Container */}
       <div className="flex-1 flex overflow-hidden">
@@ -250,29 +246,31 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
         </div>
       </div>
 
-      {/* Autocomplete Dropdown - Using fixed positioning to avoid container overflow */}
+      {/* Autocomplete Dropdown - Scrollable */}
       {suggestions.length > 0 && (
         <div
           className="fixed bg-card border border-primary rounded-md shadow-lg z-50"
           style={{
             top: `${suggestionPosition.top}px`,
             left: `${suggestionPosition.left}px`,
-            minWidth: '150px',
-            maxWidth: '300px',
-            maxHeight: '240px',
+            minWidth: '180px',
+            maxWidth: '350px',
+            maxHeight: '300px',
             overflowY: 'auto',
+            overflowX: 'hidden',
           }}
         >
           {suggestions.map((suggestion, index) => (
             <button
               key={suggestion}
               onClick={() => insertSuggestion(suggestion)}
-              className={`w-full px-3 py-2 text-left text-sm font-mono whitespace-nowrap transition-colors block ${
+              className={`w-full px-3 py-2 text-left text-sm font-mono whitespace-nowrap transition-colors block text-ellipsis overflow-hidden ${
                 index === selectedSuggestionIndex
                   ? 'bg-primary text-primary-foreground'
                   : 'text-foreground hover:bg-sidebar/50'
               }`}
               data-testid={`suggestion-${suggestion}`}
+              title={suggestion}
             >
               {suggestion}
             </button>
@@ -287,4 +285,6 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
       </div>
     </div>
   );
+
+  return fullScreen ? editorContent : <div ref={containerRef}>{editorContent}</div>;
 }
