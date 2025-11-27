@@ -9,19 +9,25 @@ import { queryClient } from '@/lib/queryClient';
 export default function AdminPanel() {
   const [activeTab, setActiveTab] = useState<'users' | 'exercises'>('users');
 
-  const { data: users = [], refetch: refetchUsers } = useQuery({
+  const { data: users = [], refetch: refetchUsers, isLoading: usersLoading } = useQuery({
     queryKey: ['/api/admin/users'],
     queryFn: async () => {
       const userId_local = localStorage.getItem('userId');
+      console.log('[AdminPanel] Fetching users with userId:', userId_local);
       const res = await fetch('/api/admin/users', {
         headers: { 'x-user-id': userId_local || '' }
       });
-      if (!res.ok) return [];
-      return res.json();
+      if (!res.ok) {
+        console.error('[AdminPanel] Users fetch failed:', res.status, res.statusText);
+        return [];
+      }
+      const data = await res.json();
+      console.log('[AdminPanel] Users fetched:', data);
+      return Array.isArray(data) ? data : [];
     },
   });
 
-  const { data: exercises = [] } = useQuery({
+  const { data: exercises = [], isLoading: exercisesLoading } = useQuery({
     queryKey: ['/api/admin/exercises'],
     queryFn: async () => {
       const userId_local = localStorage.getItem('userId');
@@ -29,7 +35,8 @@ export default function AdminPanel() {
         headers: { 'x-user-id': userId_local || '' }
       });
       if (!res.ok) return [];
-      return res.json();
+      const data = await res.json();
+      return Array.isArray(data) ? data : [];
     },
   });
 
@@ -111,7 +118,11 @@ export default function AdminPanel() {
 
       {activeTab === 'users' && (
         <div className="space-y-4">
-          {users && users.length > 0 ? (
+          {usersLoading ? (
+            <Card className="p-4 text-center text-muted-foreground">
+              Yükleniyor...
+            </Card>
+          ) : Array.isArray(users) && users.length > 0 ? (
             users.map((user: any) => (
               <Card key={user.userId || user.id} className="p-4">
                 <div className="flex items-center justify-between">
