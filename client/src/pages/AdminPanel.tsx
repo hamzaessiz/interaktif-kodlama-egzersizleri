@@ -108,8 +108,10 @@ export default function AdminPanel() {
 
   const handleSaveExercise = async (exercise: Exercise) => {
     try {
+      const isNew = exercise.id.startsWith('new-');
       const dbFormat = {
-        id: exercise.id,
+        ...(isNew && { id: Date.now().toString() }),
+        ...(!isNew && { id: exercise.id }),
         title: exercise.title,
         category: exercise.category,
         difficulty: exercise.difficulty,
@@ -121,14 +123,17 @@ export default function AdminPanel() {
         testCases: JSON.stringify(exercise.testCases),
       };
 
-      const res = await fetch(`/api/admin/exercises/${exercise.id}`, {
-        method: 'PATCH',
-        headers: {
-          'Content-Type': 'application/json',
-          'x-user-id': userId || ''
-        },
-        body: JSON.stringify(dbFormat)
-      });
+      const res = await fetch(
+        isNew ? '/api/admin/exercises' : `/api/admin/exercises/${exercise.id}`,
+        {
+          method: isNew ? 'POST' : 'PATCH',
+          headers: {
+            'Content-Type': 'application/json',
+            'x-user-id': userId || ''
+          },
+          body: JSON.stringify(dbFormat)
+        }
+      );
 
       if (res.ok) {
         toast({ title: 'Kaydedildi' });
@@ -137,6 +142,7 @@ export default function AdminPanel() {
       }
     } catch (error) {
       console.error(error);
+      toast({ title: 'Hata' });
     }
   };
 
@@ -368,7 +374,7 @@ export default function AdminPanel() {
                 <Card className="p-4">Yükleniyor...</Card>
               ) : filteredExercises.length > 0 ? (
                 <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 max-h-[calc(100vh-300px)] overflow-y-auto pr-4">
-                  {filteredExercises.map((ex) => (
+                  {filteredExercises.map((ex: Exercise) => (
                     <Card key={ex.id} className="p-4 flex flex-col">
                       <h3 className="font-bold text-sm">{ex.title}</h3>
                       <p className="text-xs text-muted-foreground mt-1 mb-3">{ex.description}</p>
