@@ -323,21 +323,24 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
           </Button>
           {fullScreen && (
             <>
+              <div className="h-6 border-l border-card-border mx-1" />
               <Button
                 size="sm"
-                variant={showInstructions ? "default" : "ghost"}
+                variant={showInstructions ? "default" : "outline"}
                 onClick={() => onInstructionsToggle?.(!showInstructions)}
                 data-testid="button-toggle-instructions"
+                className="text-xs"
               >
-                <span className="text-xs">Açıklama {showInstructions ? '▼' : '▶'}</span>
+                Açıklama {showInstructions ? '▼' : '▶'}
               </Button>
               <Button
                 size="sm"
-                variant={showTests ? "default" : "ghost"}
+                variant={showTests ? "default" : "outline"}
                 onClick={() => onTestsToggle?.(!showTests)}
                 data-testid="button-toggle-tests"
+                className="text-xs"
               >
-                <span className="text-xs">Testler {showTests ? '▼' : '▶'}</span>
+                Testler {showTests ? '▼' : '▶'}
               </Button>
             </>
           )}

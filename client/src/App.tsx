@@ -100,6 +100,14 @@ function LearningPlatform() {
     }
   }, [isDarkMode]);
 
+  // Auto-open instructions and tests when fullscreen is toggled
+  useEffect(() => {
+    if (editorFullScreen) {
+      setFullScreenShowInstructions(true);
+      setFullScreenShowTests(true);
+    }
+  }, [editorFullScreen]);
+
   useEffect(() => {
     if (exercises.length > 0 && !currentExerciseId) {
       const inProgress = exercises.find(e => e.status === 'in_progress');
@@ -252,9 +260,9 @@ function LearningPlatform() {
             <AdminDashboard onBack={() => setShowAdminDashboard(false)} />
           ) : editorFullScreen ? (
             <main className="flex-1 overflow-hidden p-2 sm:p-4">
-              <div className="h-full flex flex-col gap-3 sm:gap-4">
+              <div className="h-full flex flex-col gap-4">
                 {fullScreenShowInstructions && (
-                  <div className="flex-shrink-0 min-h-0 overflow-y-auto">
+                  <div className="flex-shrink-0 max-h-32 overflow-y-auto border border-card-border rounded-md p-3 bg-card">
                     <InstructionCard exercise={currentExercise} />
                   </div>
                 )}
@@ -276,7 +284,7 @@ function LearningPlatform() {
                   />
                 </div>
                 {fullScreenShowTests && (
-                  <div className="flex-shrink-0 min-h-0 overflow-y-auto">
+                  <div className="flex-shrink-0 max-h-48 overflow-y-auto border border-card-border rounded-md p-3 bg-card">
                     <TestResults
                       testCases={testResults}
                       isRunning={runTestsMutation.isPending}
