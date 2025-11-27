@@ -63,14 +63,14 @@ function DifficultyBadge({ difficulty }: { difficulty: Exercise['difficulty'] })
 export default function ExerciseSidebar({ exercises, currentExerciseId, onSelectExercise, username, onLogout }: ExerciseSidebarProps) {
   const [openCategories, setOpenCategories] = useState<Record<Category, boolean>>({
     variables: true,
-    conditionals: true,
-    loops: true,
     operators: false,
+    conditionals: false,
+    loops: false,
     functions: false,
     classes: false,
   });
 
-  const categories: Category[] = ['variables', 'conditionals', 'loops', 'operators', 'functions', 'classes'];
+  const categories: Category[] = ['variables', 'operators', 'conditionals', 'loops', 'functions', 'classes'];
 
   const toggleCategory = (category: Category) => {
     setOpenCategories(prev => ({ ...prev, [category]: !prev[category] }));

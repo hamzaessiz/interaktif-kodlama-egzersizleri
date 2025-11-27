@@ -1,6 +1,7 @@
 import type { Exercise, TestCase } from "@shared/schema";
 
 export const exercises: Exercise[] = [
+  // VARIABLES
   {
     id: 'var-1',
     title: 'İlk Değişken',
@@ -83,7 +84,7 @@ class Program
       { id: 't2', name: 'Değer doğru mu?', description: 'Değer "Merhaba C#!" olmalı', expected: '"Merhaba C#!"', pattern: '"Merhaba C#!"' },
       { id: 't3', name: 'Çıktı doğru mu?', description: 'Konsola mesaj yazdırılmalı', expected: 'Console.WriteLine(mesaj)', pattern: 'Console\\.WriteLine\\s*\\(\\s*mesaj\\s*\\)' },
     ],
-    status: 'locked',
+    status: 'in_progress',
   },
   {
     id: 'var-3',
@@ -124,7 +125,7 @@ class Program
       { id: 't2', name: 'Değer doğru mu?', description: 'Değer true olmalı', expected: 'true', pattern: 'aktif\\s*=\\s*true' },
       { id: 't3', name: 'Çıktı doğru mu?', description: 'Konsola aktif yazdırılmalı', expected: 'Console.WriteLine(aktif)', pattern: 'Console\\.WriteLine\\s*\\(\\s*aktif\\s*\\)' },
     ],
-    status: 'locked',
+    status: 'in_progress',
   },
   {
     id: 'var-4',
@@ -166,7 +167,7 @@ class Program
       { id: 't2', name: 'Değer doğru mu?', description: 'Değer 3.14159 olmalı', expected: '3.14159', pattern: 'pi\\s*=\\s*3\\.14159' },
       { id: 't3', name: 'Çıktı doğru mu?', description: 'Konsola pi yazdırılmalı', expected: 'Console.WriteLine(pi)', pattern: 'Console\\.WriteLine\\s*\\(\\s*pi\\s*\\)' },
     ],
-    status: 'locked',
+    status: 'in_progress',
   },
   {
     id: 'var-5',
@@ -209,8 +210,342 @@ class Program
       { id: 't2', name: 'Sonuç değişkeni var mı?', description: 'sonuc değişkeni tanımlanmalı', expected: 'int sonuc', pattern: 'int\\s+sonuc\\s*=' },
       { id: 't3', name: 'Çıktı doğru mu?', description: 'Konsola sonuc yazdırılmalı', expected: 'Console.WriteLine(sonuc)', pattern: 'Console\\.WriteLine\\s*\\(\\s*sonuc\\s*\\)' },
     ],
-    status: 'locked',
+    status: 'in_progress',
   },
+  {
+    id: 'var-6',
+    title: 'Diziler (Arrays)',
+    category: 'variables',
+    difficulty: 'Orta',
+    description: 'Dizi tanımlamayı ve kullanmayı öğrenin.',
+    instructions: [
+      'Bir int dizisi tanımlayın: int[] sayilar = {1, 2, 3, 4, 5};',
+      'İlk elemanı konsola yazdırın.',
+      'Dizi uzunluğunu yazdırın.',
+    ],
+    hints: [
+      'int[] dizi = {değer1, değer2, değer3};',
+      'dizi.Length dizi uzunluğu verir.',
+    ],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int[] sayilar = {1, 2, 3, 4, 5};
+        // Buraya kodu yazın
+        
+    }
+}`,
+    solution: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int[] sayilar = {1, 2, 3, 4, 5};
+        Console.WriteLine(sayilar[0]);
+        Console.WriteLine(sayilar.Length);
+    }
+}`,
+    testCases: [
+      { id: 't1', name: 'Dizi oluşturuldu mu?', description: 'int[] sayilar dizisi tanımlanmalı', expected: 'int[]', pattern: 'int\\[\\]' },
+      { id: 't2', name: 'Eleman erişimi var mı?', description: 'sayilar[0] kullanılmalı', expected: 'sayilar[0]', pattern: 'sayilar\\[0\\]' },
+      { id: 't3', name: 'Length kullanıldı mı?', description: 'sayilar.Length kullanılmalı', expected: 'Length', pattern: '\\.Length' },
+    ],
+    status: 'in_progress',
+  },
+  {
+    id: 'var-7',
+    title: 'Çok Boyutlu Diziler',
+    category: 'variables',
+    difficulty: 'Zor',
+    description: 'İki boyutlu dizileri öğrenin.',
+    instructions: [
+      '2x3 boyutunda bir int dizi oluşturun.',
+      'Birinci satırın ikinci elemanına erişin.',
+      'Değeri konsola yazdırın.',
+    ],
+    hints: [
+      'int[,] dizi = {{1, 2, 3}, {4, 5, 6}};',
+      'dizi[0, 1] birinci satırın ikinci elemanı',
+    ],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int[,] dizi = {{1, 2, 3}, {4, 5, 6}};
+        // Buraya kodu yazın
+        
+    }
+}`,
+    solution: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int[,] dizi = {{1, 2, 3}, {4, 5, 6}};
+        Console.WriteLine(dizi[0, 1]);
+    }
+}`,
+    testCases: [
+      { id: 't1', name: '2B dizi var mı?', description: 'int[,] dizi tanımlanmalı', expected: 'int[,]', pattern: 'int\\[,\\]' },
+      { id: 't2', name: 'Eleman erişimi doğru mu?', description: 'dizi[0, 1] kullanılmalı', expected: 'dizi[0, 1]', pattern: 'dizi\\[0,\\s*1\\]' },
+      { id: 't3', name: 'Çıktı yazdırılıyor mu?', description: 'Console.WriteLine kullanılmalı', expected: 'Console.WriteLine', pattern: 'Console\\.WriteLine' },
+    ],
+    status: 'in_progress',
+  },
+
+  // OPERATORS
+  {
+    id: 'op-1',
+    title: 'Aritmetik Operatörler',
+    category: 'operators',
+    difficulty: 'Kolay',
+    description: 'Temel matematik işlemleri için operatörleri öğrenin.',
+    instructions: [
+      'İki int değişken tanımlayın: a = 10, b = 3',
+      'Toplama, çıkarma, çarpma, bölme ve mod işlemlerini yapın.',
+      'Sonuçları konsola yazdırın.',
+    ],
+    hints: [
+      '+ toplama, - çıkarma, * çarpma, / bölme, % mod',
+    ],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int a = 10;
+        int b = 3;
+        // Buraya işlemleri yazın
+        
+    }
+}`,
+    solution: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int a = 10;
+        int b = 3;
+        Console.WriteLine(a + b);
+        Console.WriteLine(a - b);
+        Console.WriteLine(a * b);
+        Console.WriteLine(a / b);
+        Console.WriteLine(a % b);
+    }
+}`,
+    testCases: [
+      { id: 't1', name: 'Toplama var mı?', description: 'a + b işlemi yapılmalı', expected: '+', pattern: 'a\\s*\\+\\s*b' },
+      { id: 't2', name: 'Bölme var mı?', description: 'a / b işlemi yapılmalı', expected: '/', pattern: 'a\\s*/\\s*b' },
+      { id: 't3', name: 'Mod var mı?', description: 'a % b işlemi yapılmalı', expected: '%', pattern: 'a\\s*%\\s*b' },
+    ],
+    status: 'in_progress',
+  },
+  {
+    id: 'op-2',
+    title: 'Karşılaştırma Operatörleri',
+    category: 'operators',
+    difficulty: 'Kolay',
+    description: 'Sayıları karşılaştırma operatörlerini öğrenin.',
+    instructions: [
+      'İki int değişken: a = 5, b = 8',
+      'Karşılaştırma işlemlerini yapın (==, !=, <, >, <=, >=).',
+      'Sonuçları bool olarak yazdırın.',
+    ],
+    hints: [
+      '== eşit, != eşit değil, < küçük, > büyük, <= küçük eşit, >= büyük eşit',
+    ],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int a = 5;
+        int b = 8;
+        // Buraya karşılaştırmaları yazın
+        
+    }
+}`,
+    solution: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int a = 5;
+        int b = 8;
+        Console.WriteLine(a == b);
+        Console.WriteLine(a != b);
+        Console.WriteLine(a < b);
+        Console.WriteLine(a > b);
+        Console.WriteLine(a <= b);
+        Console.WriteLine(a >= b);
+    }
+}`,
+    testCases: [
+      { id: 't1', name: 'Eşit kontrolü var mı?', description: '== operatörü kullanılmalı', expected: '==', pattern: '==\\s*' },
+      { id: 't2', name: 'Küçük kontrolü var mı?', description: '< operatörü kullanılmalı', expected: '<', pattern: '<\\s*b' },
+      { id: 't3', name: 'Console.WriteLine var mı?', description: 'Sonuçlar yazdırılmalı', expected: 'Console.WriteLine', pattern: 'Console\\.WriteLine' },
+    ],
+    status: 'in_progress',
+  },
+  {
+    id: 'op-3',
+    title: 'Mantıksal Operatörler',
+    category: 'operators',
+    difficulty: 'Orta',
+    description: 'Bool değerleri birleştiren mantıksal operatörleri öğrenin.',
+    instructions: [
+      'Üç bool değişken tanımlayın: a = true, b = false, c = true',
+      'AND (&&), OR (||), NOT (!) operatörlerini kullanın.',
+      'Sonuçları yazdırın.',
+    ],
+    hints: [
+      '&& ve, || veya, ! değil',
+    ],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        bool a = true;
+        bool b = false;
+        bool c = true;
+        // Buraya mantıksal işlemleri yazın
+        
+    }
+}`,
+    solution: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        bool a = true;
+        bool b = false;
+        bool c = true;
+        Console.WriteLine(a && b);
+        Console.WriteLine(a || b);
+        Console.WriteLine(!a);
+        Console.WriteLine(a && c);
+    }
+}`,
+    testCases: [
+      { id: 't1', name: 'AND operatörü var mı?', description: '&& operatörü kullanılmalı', expected: '&&', pattern: '&&' },
+      { id: 't2', name: 'OR operatörü var mı?', description: '|| operatörü kullanılmalı', expected: '||', pattern: '\\|\\|' },
+      { id: 't3', name: 'NOT operatörü var mı?', description: '! operatörü kullanılmalı', expected: '!', pattern: '!' },
+    ],
+    status: 'in_progress',
+  },
+  {
+    id: 'op-4',
+    title: 'Atama Operatörleri',
+    category: 'operators',
+    difficulty: 'Orta',
+    description: 'Atama operatörlerinin kısayollarını öğrenin.',
+    instructions: [
+      'Bir int değişken: x = 10',
+      'Atama kısayollarını kullanın: +=, -=, *=, /=, %=',
+      'Her işlemden sonra sonucu yazdırın.',
+    ],
+    hints: [
+      'x += 5 aynı x = x + 5 ile',
+      'x -= 2 aynı x = x - 2 ile',
+    ],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int x = 10;
+        // Buraya atama operatörlerini yazın
+        
+    }
+}`,
+    solution: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int x = 10;
+        x += 5;
+        Console.WriteLine(x);
+        x -= 2;
+        Console.WriteLine(x);
+        x *= 2;
+        Console.WriteLine(x);
+        x /= 4;
+        Console.WriteLine(x);
+    }
+}`,
+    testCases: [
+      { id: 't1', name: '+= var mı?', description: '+= operatörü kullanılmalı', expected: '+=', pattern: '\\+=' },
+      { id: 't2', name: '-= var mı?', description: '-= operatörü kullanılmalı', expected: '-=', pattern: '-=' },
+      { id: 't3', name: '*= var mı?', description: '*= operatörü kullanılmalı', expected: '*=', pattern: '\\*=' },
+    ],
+    status: 'in_progress',
+  },
+  {
+    id: 'op-5',
+    title: 'Increment ve Decrement',
+    category: 'operators',
+    difficulty: 'Orta',
+    description: '++, -- operatörlerini öğrenin.',
+    instructions: [
+      'int x = 5 tanımlayın',
+      'x++ ve x-- kullanarak değerleri gösterin.',
+      'Pre ve post increment farkını öğrenin.',
+    ],
+    hints: [
+      'x++ veya ++x sayıyı 1 arttırır.',
+      'x-- veya --x sayıyı 1 azaltır.',
+    ],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int x = 5;
+        // Buraya increment/decrement yazın
+        
+    }
+}`,
+    solution: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int x = 5;
+        Console.WriteLine(x++);
+        Console.WriteLine(x);
+        Console.WriteLine(++x);
+        Console.WriteLine(x--);
+        Console.WriteLine(x);
+    }
+}`,
+    testCases: [
+      { id: 't1', name: 'x++ var mı?', description: 'x++ kullanılmalı', expected: 'x++', pattern: 'x\\+\\+' },
+      { id: 't2', name: '++x var mı?', description: '++x kullanılmalı', expected: '++x', pattern: '\\+\\+x' },
+      { id: 't3', name: 'x-- var mı?', description: 'x-- kullanılmalı', expected: 'x--', pattern: 'x--' },
+    ],
+    status: 'in_progress',
+  },
+
+  // CONDITIONALS
   {
     id: 'cond-1',
     title: 'İlk If Yapısı',
@@ -253,7 +588,7 @@ class Program
       { id: 't2', name: 'Koşul doğru mu?', description: 'yas >= 18 kontrolü yapılmalı', expected: 'yas >= 18', pattern: 'yas\\s*>=\\s*18' },
       { id: 't3', name: 'Çıktı doğru mu?', description: '"Yetişkin" yazdırılmalı', expected: '"Yetişkin"', pattern: 'Console\\.WriteLine\\s*\\(\\s*"Yetişkin"\\s*\\)' },
     ],
-    status: 'locked',
+    status: 'in_progress',
   },
   {
     id: 'cond-2',
@@ -303,7 +638,7 @@ class Program
       { id: 't2', name: 'Else yapısı var mı?', description: 'else bloğu kullanılmalı', expected: 'else', pattern: '\\}\\s*else\\s*\\{' },
       { id: 't3', name: 'Çıktılar doğru mu?', description: '"Çift" ve "Tek" yazdırılmalı', expected: '"Çift" ve "Tek"', pattern: '"Tek"' },
     ],
-    status: 'locked',
+    status: 'in_progress',
   },
   {
     id: 'cond-3',
@@ -359,7 +694,7 @@ class Program
       { id: 't2', name: 'Koşullar doğru mu?', description: '>= 90, >= 80, >= 70 kontrolleri yapılmalı', expected: 'puan >= 70', pattern: 'puan\\s*>=\\s*70' },
       { id: 't3', name: 'BB çıktısı var mı?', description: '"BB" yazdırılmalı', expected: '"BB"', pattern: '"BB"' },
     ],
-    status: 'locked',
+    status: 'in_progress',
   },
   {
     id: 'cond-4',
@@ -415,7 +750,7 @@ class Program
       { id: 't2', name: 'Case 3 var mı?', description: 'case 3 tanımlanmalı', expected: 'case 3', pattern: 'case\\s+3\\s*:' },
       { id: 't3', name: 'Çarşamba çıktısı var mı?', description: '"Çarşamba" yazdırılmalı', expected: '"Çarşamba"', pattern: '"Çarşamba"' },
     ],
-    status: 'locked',
+    status: 'in_progress',
   },
   {
     id: 'cond-5',
@@ -457,8 +792,10 @@ class Program
       { id: 't2', name: 'Koşul doğru mu?', description: 'puan >= 50 kontrolü yapılmalı', expected: 'puan >= 50', pattern: 'puan\\s*>=\\s*50' },
       { id: 't3', name: '"Geçti" ve "Kaldı" var mı?', description: 'Her iki sonuç da tanımlanmalı', expected: '"Geçti" ve "Kaldı"', pattern: '"Geçti".*"Kaldı"' },
     ],
-    status: 'locked',
+    status: 'in_progress',
   },
+
+  // LOOPS
   {
     id: 'loop-1',
     title: 'For Döngüsü',
@@ -498,7 +835,7 @@ class Program
       { id: 't2', name: '1\'den başlıyor mu?', description: 'Sayaç 1\'den başlamalı', expected: 'i = 1', pattern: 'i\\s*=\\s*1' },
       { id: 't3', name: '5\'e kadar gidiyor mu?', description: 'Koşul <= 5 olmalı', expected: '<= 5', pattern: '<=\\s*5' },
     ],
-    status: 'locked',
+    status: 'in_progress',
   },
   {
     id: 'loop-2',
@@ -543,7 +880,7 @@ class Program
       { id: 't2', name: 'Koşul doğru mu?', description: 'sayac >= 1 kontrolü yapılmalı', expected: 'sayac >= 1', pattern: 'sayac\\s*>=\\s*1' },
       { id: 't3', name: 'Azaltma var mı?', description: 'sayac-- veya sayac = sayac - 1 olmalı', expected: 'sayac--', pattern: '(sayac--|sayac\\s*=\\s*sayac\\s*-\\s*1)' },
     ],
-    status: 'locked',
+    status: 'in_progress',
   },
   {
     id: 'loop-3',
@@ -588,7 +925,7 @@ class Program
       { id: 't2', name: 'Koşul doğru mu?', description: 'sayac < 3 kontrolü yapılmalı', expected: 'sayac < 3', pattern: 'while\\s*\\(\\s*sayac\\s*<\\s*3\\s*\\)' },
       { id: 't3', name: '"Merhaba" yazdırılıyor mu?', description: '"Merhaba" yazdırılmalı', expected: '"Merhaba"', pattern: 'Console\\.WriteLine\\s*\\(\\s*"Merhaba"\\s*\\)' },
     ],
-    status: 'locked',
+    status: 'in_progress',
   },
   {
     id: 'loop-4',
@@ -632,7 +969,7 @@ class Program
       { id: 't2', name: 'Meyveler üzerinde mi?', description: 'in meyveler kullanılmalı', expected: 'in meyveler', pattern: 'in\\s+meyveler' },
       { id: 't3', name: 'Yazdırma var mı?', description: 'Console.WriteLine kullanılmalı', expected: 'Console.WriteLine', pattern: 'Console\\.WriteLine\\s*\\(\\s*meyve\\s*\\)' },
     ],
-    status: 'locked',
+    status: 'in_progress',
   },
   {
     id: 'loop-5',
@@ -679,7 +1016,7 @@ class Program
       { id: 't2', name: 'İç for döngüsü var mı?', description: 'İç for döngüsü kullanılmalı', expected: 'for (int j', pattern: 'for\\s*\\(\\s*int\\s+j' },
       { id: 't3', name: 'Çarpım var mı?', description: 'i * j işlemi yapılmalı', expected: 'i * j', pattern: 'i\\s*\\*\\s*j' },
     ],
-    status: 'locked',
+    status: 'in_progress',
   },
   {
     id: 'loop-6',
@@ -726,251 +1063,10 @@ class Program
       { id: 't2', name: 'Break kullanıldı mı?', description: 'break anahtar kelimesi kullanılmalı', expected: 'break', pattern: 'break\\s*;' },
       { id: 't3', name: '5 kontrolü var mı?', description: 'i == 5 kontrolü yapılmalı', expected: 'i == 5', pattern: 'i\\s*==\\s*5' },
     ],
-    status: 'locked',
+    status: 'in_progress',
   },
-  {
-    id: 'op-1',
-    title: 'Aritmetik Operatörler',
-    category: 'operators',
-    difficulty: 'Kolay',
-    description: 'Temel matematik işlemleri için operatörleri öğrenin.',
-    instructions: [
-      'İki int değişken tanımlayın: a = 10, b = 3',
-      'Toplama, çıkarma, çarpma, bölme ve mod işlemlerini yapın.',
-      'Sonuçları konsola yazdırın.',
-    ],
-    hints: [
-      '+ toplama, - çıkarma, * çarpma, / bölme, % mod',
-    ],
-    starterCode: `using System;
 
-class Program
-{
-    static void Main()
-    {
-        int a = 10;
-        int b = 3;
-        // Buraya işlemleri yazın
-        
-    }
-}`,
-    solution: `using System;
-
-class Program
-{
-    static void Main()
-    {
-        int a = 10;
-        int b = 3;
-        Console.WriteLine(a + b);
-        Console.WriteLine(a - b);
-        Console.WriteLine(a * b);
-        Console.WriteLine(a / b);
-        Console.WriteLine(a % b);
-    }
-}`,
-    testCases: [
-      { id: 't1', name: 'Toplama var mı?', description: 'a + b işlemi yapılmalı', expected: '+', pattern: 'a\\s*\\+\\s*b' },
-      { id: 't2', name: 'Bölme var mı?', description: 'a / b işlemi yapılmalı', expected: '/', pattern: 'a\\s*/\\s*b' },
-      { id: 't3', name: 'Mod var mı?', description: 'a % b işlemi yapılmalı', expected: '%', pattern: 'a\\s*%\\s*b' },
-    ],
-    status: 'locked',
-  },
-  {
-    id: 'op-2',
-    title: 'Karşılaştırma Operatörleri',
-    category: 'operators',
-    difficulty: 'Kolay',
-    description: 'Sayıları karşılaştırma operatörlerini öğrenin.',
-    instructions: [
-      'İki int değişken: a = 5, b = 8',
-      'Karşılaştırma işlemlerini yapın (==, !=, <, >, <=, >=).',
-      'Sonuçları bool olarak yazdırın.',
-    ],
-    hints: [
-      '== eşit, != eşit değil, < küçük, > büyük, <= küçük eşit, >= büyük eşit',
-    ],
-    starterCode: `using System;
-
-class Program
-{
-    static void Main()
-    {
-        int a = 5;
-        int b = 8;
-        // Buraya karşılaştırmaları yazın
-        
-    }
-}`,
-    solution: `using System;
-
-class Program
-{
-    static void Main()
-    {
-        int a = 5;
-        int b = 8;
-        Console.WriteLine(a == b);
-        Console.WriteLine(a != b);
-        Console.WriteLine(a < b);
-        Console.WriteLine(a > b);
-        Console.WriteLine(a <= b);
-        Console.WriteLine(a >= b);
-    }
-}`,
-    testCases: [
-      { id: 't1', name: 'Eşit kontrolü var mı?', description: '== operatörü kullanılmalı', expected: '==', pattern: '==\\s*' },
-      { id: 't2', name: 'Küçük kontrolü var mı?', description: '< operatörü kullanılmalı', expected: '<', pattern: '<\\s*b' },
-      { id: 't3', name: 'Console.WriteLine var mı?', description: 'Sonuçlar yazdırılmalı', expected: 'Console.WriteLine', pattern: 'Console\\.WriteLine' },
-    ],
-    status: 'locked',
-  },
-  {
-    id: 'op-3',
-    title: 'Mantıksal Operatörler',
-    category: 'operators',
-    difficulty: 'Orta',
-    description: 'Bool değerleri birleştiren mantıksal operatörleri öğrenin.',
-    instructions: [
-      'Üç bool değişken tanımlayın: a = true, b = false, c = true',
-      'AND (&&), OR (||), NOT (!) operatörlerini kullanın.',
-      'Sonuçları yazdırın.',
-    ],
-    hints: [
-      '&& ve, || veya, ! değil',
-    ],
-    starterCode: `using System;
-
-class Program
-{
-    static void Main()
-    {
-        bool a = true;
-        bool b = false;
-        bool c = true;
-        // Buraya mantıksal işlemleri yazın
-        
-    }
-}`,
-    solution: `using System;
-
-class Program
-{
-    static void Main()
-    {
-        bool a = true;
-        bool b = false;
-        bool c = true;
-        Console.WriteLine(a && b);
-        Console.WriteLine(a || b);
-        Console.WriteLine(!a);
-        Console.WriteLine(a && c);
-    }
-}`,
-    testCases: [
-      { id: 't1', name: 'AND operatörü var mı?', description: '&& operatörü kullanılmalı', expected: '&&', pattern: '&&' },
-      { id: 't2', name: 'OR operatörü var mı?', description: '|| operatörü kullanılmalı', expected: '||', pattern: '\\|\\|' },
-      { id: 't3', name: 'NOT operatörü var mı?', description: '! operatörü kullanılmalı', expected: '!', pattern: '!' },
-    ],
-    status: 'locked',
-  },
-  {
-    id: 'op-4',
-    title: 'Atama Operatörleri',
-    category: 'operators',
-    difficulty: 'Orta',
-    description: 'Atama operatörlerinin kısayollarını öğrenin.',
-    instructions: [
-      'Bir int değişken: x = 10',
-      'Atama kısayollarını kullanın: +=, -=, *=, /=, %=',
-      'Her işlemden sonra sonucu yazdırın.',
-    ],
-    hints: [
-      'x += 5 aynı x = x + 5 ile',
-      'x -= 2 aynı x = x - 2 ile',
-    ],
-    starterCode: `using System;
-
-class Program
-{
-    static void Main()
-    {
-        int x = 10;
-        // Buraya atama operatörlerini yazın
-        
-    }
-}`,
-    solution: `using System;
-
-class Program
-{
-    static void Main()
-    {
-        int x = 10;
-        x += 5;
-        Console.WriteLine(x);
-        x -= 2;
-        Console.WriteLine(x);
-        x *= 2;
-        Console.WriteLine(x);
-        x /= 4;
-        Console.WriteLine(x);
-    }
-}`,
-    testCases: [
-      { id: 't1', name: '+= var mı?', description: '+= operatörü kullanılmalı', expected: '+=', pattern: '\\+=' },
-      { id: 't2', name: '-= var mı?', description: '-= operatörü kullanılmalı', expected: '-=', pattern: '-=' },
-      { id: 't3', name: '*= var mı?', description: '*= operatörü kullanılmalı', expected: '*=', pattern: '\\*=' },
-    ],
-    status: 'locked',
-  },
-  {
-    id: 'op-5',
-    title: 'Increment ve Decrement',
-    category: 'operators',
-    difficulty: 'Orta',
-    description: '++, -- operatörlerini öğrenin.',
-    instructions: [
-      'int x = 5 tanımlayın',
-      'x++ ve x-- kullanarak değerleri gösterin.',
-      'Pre ve post increment farkını öğrenin.',
-    ],
-    hints: [
-      'x++ veya ++x sayıyı 1 arttırır.',
-      'x-- veya --x sayıyı 1 azaltır.',
-    ],
-    starterCode: `using System;
-
-class Program
-{
-    static void Main()
-    {
-        int x = 5;
-        // Buraya increment/decrement yazın
-        
-    }
-}`,
-    solution: `using System;
-
-class Program
-{
-    static void Main()
-    {
-        int x = 5;
-        Console.WriteLine(x++);
-        Console.WriteLine(x);
-        Console.WriteLine(++x);
-        Console.WriteLine(x--);
-        Console.WriteLine(x);
-    }
-}`,
-    testCases: [
-      { id: 't1', name: 'x++ var mı?', description: 'x++ kullanılmalı', expected: 'x++', pattern: 'x\\+\\+' },
-      { id: 't2', name: '++x var mı?', description: '++x kullanılmalı', expected: '++x', pattern: '\\+\\+x' },
-      { id: 't3', name: 'x-- var mı?', description: 'x-- kullanılmalı', expected: 'x--', pattern: 'x--' },
-    ],
-    status: 'locked',
-  },
+  // FUNCTIONS
   {
     id: 'func-1',
     title: 'İlk Fonksiyon',
@@ -1014,7 +1110,7 @@ class Program
       { id: 't2', name: 'Console.WriteLine var mı?', description: 'Merhaba Dünya! yazdırılmalı', expected: '"Merhaba Dünya!"', pattern: '"Merhaba Dünya!"' },
       { id: 't3', name: 'Fonksiyon çağrılıyor mu?', description: 'Merhaba() çağrısı yapılmalı', expected: 'Merhaba()', pattern: 'Merhaba\\s*\\(\\s*\\)' },
     ],
-    status: 'locked',
+    status: 'in_progress',
   },
   {
     id: 'func-2',
@@ -1059,7 +1155,7 @@ class Program
       { id: 't2', name: 'String parametresi var mı?', description: 'string ad parametresi olmalı', expected: 'string ad', pattern: 'string\\s+ad' },
       { id: 't3', name: 'Fonksiyon "Ali" ile çağrılıyor mu?', description: 'Selamla("Ali") yapılmalı', expected: 'Selamla("Ali")', pattern: 'Selamla\\s*\\(\\s*"Ali"\\s*\\)' },
     ],
-    status: 'locked',
+    status: 'in_progress',
   },
   {
     id: 'func-3',
@@ -1105,7 +1201,7 @@ class Program
       { id: 't2', name: 'Return var mı?', description: 'return a + b olmalı', expected: 'return a + b', pattern: 'return\\s+a\\s*\\+\\s*b' },
       { id: 't3', name: 'Sonuç yazdırılıyor mu?', description: 'Console.WriteLine(sonuc) olmalı', expected: 'Console.WriteLine(sonuc)', pattern: 'Console\\.WriteLine\\s*\\(\\s*sonuc\\s*\\)' },
     ],
-    status: 'locked',
+    status: 'in_progress',
   },
   {
     id: 'func-4',
@@ -1151,7 +1247,7 @@ class Program
       { id: 't2', name: 'Çarpma var mı?', description: 'width * height olmalı', expected: '*', pattern: 'width\\s*\\*\\s*height' },
       { id: 't3', name: 'Çağrı doğru mu?', description: 'AlanıHesapla(5, 10) olmalı', expected: '5, 10', pattern: '5\\s*,\\s*10' },
     ],
-    status: 'locked',
+    status: 'in_progress',
   },
   {
     id: 'func-5',
@@ -1202,8 +1298,10 @@ class Program
       { id: 't2', name: 'Double Topla var mı?', description: 'double versiyonu tanımlanmalı', expected: 'static double Topla(double', pattern: 'static\\s+double\\s+Topla\\s*\\(\\s*double' },
       { id: 't3', name: 'Her ikisi çağrılıyor mu?', description: 'Her iki fonksiyon çağrılmalı', expected: 'Topla', pattern: 'Topla\\s*\\(.*Topla\\s*\\(' },
     ],
-    status: 'locked',
+    status: 'in_progress',
   },
+
+  // CLASSES
   {
     id: 'class-1',
     title: 'İlk Sınıf Oluşturma',
@@ -1249,7 +1347,7 @@ class Program
       { id: 't2', name: 'Ad özelliği var mı?', description: 'public string Ad olmalı', expected: 'public string Ad', pattern: 'public\\s+string\\s+Ad' },
       { id: 't3', name: 'Nesne oluşturulmuş mu?', description: 'new Kisi() yapılmalı', expected: 'new Kisi()', pattern: 'new\\s+Kisi\\s*\\(\\s*\\)' },
     ],
-    status: 'locked',
+    status: 'in_progress',
   },
   {
     id: 'class-2',
@@ -1303,7 +1401,7 @@ class Program
       { id: 't2', name: 'Yapıcı var mı?', description: 'public Araba() tanımlanmalı', expected: 'public Araba', pattern: 'public\\s+Araba\\s*\\(' },
       { id: 't3', name: 'new ile oluşturulmuş mu?', description: 'new Araba(...) olmalı', expected: 'new Araba', pattern: 'new\\s+Araba\\s*\\(' },
     ],
-    status: 'locked',
+    status: 'in_progress',
   },
   {
     id: 'class-3',
@@ -1358,7 +1456,7 @@ class Program
       { id: 't2', name: 'Topla metodu var mı?', description: 'public int Topla olmalı', expected: 'Topla', pattern: 'public\\s+int\\s+Topla\\s*\\(' },
       { id: 't3', name: 'Çarp metodu var mı?', description: 'public int Carp olmalı', expected: 'Carp', pattern: 'public\\s+int\\s+Carp\\s*\\(' },
     ],
-    status: 'locked',
+    status: 'in_progress',
   },
   {
     id: 'class-4',
@@ -1408,7 +1506,7 @@ class Program
       { id: 't2', name: 'Ad property var mı?', description: 'public string Ad { get; set; } olmalı', expected: 'Ad { get; set; }', pattern: 'public\\s+string\\s+Ad\\s*\\{\\s*get\\s*;\\s*set\\s*;\\s*\\}' },
       { id: 't3', name: 'Yas property var mı?', description: 'public int Yas { get; set; } olmalı', expected: 'Yas { get; set; }', pattern: 'public\\s+int\\s+Yas\\s*\\{\\s*get\\s*;\\s*set\\s*;\\s*\\}' },
     ],
-    status: 'locked',
+    status: 'in_progress',
   },
   {
     id: 'class-5',
@@ -1467,7 +1565,7 @@ class Program
       { id: 't2', name: 'Kopek miras alıyor mu?', description: 'class Kopek : Hayvan olmalı', expected: ': Hayvan', pattern: 'class\\s+Kopek\\s*:\\s*Hayvan' },
       { id: 't3', name: 'Override var mı?', description: 'override anahtar kelimesi olmalı', expected: 'override', pattern: 'override' },
     ],
-    status: 'locked',
+    status: 'in_progress',
   },
 ];
 
