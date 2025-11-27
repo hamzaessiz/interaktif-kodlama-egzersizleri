@@ -321,29 +321,6 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
             <RotateCcw className="w-4 h-4 mr-1" />
             <span className="hidden sm:inline">Sıfırla</span>
           </Button>
-          {fullScreen && (
-            <>
-              <div className="h-6 border-l border-card-border mx-1" />
-              <Button
-                size="sm"
-                variant={showInstructions ? "default" : "outline"}
-                onClick={() => onInstructionsToggle?.(!showInstructions)}
-                data-testid="button-toggle-instructions"
-                className="text-xs"
-              >
-                Açıklama {showInstructions ? '▼' : '▶'}
-              </Button>
-              <Button
-                size="sm"
-                variant={showTests ? "default" : "outline"}
-                onClick={() => onTestsToggle?.(!showTests)}
-                data-testid="button-toggle-tests"
-                className="text-xs"
-              >
-                Testler {showTests ? '▼' : '▶'}
-              </Button>
-            </>
-          )}
         </div>
         <div className="flex items-center gap-1">
           <Button size="icon" variant="ghost" onClick={() => setFontSize(prev => Math.max(prev - 2, 10))} data-testid="button-zoom-out">

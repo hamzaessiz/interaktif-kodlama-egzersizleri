@@ -100,13 +100,12 @@ function LearningPlatform() {
     }
   }, [isDarkMode]);
 
-  // Auto-open instructions and tests when fullscreen is toggled
+  // Auto-open tests when tests run
   useEffect(() => {
-    if (editorFullScreen) {
-      setFullScreenShowInstructions(true);
+    if (hasRun && editorFullScreen) {
       setFullScreenShowTests(true);
     }
-  }, [editorFullScreen]);
+  }, [hasRun, editorFullScreen]);
 
   useEffect(() => {
     if (exercises.length > 0 && !currentExerciseId) {
@@ -259,40 +258,53 @@ function LearningPlatform() {
           {showAdminDashboard ? (
             <AdminDashboard onBack={() => setShowAdminDashboard(false)} />
           ) : editorFullScreen ? (
-            <main className="flex-1 overflow-hidden p-2 sm:p-4">
-              <div className="h-full flex flex-col gap-4">
-                {fullScreenShowInstructions && (
-                  <div className="flex-shrink-0 max-h-32 overflow-y-auto border border-card-border rounded-md p-3 bg-card">
-                    <InstructionCard exercise={currentExercise} />
+            <main className="flex-1 overflow-hidden p-2 sm:p-4 flex gap-4">
+              <div className="flex-1 min-h-0 flex flex-col">
+                <CodeEditor
+                  code={code}
+                  onChange={handleCodeChange}
+                  onRun={handleRunTests}
+                  onReset={handleResetCode}
+                  isRunning={runTestsMutation.isPending}
+                  exerciseTitle={currentExercise?.title}
+                  fullScreen={editorFullScreen}
+                  onFullScreenChange={setEditorFullScreen}
+                  variableNames={extractVariableNames(code)}
+                  showInstructions={false}
+                  onInstructionsToggle={() => {}}
+                  showTests={false}
+                  onTestsToggle={() => {}}
+                />
+              </div>
+              {fullScreenShowTests && (
+                <div className="flex-shrink-0 w-72 min-h-0 overflow-y-auto border border-card-border rounded-md p-3 bg-card">
+                  <div className="flex items-center justify-between mb-3 pb-2 border-b border-card-border">
+                    <h3 className="font-semibold text-sm">Testler</h3>
+                    <button
+                      onClick={() => setFullScreenShowTests(false)}
+                      className="text-xs px-2 py-1 hover:bg-sidebar/50 rounded"
+                      data-testid="button-close-tests"
+                    >
+                      ✕
+                    </button>
                   </div>
-                )}
-                <div className="flex-1 min-h-0">
-                  <CodeEditor
-                    code={code}
-                    onChange={handleCodeChange}
-                    onRun={handleRunTests}
-                    onReset={handleResetCode}
+                  <TestResults
+                    testCases={testResults}
                     isRunning={runTestsMutation.isPending}
-                    exerciseTitle={currentExercise?.title}
-                    fullScreen={editorFullScreen}
-                    onFullScreenChange={setEditorFullScreen}
-                    variableNames={extractVariableNames(code)}
-                    showInstructions={fullScreenShowInstructions}
-                    onInstructionsToggle={setFullScreenShowInstructions}
-                    showTests={fullScreenShowTests}
-                    onTestsToggle={setFullScreenShowTests}
+                    hasRun={hasRun}
                   />
                 </div>
-                {fullScreenShowTests && (
-                  <div className="flex-shrink-0 max-h-48 overflow-y-auto border border-card-border rounded-md p-3 bg-card">
-                    <TestResults
-                      testCases={testResults}
-                      isRunning={runTestsMutation.isPending}
-                      hasRun={hasRun}
-                    />
-                  </div>
-                )}
-              </div>
+              )}
+              {!fullScreenShowTests && (
+                <button
+                  onClick={() => setFullScreenShowTests(true)}
+                  className="flex-shrink-0 w-12 h-12 flex items-center justify-center bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors"
+                  data-testid="button-show-tests-panel"
+                  title="Testleri göster"
+                >
+                  <span className="text-lg">📋</span>
+                </button>
+              )}
             </main>
           ) : (
             <main className="flex-1 overflow-hidden p-2 sm:p-4">
