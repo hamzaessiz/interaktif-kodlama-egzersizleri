@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Button } from '@/components/ui/button';
 import { Play, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react';
 
@@ -39,6 +39,7 @@ function highlightCSharp(code: string): string {
 export default function CodeEditor({ code, onChange, onRun, onReset, isRunning = false }: CodeEditorProps) {
   const [fontSize, setFontSize] = useState(14);
   const [lineNumbers, setLineNumbers] = useState<string[]>([]);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     const lines = code.split('\n');
@@ -48,7 +49,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
   const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Tab') {
       e.preventDefault();
-      const target = e.target as HTMLTextAreaElement;
+      const target = e.currentTarget;
       const start = target.selectionStart;
       const end = target.selectionEnd;
       const newCode = code.substring(0, start) + '    ' + code.substring(end);
@@ -100,14 +101,14 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
         </div>
       </div>
 
-      <div className="flex-1 relative overflow-auto">
+      <div className="flex-1 relative overflow-auto font-mono">
         <div className="absolute inset-0 flex">
           <div 
-            className="flex-shrink-0 py-4 px-2 text-right select-none bg-sidebar/30 border-r border-card-border text-muted-foreground font-mono"
-            style={{ fontSize: `${fontSize}px`, lineHeight: '1.5' }}
+            className="flex-shrink-0 py-4 px-2 text-right select-none bg-sidebar/30 border-r border-card-border text-muted-foreground"
+            style={{ fontSize: `${fontSize}px`, lineHeight: '1.5', width: 'auto', minWidth: '3rem' }}
           >
             {lineNumbers.map((num, i) => (
-              <div key={i} className="px-2">{num}</div>
+              <div key={i} className="px-2 h-6">{num}</div>
             ))}
           </div>
 
@@ -119,6 +120,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
               dangerouslySetInnerHTML={{ __html: highlightCSharp(code) }}
             />
             <textarea
+              ref={textareaRef}
               value={code}
               onChange={(e) => onChange(e.target.value)}
               onKeyDown={handleKeyDown}
