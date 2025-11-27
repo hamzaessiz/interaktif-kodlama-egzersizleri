@@ -15,8 +15,16 @@ export default function AdminDashboard({ onBack }: { onBack: () => void }) {
   const { data: users = [], isLoading } = useQuery<UserWithProgress[]>({
     queryKey: ['/api/admin/users'],
     queryFn: async () => {
-      const res = await fetch('/api/admin/users');
-      return res.json();
+      const userId_local = localStorage.getItem('userId');
+      const res = await fetch('/api/admin/users', {
+        headers: { 'x-user-id': userId_local || '' }
+      });
+      if (!res.ok) {
+        console.error('[AdminDashboard] Fetch failed:', res.status, res.statusText);
+        return [];
+      }
+      const data = await res.json();
+      return Array.isArray(data) ? data : [];
     },
   });
 
