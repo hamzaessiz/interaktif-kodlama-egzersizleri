@@ -14,7 +14,8 @@ import type { Exercise } from '@shared/schema';
 export default function AdminPanel() {
   const [, navigate] = useLocation();
   const [activeTab, setActiveTab] = useState<'users' | 'exercises'>('users');
-  const [editingExercise, setEditingExercise] = useState<Exercise | null>(null);
+  const [exerciseLanguageTab, setExerciseLanguageTab] = useState<'csharp' | 'python'>('csharp');
+  const [editingExercise, setEditingExercise] = useState<Exercise | null | 'new'>(null);
   const [searchUser, setSearchUser] = useState('');
   const [searchExercise, setSearchExercise] = useState('');
   const [userPage, setUserPage] = useState(1);
@@ -298,10 +299,13 @@ export default function AdminPanel() {
             ) : Array.isArray(exercises) && exercises.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {exercises
-                  .filter((exercise: any) =>
-                    exercise.title?.toLowerCase().includes(searchExercise.toLowerCase()) ||
-                    exercise.category?.toLowerCase().includes(searchExercise.toLowerCase())
-                  )
+                  .filter((exercise: any) => {
+                    const isCSharp = exerciseLanguageTab === 'csharp' && !exercise.category?.startsWith('py_');
+                    const isPython = exerciseLanguageTab === 'python' && exercise.category?.startsWith('py_');
+                    const matchesSearch = exercise.title?.toLowerCase().includes(searchExercise.toLowerCase()) ||
+                      exercise.category?.toLowerCase().includes(searchExercise.toLowerCase());
+                    return (isCSharp || isPython) && matchesSearch;
+                  })
                   .map((exercise: any) => {
                     const convertedEx = {
                       ...exercise,
@@ -558,6 +562,25 @@ export default function AdminPanel() {
           {/* Exercises Tab - Responsive */}
           {activeTab === 'exercises' && (
             <div className="space-y-4">
+              <div className="flex gap-2 mb-4">
+                <Button
+                  onClick={() => setExerciseLanguageTab('csharp')}
+                  variant={exerciseLanguageTab === 'csharp' ? 'default' : 'outline'}
+                  size="sm"
+                  data-testid="button-tab-csharp"
+                >
+                  C#
+                </Button>
+                <Button
+                  onClick={() => setExerciseLanguageTab('python')}
+                  variant={exerciseLanguageTab === 'python' ? 'default' : 'outline'}
+                  size="sm"
+                  data-testid="button-tab-python"
+                >
+                  Python
+                </Button>
+              </div>
+
               <div className="flex gap-2">
                 <div className="relative flex-1">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
@@ -570,6 +593,15 @@ export default function AdminPanel() {
                   />
                 </div>
                 <Button
+                  onClick={() => setEditingExercise('new')}
+                  variant="outline"
+                  size="sm"
+                  data-testid="button-add-exercise"
+                >
+                  <Plus className="w-4 h-4 mr-1" />
+                  Ekle
+                </Button>
+                <Button
                   onClick={() => bulkImport()}
                   disabled={isImporting || exercises.length > 0}
                   variant="outline"
@@ -577,7 +609,7 @@ export default function AdminPanel() {
                   data-testid="button-bulk-import"
                 >
                   <Download className="w-4 h-4 mr-1" />
-                  {isImporting ? 'Yükleniyor...' : 'Egzersizleri Yükle'}
+                  {isImporting ? 'Yükleniyor...' : 'Yükle'}
                 </Button>
               </div>
               {exercisesLoading ? (
@@ -587,10 +619,13 @@ export default function AdminPanel() {
               ) : Array.isArray(exercises) && exercises.length > 0 ? (
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {exercises
-                    .filter((exercise: any) =>
-                      exercise.title?.toLowerCase().includes(searchExercise.toLowerCase()) ||
-                      exercise.category?.toLowerCase().includes(searchExercise.toLowerCase())
-                    )
+                    .filter((exercise: any) => {
+                      const isCSharp = exerciseLanguageTab === 'csharp' && !exercise.category?.startsWith('py_');
+                      const isPython = exerciseLanguageTab === 'python' && exercise.category?.startsWith('py_');
+                      const matchesSearch = exercise.title?.toLowerCase().includes(searchExercise.toLowerCase()) ||
+                        exercise.category?.toLowerCase().includes(searchExercise.toLowerCase());
+                      return (isCSharp || isPython) && matchesSearch;
+                    })
                     .map((exercise: any) => {
                       const convertedEx = {
                         ...exercise,
@@ -655,15 +690,45 @@ export default function AdminPanel() {
           </div>
 
           <div className="space-y-4">
-            <div className="relative">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-              <Input
-                placeholder="Egzersiz ara..."
-                value={searchExercise}
-                onChange={(e) => setSearchExercise(e.target.value)}
-                className="pl-10"
-                data-testid="input-search-editor-exercises"
-              />
+            <div className="flex gap-2 mb-4">
+              <Button
+                onClick={() => setExerciseLanguageTab('csharp')}
+                variant={exerciseLanguageTab === 'csharp' ? 'default' : 'outline'}
+                size="sm"
+                data-testid="button-tab-editor-csharp"
+              >
+                C#
+              </Button>
+              <Button
+                onClick={() => setExerciseLanguageTab('python')}
+                variant={exerciseLanguageTab === 'python' ? 'default' : 'outline'}
+                size="sm"
+                data-testid="button-tab-editor-python"
+              >
+                Python
+              </Button>
+            </div>
+
+            <div className="flex gap-2">
+              <div className="relative flex-1">
+                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                <Input
+                  placeholder="Egzersiz ara..."
+                  value={searchExercise}
+                  onChange={(e) => setSearchExercise(e.target.value)}
+                  className="pl-10"
+                  data-testid="input-search-editor-exercises"
+                />
+              </div>
+              <Button
+                onClick={() => setEditingExercise('new')}
+                variant="outline"
+                size="sm"
+                data-testid="button-add-exercise-editor"
+              >
+                <Plus className="w-4 h-4 mr-1" />
+                Ekle
+              </Button>
             </div>
             {exercisesLoading ? (
               <Card className="p-4 text-center text-muted-foreground">
@@ -672,10 +737,13 @@ export default function AdminPanel() {
             ) : Array.isArray(exercises) && exercises.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {exercises
-                  .filter((exercise: any) =>
-                    exercise.title?.toLowerCase().includes(searchExercise.toLowerCase()) ||
-                    exercise.category?.toLowerCase().includes(searchExercise.toLowerCase())
-                  )
+                  .filter((exercise: any) => {
+                    const isCSharp = exerciseLanguageTab === 'csharp' && !exercise.category?.startsWith('py_');
+                    const isPython = exerciseLanguageTab === 'python' && exercise.category?.startsWith('py_');
+                    const matchesSearch = exercise.title?.toLowerCase().includes(searchExercise.toLowerCase()) ||
+                      exercise.category?.toLowerCase().includes(searchExercise.toLowerCase());
+                    return (isCSharp || isPython) && matchesSearch;
+                  })
                   .map((exercise: any) => {
                     const convertedEx = {
                       ...exercise,

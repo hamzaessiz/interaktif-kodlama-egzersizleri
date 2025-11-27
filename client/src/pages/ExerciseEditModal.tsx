@@ -6,7 +6,7 @@ import { X } from 'lucide-react';
 import type { Exercise } from '@shared/schema';
 
 interface ExerciseEditModalProps {
-  exercise: Exercise | null;
+  exercise: Exercise | null | 'new';
   open: boolean;
   onClose: () => void;
   onSave: (exercise: Exercise) => void;
@@ -18,35 +18,55 @@ export default function ExerciseEditModal({
   onClose,
   onSave,
 }: ExerciseEditModalProps) {
-  const [title, setTitle] = useState(exercise?.title || '');
-  const [description, setDescription] = useState(exercise?.description || '');
-  const [starterCode, setStarterCode] = useState(exercise?.starterCode || '');
-  const [difficulty, setDifficulty] = useState(exercise?.difficulty || 'beginner');
-  const [category, setCategory] = useState(exercise?.category || 'csharp_variables');
+  const isNew = exercise === 'new';
+  const [title, setTitle] = useState(exercise && exercise !== 'new' ? exercise.title : '');
+  const [description, setDescription] = useState(exercise && exercise !== 'new' ? exercise.description : '');
+  const [starterCode, setStarterCode] = useState(exercise && exercise !== 'new' ? exercise.starterCode : '');
+  const [difficulty, setDifficulty] = useState(exercise && exercise !== 'new' ? exercise.difficulty : 'Kolay');
+  const [category, setCategory] = useState(exercise && exercise !== 'new' ? exercise.category : 'variables');
+  const [solution, setSolution] = useState(exercise && exercise !== 'new' ? exercise.solution : '');
 
   const handleSave = () => {
     if (!exercise) return;
     const validDifficulty = (difficulty === 'Kolay' || difficulty === 'Orta' || difficulty === 'Zor') 
       ? difficulty 
-      : exercise.difficulty;
-    onSave({
-      ...exercise,
-      title,
-      description,
-      starterCode,
-      difficulty: validDifficulty as any,
-      category: category as any,
-    });
+      : 'Kolay';
+    
+    const newExercise: Exercise = isNew 
+      ? {
+          id: `new-${Date.now()}`,
+          title,
+          description,
+          starterCode,
+          solution,
+          difficulty: validDifficulty as any,
+          category: category as any,
+          instructions: [],
+          hints: [],
+          testCases: [],
+          status: 'in_progress',
+        }
+      : {
+          ...(exercise as Exercise),
+          title,
+          description,
+          starterCode,
+          solution,
+          difficulty: validDifficulty as any,
+          category: category as any,
+        };
+    
+    onSave(newExercise);
     onClose();
   };
 
-  if (!open || !exercise) return null;
+  if (!open) return null;
 
   return (
     <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
       <Card className="w-full max-w-2xl max-h-[90vh] overflow-y-auto p-6">
         <div className="flex items-center justify-between mb-6">
-          <h2 className="text-2xl font-bold">Egzersiz Düzenle</h2>
+          <h2 className="text-2xl font-bold">{isNew ? 'Yeni Egzersiz Ekle' : 'Egzersiz Düzenle'}</h2>
           <Button
             size="icon"
             variant="ghost"
@@ -86,9 +106,9 @@ export default function ExerciseEditModal({
                 onChange={(e) => setDifficulty(e.target.value)}
                 className="w-full px-3 py-2 border rounded-md bg-background"
               >
-                <option value="beginner">Başlangıç</option>
-                <option value="intermediate">Orta</option>
-                <option value="advanced">İleri</option>
+                <option value="Kolay">Kolay</option>
+                <option value="Orta">Orta</option>
+                <option value="Zor">Zor</option>
               </select>
             </div>
 
@@ -99,12 +119,18 @@ export default function ExerciseEditModal({
                 onChange={(e) => setCategory(e.target.value)}
                 className="w-full px-3 py-2 border rounded-md bg-background"
               >
-                <option value="csharp_variables">C# - Değişkenler</option>
-                <option value="csharp_conditionals">C# - Koşullar</option>
-                <option value="csharp_loops">C# - Döngüler</option>
+                <option value="variables">Değişkenler</option>
+                <option value="operators">Operatörler</option>
+                <option value="conditionals">Koşullar</option>
+                <option value="loops">Döngüler</option>
+                <option value="functions">Fonksiyonlar</option>
                 <option value="py_variables">Python - Değişkenler</option>
+                <option value="py_operators">Python - Operatörler</option>
                 <option value="py_conditionals">Python - Koşullar</option>
                 <option value="py_loops">Python - Döngüler</option>
+                <option value="py_functions">Python - Fonksiyonlar</option>
+                <option value="py_lists">Python - Listeler</option>
+                <option value="py_dictionaries">Python - Sözlükler</option>
               </select>
             </div>
           </div>
@@ -116,6 +142,16 @@ export default function ExerciseEditModal({
               onChange={(e) => setStarterCode(e.target.value)}
               className="w-full px-3 py-2 border rounded-md bg-background resize-none h-32 font-mono text-sm"
               placeholder="Başlangıç kodu"
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium mb-1">Çözüm</label>
+            <textarea
+              value={solution}
+              onChange={(e) => setSolution(e.target.value)}
+              className="w-full px-3 py-2 border rounded-md bg-background resize-none h-32 font-mono text-sm"
+              placeholder="Çözüm kodu"
             />
           </div>
 
