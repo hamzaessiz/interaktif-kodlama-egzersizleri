@@ -14,24 +14,53 @@ export default function UsernameModal({ open, onSubmit, onLanguagesSubmit }: Use
   const [username, setUsername] = useState('');
   const [languages, setLanguages] = useState({ csharp: true, python: true });
   const [error, setError] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
     if (!username.trim()) {
       setError('Lütfen bir kullanıcı adı girin');
       return;
     }
-    if (onLanguagesSubmit) {
-      const selected: ('csharp' | 'python')[] = [];
-      if (languages.csharp) selected.push('csharp');
-      if (languages.python) selected.push('python');
-      if (selected.length === 0) {
-        setError('Lütfen en az bir dil seçin');
+    
+    const selected: ('csharp' | 'python')[] = [];
+    if (languages.csharp) selected.push('csharp');
+    if (languages.python) selected.push('python');
+    if (selected.length === 0) {
+      setError('Lütfen en az bir dil seçin');
+      return;
+    }
+
+    setIsLoading(true);
+    try {
+      // Register user in database
+      const response = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ username: username.trim(), languages: selected })
+      });
+      
+      if (!response.ok) {
+        const data = await response.json();
+        setError(data.error || 'Kayıt başarısız');
+        setIsLoading(false);
         return;
       }
-      onLanguagesSubmit(selected);
+
+      const user = await response.json();
+      localStorage.setItem('userId', user.id);
+      localStorage.setItem('username', username.trim());
       localStorage.setItem('languages', JSON.stringify(selected));
+      
+      if (onLanguagesSubmit) {
+        onLanguagesSubmit(selected);
+      }
+      onSubmit(username.trim());
+    } catch (err) {
+      setError('Bağlantı hatası');
+      console.error(err);
+    } finally {
+      setIsLoading(false);
     }
-    onSubmit(username.trim());
   };
 
   return (
@@ -86,8 +115,9 @@ export default function UsernameModal({ open, onSubmit, onLanguagesSubmit }: Use
             onClick={handleSubmit}
             className="w-full"
             data-testid="button-set-username"
+            disabled={isLoading}
           >
-            Başla
+            {isLoading ? 'Kaydediliyor...' : 'Başla'}
           </Button>
         </div>
       </DialogContent>

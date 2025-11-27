@@ -4,11 +4,40 @@ import { storage } from "./storage";
 import { exercises, validateCode, getExerciseById } from "./exercises";
 import { z } from "zod";
 import type { Exercise } from "@shared/schema";
+import bcrypt from "bcrypt";
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
+  
+  // Register user endpoint
+  app.post("/api/auth/register", async (req, res) => {
+    try {
+      const { username, languages } = req.body;
+      if (!username) {
+        return res.status(400).json({ error: "Username required" });
+      }
+      
+      const hashedPassword = await bcrypt.hash("temp", 10);
+      const user = await storage.createUser({ 
+        username, 
+        password: hashedPassword 
+      });
+      
+      res.json({ 
+        id: user.id, 
+        username: user.username,
+        languages: languages || ['csharp']
+      });
+    } catch (error: any) {
+      if (error.message?.includes("unique")) {
+        return res.status(400).json({ error: "Username already exists" });
+      }
+      console.error("Error registering user:", error);
+      res.status(500).json({ error: "Registration failed" });
+    }
+  });
   
   app.get("/api/exercises", async (req, res) => {
     const visitorId = req.query.visitorId as string;

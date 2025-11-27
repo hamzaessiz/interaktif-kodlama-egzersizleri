@@ -9,14 +9,14 @@ import { queryClient } from '@/lib/queryClient';
 export default function AdminPanel() {
   const [activeTab, setActiveTab] = useState<'users' | 'exercises'>('users');
 
-  const { data: users } = useQuery({
+  const { data: users = [], refetch: refetchUsers } = useQuery({
     queryKey: ['/api/admin/users'],
-    queryFn: () => fetch('/api/admin/users').then(r => r.json()),
+    queryFn: () => fetch('/api/admin/users').then(r => r.json()).catch(() => []),
   });
 
-  const { data: exercises } = useQuery({
+  const { data: exercises = [] } = useQuery({
     queryKey: ['/api/admin/exercises'],
-    queryFn: () => fetch('/api/admin/exercises').then(r => r.json()),
+    queryFn: () => fetch('/api/admin/exercises').then(r => r.json()).catch(() => []),
   });
 
   const handleToggleAdmin = async (userId: string, isAdmin: boolean) => {
@@ -77,40 +77,46 @@ export default function AdminPanel() {
 
       {activeTab === 'users' && (
         <div className="space-y-4">
-          {users?.map((user: any) => (
-            <Card key={user.userId} className="p-4">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h3 className="font-semibold">{user.username}</h3>
-                  <p className="text-sm text-muted-foreground">
-                    {user.completed}/{user.total} egzersiz tamamlandı
-                  </p>
+          {users && users.length > 0 ? (
+            users.map((user: any) => (
+              <Card key={user.userId || user.id} className="p-4">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <h3 className="font-semibold">{user.username}</h3>
+                    <p className="text-sm text-muted-foreground">
+                      {user.completed}/{user.total} egzersiz tamamlandı
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Badge variant={user.isAdmin ? 'default' : 'outline'}>
+                      {user.isAdmin ? 'Admin' : 'Kullanıcı'}
+                    </Badge>
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      onClick={() => handleToggleAdmin(user.userId, user.isAdmin)}
+                      data-testid={`button-admin-toggle-${user.userId}`}
+                    >
+                      <Shield className="w-4 h-4" />
+                    </Button>
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      className="text-destructive hover:text-destructive"
+                      onClick={() => handleDeleteUser(user.userId)}
+                      data-testid={`button-delete-user-${user.userId}`}
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </Button>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2">
-                  <Badge variant={user.isAdmin ? 'default' : 'outline'}>
-                    {user.isAdmin ? 'Admin' : 'Kullanıcı'}
-                  </Badge>
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    onClick={() => handleToggleAdmin(user.userId, user.isAdmin)}
-                    data-testid={`button-admin-toggle-${user.userId}`}
-                  >
-                    <Shield className="w-4 h-4" />
-                  </Button>
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    className="text-destructive hover:text-destructive"
-                    onClick={() => handleDeleteUser(user.userId)}
-                    data-testid={`button-delete-user-${user.userId}`}
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </Button>
-                </div>
-              </div>
+              </Card>
+            ))
+          ) : (
+            <Card className="p-4 text-center text-muted-foreground">
+              Henüz kullanıcı yok
             </Card>
-          ))}
+          )}
         </div>
       )}
 
