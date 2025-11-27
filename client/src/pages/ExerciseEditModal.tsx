@@ -103,7 +103,7 @@ export default function ExerciseEditModal({
               <label className="block text-sm font-medium mb-1">Zorluk</label>
               <select
                 value={difficulty}
-                onChange={(e) => setDifficulty(e.target.value)}
+                onChange={(e) => setDifficulty(e.target.value as 'Kolay' | 'Orta' | 'Zor')}
                 className="w-full px-3 py-2 border rounded-md bg-background"
               >
                 <option value="Kolay">Kolay</option>
@@ -116,7 +116,7 @@ export default function ExerciseEditModal({
               <label className="block text-sm font-medium mb-1">Kategori</label>
               <select
                 value={category}
-                onChange={(e) => setCategory(e.target.value)}
+                onChange={(e) => setCategory(e.target.value as any)}
                 className="w-full px-3 py-2 border rounded-md bg-background"
               >
                 <option value="variables">Değişkenler</option>

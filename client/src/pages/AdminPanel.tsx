@@ -561,7 +561,7 @@ export default function AdminPanel() {
 
           {/* Exercises Tab - Responsive */}
           {activeTab === 'exercises' && (
-            <div className="space-y-4">
+            <div className="space-y-4 max-h-[calc(100vh-250px)] overflow-y-auto">
               <div className="flex gap-2 mb-4">
                 <Button
                   onClick={() => setExerciseLanguageTab('csharp')}
