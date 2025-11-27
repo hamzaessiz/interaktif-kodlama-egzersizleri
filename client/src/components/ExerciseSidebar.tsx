@@ -25,6 +25,7 @@ interface ExerciseSidebarProps {
   onSelectExercise: (exerciseId: string) => void;
   username?: string;
   onLogout?: () => void;
+  selectedLanguages?: ('csharp' | 'python')[];
 }
 
 const categoryIcons: Record<Category, typeof Variable> = {

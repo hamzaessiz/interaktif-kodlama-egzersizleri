@@ -35,6 +35,13 @@ function LearningPlatform() {
     return '';
   });
   const [showUsernameModal, setShowUsernameModal] = useState(!username);
+  const [selectedLanguages, setSelectedLanguages] = useState<('csharp' | 'python')[]>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('languages');
+      return saved ? JSON.parse(saved) : ['csharp', 'python'];
+    }
+    return ['csharp', 'python'];
+  });
   const [currentExerciseId, setCurrentExerciseId] = useState<string | null>(null);
   const [code, setCode] = useState('');
   const [hasRun, setHasRun] = useState(false);
@@ -49,6 +56,14 @@ function LearningPlatform() {
   const { data: exercises = [], isLoading: exercisesLoading, refetch: refetchExercises } = useQuery<Exercise[]>({
     queryKey: ['/api/exercises'],
     queryFn: fetchExercises,
+  });
+
+  const filteredExercises = exercises.filter(ex => {
+    const isCSharp = ex.category && !ex.category.startsWith('py_');
+    const isPython = ex.category && ex.category.startsWith('py_');
+    if (isCSharp) return selectedLanguages.includes('csharp');
+    if (isPython) return selectedLanguages.includes('python');
+    return true;
   });
 
   const { data: progressData } = useQuery<ProgressData>({
@@ -108,12 +123,12 @@ function LearningPlatform() {
   }, [hasRun, editorFullScreen]);
 
   useEffect(() => {
-    if (exercises.length > 0 && !currentExerciseId) {
-      const inProgress = exercises.find(e => e.status === 'in_progress');
-      const firstUnlocked = exercises.find(e => e.status !== 'locked');
-      setCurrentExerciseId(inProgress?.id || firstUnlocked?.id || exercises[0].id);
+    if (filteredExercises.length > 0 && !currentExerciseId) {
+      const inProgress = filteredExercises.find(e => e.status === 'in_progress');
+      const firstUnlocked = filteredExercises.find(e => e.status !== 'locked');
+      setCurrentExerciseId(inProgress?.id || firstUnlocked?.id || filteredExercises[0].id);
     }
-  }, [exercises, currentExerciseId]);
+  }, [filteredExercises, currentExerciseId]);
 
   useEffect(() => {
     if (currentExercise) {
