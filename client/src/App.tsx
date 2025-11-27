@@ -41,6 +41,12 @@ function LearningPlatform() {
     }
     return '';
   });
+  const [isAdmin, setIsAdmin] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('isAdmin') === 'true';
+    }
+    return false;
+  });
   const [showUsernameModal, setShowUsernameModal] = useState(false);
   const [selectedLanguages, setSelectedLanguages] = useState<('csharp' | 'python')[]>(() => {
     if (typeof window !== 'undefined') {
@@ -228,8 +234,10 @@ function LearningPlatform() {
   const handleLogout = useCallback(() => {
     localStorage.removeItem('username');
     localStorage.removeItem('userId');
+    localStorage.removeItem('isAdmin');
     localStorage.removeItem('languages');
     setUsername('');
+    setIsAdmin(false);
     setIsAuthenticated(false);
     setSelectedLanguages(['csharp', 'python']);
   }, []);
@@ -264,6 +272,7 @@ function LearningPlatform() {
         onSubmit={(username, langs) => {
           setUsername(username);
           setSelectedLanguages(langs);
+          setIsAdmin(localStorage.getItem('isAdmin') === 'true');
           setIsAuthenticated(true);
         }}
       />
@@ -287,7 +296,7 @@ function LearningPlatform() {
             isDarkMode={isDarkMode}
             onToggleDarkMode={() => setIsDarkMode(!isDarkMode)}
             onShowDashboard={() => setShowDashboard(true)}
-            onShowAdmin={() => setShowAdminDashboard(true)}
+            onShowAdmin={isAdmin ? () => setShowAdminDashboard(true) : undefined}
             progressData={progressData}
             username={username}
             onLogout={handleLogout}

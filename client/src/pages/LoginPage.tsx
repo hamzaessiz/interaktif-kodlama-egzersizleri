@@ -56,6 +56,7 @@ export default function LoginPage({ onSubmit }: LoginPageProps) {
       const user = await response.json();
       localStorage.setItem('userId', user.id);
       localStorage.setItem('username', username.trim());
+      localStorage.setItem('isAdmin', user.isAdmin ? 'true' : 'false');
       localStorage.setItem('languages', JSON.stringify(selected));
       
       onSubmit(username.trim(), selected);

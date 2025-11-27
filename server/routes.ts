@@ -219,6 +219,12 @@ export async function registerRoutes(
     try {
       const { id } = req.params;
       const { isAdmin } = req.body;
+      const adminUserId = req.headers['x-user-id'] as string;
+      const adminUser = adminUserId ? await storage.getUser(adminUserId) : null;
+      
+      if (!adminUser?.isAdmin) {
+        return res.status(403).json({ error: "Unauthorized" });
+      }
       
       const updated = await storage.updateUser(id, { isAdmin });
       if (!updated) {
@@ -234,6 +240,13 @@ export async function registerRoutes(
   app.delete("/api/admin/users/:id", async (req, res) => {
     try {
       const { id } = req.params;
+      const adminUserId = req.headers['x-user-id'] as string;
+      const adminUser = adminUserId ? await storage.getUser(adminUserId) : null;
+      
+      if (!adminUser?.isAdmin) {
+        return res.status(403).json({ error: "Unauthorized" });
+      }
+      
       await storage.deleteUser(id);
       res.json({ success: true });
     } catch (error) {

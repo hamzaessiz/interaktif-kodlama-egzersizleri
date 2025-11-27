@@ -21,9 +21,13 @@ export default function AdminPanel() {
 
   const handleToggleAdmin = async (userId: string, isAdmin: boolean) => {
     try {
+      const userId_local = localStorage.getItem('userId');
       await fetch(`/api/admin/users/${userId}`, {
         method: 'PATCH',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 
+          'Content-Type': 'application/json',
+          'x-user-id': userId_local || ''
+        },
         body: JSON.stringify({ isAdmin: !isAdmin }),
       });
       queryClient.invalidateQueries({ queryKey: ['/api/admin/users'] });
@@ -35,7 +39,13 @@ export default function AdminPanel() {
   const handleDeleteUser = async (userId: string) => {
     if (confirm('Bu kullanıcıyı silmek istediğinize emin misiniz?')) {
       try {
-        await fetch(`/api/admin/users/${userId}`, { method: 'DELETE' });
+        const userId_local = localStorage.getItem('userId');
+        await fetch(`/api/admin/users/${userId}`, { 
+          method: 'DELETE',
+          headers: {
+            'x-user-id': userId_local || ''
+          }
+        });
         queryClient.invalidateQueries({ queryKey: ['/api/admin/users'] });
       } catch (error) {
         console.error('Error deleting user:', error);
