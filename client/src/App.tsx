@@ -136,6 +136,26 @@ function LearningPlatform() {
     setCode(newCode);
   }, []);
 
+  const extractVariableNames = useCallback((codeStr: string): string[] => {
+    const names: Set<string> = new Set();
+    // Extract variable names from declarations: int x, string name, var result, etc
+    const varPattern = /(?:int|string|bool|double|float|char|var|long|decimal)\s+(\w+)/g;
+    let match;
+    while ((match = varPattern.exec(codeStr)) !== null) {
+      names.add(match[1]);
+    }
+    // Also extract from assignments: x = 5, name = "test", etc (but not in declarations)
+    const assignPattern = /^\s*(\w+)\s*=/gm;
+    while ((match = assignPattern.exec(codeStr)) !== null) {
+      const varName = match[1];
+      // Filter out keywords
+      if (!['if', 'for', 'while', 'switch', 'case', 'else', 'return', 'break', 'continue'].includes(varName)) {
+        names.add(varName);
+      }
+    }
+    return Array.from(names).sort();
+  }, []);
+
   const getNextExerciseId = useCallback(() => {
     if (!currentExerciseId) return null;
     const currentIndex = exercises.findIndex(e => e.id === currentExerciseId);
@@ -244,6 +264,7 @@ function LearningPlatform() {
                     exerciseTitle={currentExercise?.title}
                     fullScreen={editorFullScreen}
                     onFullScreenChange={setEditorFullScreen}
+                    variableNames={extractVariableNames(code)}
                   />
                 </div>
                 <div className="flex-shrink-0 min-h-0 overflow-y-auto">
@@ -272,6 +293,7 @@ function LearningPlatform() {
                       exerciseTitle={currentExercise?.title}
                       fullScreen={editorFullScreen}
                       onFullScreenChange={setEditorFullScreen}
+                      variableNames={extractVariableNames(code)}
                     />
                   </div>
                 </div>

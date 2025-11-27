@@ -33,9 +33,10 @@ export interface CodeEditorProps {
   exerciseTitle?: string;
   fullScreen?: boolean;
   onFullScreenChange?: (fullScreen: boolean) => void;
+  variableNames?: string[];
 }
 
-export default function CodeEditor({ code, onChange, onRun, onReset, isRunning = false, exerciseTitle, fullScreen = false, onFullScreenChange }: CodeEditorProps) {
+export default function CodeEditor({ code, onChange, onRun, onReset, isRunning = false, exerciseTitle, fullScreen = false, onFullScreenChange, variableNames = [] }: CodeEditorProps) {
   const [fontSize, setFontSize] = useState(14);
   const [lineCount, setLineCount] = useState(1);
   const [suggestions, setSuggestions] = useState<string[]>([]);
@@ -52,7 +53,8 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
   const getFilteredSuggestions = useCallback((word: string) => {
     if (word.length < 1) return [];
     const lower = word.toLowerCase();
-    return csharpSuggestions
+    const allSuggestions = [...csharpSuggestions, ...variableNames];
+    return allSuggestions
       .filter(s => s.toLowerCase().startsWith(lower))
       .sort((a, b) => {
         if (a.toLowerCase() === lower) return -1;
@@ -61,7 +63,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
         if (!a.includes('.') && b.includes('.')) return 1;
         return a.length - b.length;
       });
-  }, []);
+  }, [variableNames]);
 
   const calculateSuggestionPosition = useCallback(() => {
     const textarea = textareaRef.current;
@@ -89,6 +91,13 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
   }, []);
 
   const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    // Ctrl+Enter always runs tests, regardless of suggestions
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      onRun();
+      return;
+    }
+
     if (suggestions.length > 0) {
       if (e.key === 'ArrowDown') {
         e.preventDefault();
@@ -228,10 +237,6 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
       return;
     }
 
-    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
-      e.preventDefault();
-      onRun();
-    }
   }, [code, onChange, onRun, suggestions, selectedSuggestionIndex, getLineIndentation]);
 
   const insertSuggestion = useCallback((suggestion: string) => {
