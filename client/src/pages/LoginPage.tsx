@@ -29,11 +29,17 @@ export default function LoginPage({ onSubmit }: LoginPageProps) {
     }
     
     const selected: ('csharp' | 'python')[] = [];
-    if (languages.csharp) selected.push('csharp');
-    if (languages.python) selected.push('python');
-    if (selected.length === 0) {
-      setError('Lütfen en az bir dil seçin');
-      return;
+    if (isNewUser) {
+      // Kayıt esnasında seçilen dilleri kullan
+      if (languages.csharp) selected.push('csharp');
+      if (languages.python) selected.push('python');
+      if (selected.length === 0) {
+        setError('Lütfen en az bir dil seçin');
+        return;
+      }
+    } else {
+      // Giriş esnasında tüm dilleri default kullan
+      selected.push('csharp', 'python');
     }
 
     setIsLoading(true);
@@ -148,38 +154,40 @@ export default function LoginPage({ onSubmit }: LoginPageProps) {
               />
             </div>
 
-            {/* Language selection */}
-            <div className="space-y-3">
-              <Label>Dil Seçimi</Label>
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <Checkbox
-                    id="csharp"
-                    checked={languages.csharp}
-                    onCheckedChange={(checked) =>
-                      setLanguages({ ...languages, csharp: !!checked })
-                    }
-                    data-testid="checkbox-csharp"
-                  />
-                  <Label htmlFor="csharp" className="font-normal cursor-pointer">
-                    C#
-                  </Label>
-                </div>
-                <div className="flex items-center gap-2">
-                  <Checkbox
-                    id="python"
-                    checked={languages.python}
-                    onCheckedChange={(checked) =>
-                      setLanguages({ ...languages, python: !!checked })
-                    }
-                    data-testid="checkbox-python"
-                  />
-                  <Label htmlFor="python" className="font-normal cursor-pointer">
-                    Python
-                  </Label>
+            {/* Language selection - only for registration */}
+            {isNewUser && (
+              <div className="space-y-3">
+                <Label>Dil Seçimi</Label>
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2">
+                    <Checkbox
+                      id="csharp"
+                      checked={languages.csharp}
+                      onCheckedChange={(checked) =>
+                        setLanguages({ ...languages, csharp: !!checked })
+                      }
+                      data-testid="checkbox-csharp"
+                    />
+                    <Label htmlFor="csharp" className="font-normal cursor-pointer">
+                      C#
+                    </Label>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Checkbox
+                      id="python"
+                      checked={languages.python}
+                      onCheckedChange={(checked) =>
+                        setLanguages({ ...languages, python: !!checked })
+                      }
+                      data-testid="checkbox-python"
+                    />
+                    <Label htmlFor="python" className="font-normal cursor-pointer">
+                      Python
+                    </Label>
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
 
             {/* Error message */}
             {error && (
@@ -207,15 +215,6 @@ export default function LoginPage({ onSubmit }: LoginPageProps) {
             </Button>
           </div>
 
-          {/* Admin info */}
-          <div className="pt-4 border-t">
-            <p className="text-xs text-muted-foreground mb-2">📌 Admin Hesabı:</p>
-            <div className="space-y-1 text-xs font-mono bg-muted p-2 rounded">
-              <p><span className="text-foreground font-bold">Kullanıcı:</span> admin</p>
-              <p><span className="text-foreground font-bold">Şifre:</span> admin123</p>
-              <p className="text-muted-foreground text-xs mt-1">(Egzersiz yönetimi)</p>
-            </div>
-          </div>
         </CardContent>
       </Card>
     </div>
