@@ -16,9 +16,13 @@ const csharpSuggestions = [
   'void', 'int', 'string', 'bool', 'double', 'float', 'char', 'var', 'const',
   'if', 'else', 'switch', 'case', 'default', 'break', 'continue', 'return',
   'for', 'foreach', 'while', 'do', 'in', 'new', 'true', 'false', 'null',
-  // Common methods - full forms
+  // Full method calls
+  'Console.WriteLine', 'Console.Write', 'Console.ReadLine',
+  'int.Parse', 'Convert.ToInt32', 'Convert.ToDouble',
+  // Standalone words
   'Console', 'WriteLine', 'Write', 'ReadLine',
   'Parse', 'ToString', 'Convert', 'System', 'Math',
+  'Array', 'List', 'String', 'Random',
 ];
 
 export default function CodeEditor({ code, onChange, onRun, onReset, isRunning = false }: CodeEditorProps) {
@@ -28,7 +32,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
   const [selectedSuggestionIndex, setSelectedSuggestionIndex] = useState(-1);
   const [suggestionPosition, setSuggestionPosition] = useState({ top: 0, left: 0 });
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
+  const editorContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setLineCount(code.split('\n').length);
@@ -42,8 +46,8 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
     const pos = textarea.selectionStart;
     let start = pos;
     
-    // Go back to find word boundary (letters, numbers, underscore)
-    while (start > 0 && /[a-zA-Z0-9_]/.test(text[start - 1])) {
+    // Include letters, numbers, underscore, and dot for namespace/method calls
+    while (start > 0 && /[a-zA-Z0-9_.]/.test(text[start - 1])) {
       start--;
     }
     
@@ -59,29 +63,44 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
         // Exact match first
         if (a.toLowerCase() === lower) return -1;
         if (b.toLowerCase() === lower) return 1;
-        // Then by length (shorter first)
+        // Full matches (e.g., "Console.WriteLine") before partial
+        if (a.includes('.') && !b.includes('.')) return -1;
+        if (!a.includes('.') && b.includes('.')) return 1;
+        // Then by length
         return a.length - b.length;
       })
-      .slice(0, 10);
+      .slice(0, 12);
   }, []);
 
   const calculateSuggestionPosition = useCallback(() => {
     const textarea = textareaRef.current;
-    if (!textarea) return { top: 0, left: 0 };
+    const container = editorContainerRef.current;
+    
+    if (!textarea || !container) return { top: 0, left: 0 };
 
     const pos = textarea.selectionStart;
     const text = textarea.value.substring(0, pos);
     const lines = text.split('\n');
-    const currentLine = lines.length - 1;
+    const currentLineNum = lines.length - 1;
     const charPosInLine = lines[lines.length - 1].length;
 
-    // Calculate position based on line height and character width
-    const lineHeight = parseInt(window.getComputedStyle(textarea).lineHeight);
-    const charWidth = fontSize * 0.6; // Rough estimate for monospace
+    // Get textarea's position in viewport
+    const textareaRect = textarea.getBoundingClientRect();
+    const containerRect = container.getBoundingClientRect();
+    
+    // Calculate line height (exact)
+    const lineHeight = parseInt(window.getComputedStyle(textarea).lineHeight) || 20;
+    
+    // Estimate character width for monospace font
+    const charWidth = fontSize * 0.55; // Better estimate for monospace
+    
+    // Position relative to container
+    const topOffset = currentLineNum * lineHeight + lineHeight + 8; // Below the line
+    const leftOffset = Math.max(40, charPosInLine * charWidth + 20); // Relative to left of editor area
 
     return {
-      top: currentLine * lineHeight + 20,
-      left: Math.max(50, charPosInLine * charWidth),
+      top: topOffset,
+      left: leftOffset,
     };
   }, [fontSize]);
 
@@ -101,8 +120,8 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
         );
         return;
       }
-      if (e.key === 'Enter' || e.key === ' ') {
-        if (e.key === 'Enter') e.preventDefault();
+      if (e.key === 'Enter') {
+        e.preventDefault();
         insertSuggestion(suggestions[selectedSuggestionIndex]);
         return;
       }
@@ -140,8 +159,8 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
     const pos = textarea.selectionStart;
     let start = pos;
     
-    // Find word start
-    while (start > 0 && /[a-zA-Z0-9_]/.test(text[start - 1])) {
+    // Find word start (including dots)
+    while (start > 0 && /[a-zA-Z0-9_.]/.test(text[start - 1])) {
       start--;
     }
 
@@ -162,13 +181,13 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
     const newCode = e.currentTarget.value;
     onChange(newCode);
 
-    // Get current word being typed
     const textarea = e.currentTarget;
     const text = textarea.value;
     const pos = textarea.selectionStart;
     let start = pos;
     
-    while (start > 0 && /[a-zA-Z0-9_]/.test(text[start - 1])) {
+    // Include dots for method calls
+    while (start > 0 && /[a-zA-Z0-9_.]/.test(text[start - 1])) {
       start--;
     }
     
@@ -223,7 +242,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
       </div>
 
       {/* Editor Container */}
-      <div className="flex-1 flex overflow-hidden" ref={containerRef}>
+      <div className="flex-1 flex overflow-hidden" ref={editorContainerRef}>
         {/* Line Numbers */}
         <div className="flex-shrink-0 select-none bg-sidebar/30 border-r border-card-border text-muted-foreground text-right text-xs sm:text-sm p-2 sm:p-3 font-mono overflow-hidden"
           style={{ fontSize: `${fontSize}px`, lineHeight: '1.5', width: 'auto', minWidth: '2.5rem' }}>
@@ -245,14 +264,16 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
             data-testid="input-code-editor"
           />
 
-          {/* Autocomplete Dropdown */}
+          {/* Autocomplete Dropdown - positioned relative to editor container */}
           {suggestions.length > 0 && (
             <div
-              className="absolute bg-card border border-primary rounded-md shadow-lg z-50 min-w-32"
+              className="absolute bg-card border border-primary rounded-md shadow-lg z-50"
               style={{
                 top: `${suggestionPosition.top}px`,
                 left: `${suggestionPosition.left}px`,
-                maxHeight: '200px',
+                minWidth: '150px',
+                maxWidth: '300px',
+                maxHeight: '240px',
                 overflowY: 'auto',
               }}
             >
@@ -260,7 +281,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
                 <button
                   key={suggestion}
                   onClick={() => insertSuggestion(suggestion)}
-                  className={`w-full px-3 py-2 text-left text-sm font-mono whitespace-nowrap text-start transition-colors ${
+                  className={`w-full px-3 py-2 text-left text-sm font-mono whitespace-nowrap transition-colors block ${
                     index === selectedSuggestionIndex
                       ? 'bg-primary text-primary-foreground'
                       : 'text-foreground hover:bg-sidebar/50'
