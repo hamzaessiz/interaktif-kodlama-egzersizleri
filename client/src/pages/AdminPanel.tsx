@@ -195,49 +195,43 @@ export default function AdminPanel() {
     <>
       <div className="min-h-screen bg-background">
         {/* Header */}
-        <div className="border-b bg-gradient-to-r from-primary/5 to-primary/10 backdrop-blur-sm">
-          <div className="max-w-7xl mx-auto px-4 py-6 flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="p-2 rounded-lg bg-primary/10">
-                <Settings className="w-5 h-5 text-primary" />
-              </div>
-              <div>
-                <p className="text-xs font-medium text-primary uppercase tracking-wider">
-                  {isMasterAdmin ? 'Master Admin' : 'Editor'}
-                </p>
-              </div>
+        <div className="border-b">
+          <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <Settings className="w-5 h-5 text-primary" />
+              <h1 className="text-lg font-semibold">{isMasterAdmin ? 'Yönetim' : 'Düzenleme'}</h1>
             </div>
           </div>
         </div>
 
         {/* Content */}
-        <div className="max-w-7xl mx-auto p-6">
-          {/* Tab Navigation */}
-          <div className="flex gap-1 mb-8 bg-muted p-1 rounded-lg w-fit">
-            {isMasterAdmin && (
+        <div className="max-w-6xl mx-auto px-6 py-8">
+          {/* Navigation Tabs */}
+          {isMasterAdmin && (
+            <div className="flex gap-2 mb-6 border-b">
               <Button
                 onClick={() => setActiveTab('users')}
                 variant={activeTab === 'users' ? 'default' : 'ghost'}
                 size="sm"
-                className="rounded-md"
+                className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary"
               >
                 Kullanıcılar
               </Button>
-            )}
-            <Button
-              onClick={() => setActiveTab('exercises')}
-              variant={activeTab === 'exercises' ? 'default' : 'ghost'}
-              size="sm"
-              className="rounded-md"
-            >
-              Egzersizler
-            </Button>
-          </div>
+              <Button
+                onClick={() => setActiveTab('exercises')}
+                variant={activeTab === 'exercises' ? 'default' : 'ghost'}
+                size="sm"
+                className="rounded-none border-b-2 border-transparent data-[state=active]:border-primary"
+              >
+                Egzersizler
+              </Button>
+            </div>
+          )}
 
           {/* Users Tab */}
           {isMasterAdmin && activeTab === 'users' && (
-            <div className="space-y-4">
-              <div className="relative">
+            <div>
+              <div className="relative mb-6 max-w-xs">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                 <Input
                   placeholder="Ara..."
@@ -248,63 +242,43 @@ export default function AdminPanel() {
               </div>
 
               {usersLoading ? (
-                <Card className="p-4">Yükleniyor...</Card>
+                <div className="flex justify-center py-8"><div className="animate-spin w-8 h-8 border-4 border-primary/20 border-t-primary rounded-full"></div></div>
               ) : (
                 <>
-                  <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 max-h-[calc(100vh-250px)] overflow-y-auto pr-4">
+                  <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
                     {users
                       .filter((u: any) => u.username.toLowerCase().includes(searchUser.toLowerCase()))
                       .slice((userPage - 1) * USERS_PER_PAGE, userPage * USERS_PER_PAGE)
                       .map((user: any) => (
-                        <Card key={user.userId} className="p-4">
-                          <h3 className="font-bold">{user.username}</h3>
-                          <div className="flex gap-2 text-xs text-muted-foreground mt-2 mb-3">
-                            <Badge variant="outline">{user.completed}/{user.total}</Badge>
-                            {user.isMasterAdmin && <Badge>Master Admin</Badge>}
-                            {user.isAdmin && !user.isMasterAdmin && <Badge>Editor</Badge>}
+                        <Card key={user.userId} className="p-3">
+                          <div className="flex items-start justify-between mb-2">
+                            <h3 className="font-medium text-sm">{user.username}</h3>
+                            <Badge variant="outline" className="text-xs">{user.completed}/{user.total}</Badge>
+                          </div>
+                          <div className="flex gap-1 mb-3">
+                            {user.isMasterAdmin && <Badge className="text-xs">Master</Badge>}
+                            {user.isAdmin && !user.isMasterAdmin && <Badge className="text-xs">Editor</Badge>}
                           </div>
                           <div className="flex gap-2">
                             {!user.isMasterAdmin && (
-                              <Button
-                                size="sm"
-                                variant="outline"
-                                onClick={() => handleToggleAdmin(user.userId, user.isAdmin)}
-                              >
-                                {user.isAdmin ? 'Hemen Çıkar' : 'Admin Yap'}
-                              </Button>
-                            )}
-                            {!user.isMasterAdmin && (
-                              <Button
-                                size="sm"
-                                variant="destructive"
-                                onClick={() => handleDeleteUser(user.userId)}
-                              >
-                                Sil
-                              </Button>
+                              <>
+                                <Button size="sm" variant="outline" onClick={() => handleToggleAdmin(user.userId, user.isAdmin)} className="flex-1 text-xs">
+                                  {user.isAdmin ? 'Çıkar' : 'Admin'}
+                                </Button>
+                                <Button size="sm" variant="ghost" onClick={() => handleDeleteUser(user.userId)} className="text-destructive">
+                                  <Trash2 className="w-4 h-4" />
+                                </Button>
+                              </>
                             )}
                           </div>
                         </Card>
                       ))}
                   </div>
 
-                  <div className="flex items-center justify-between pt-4 border-t">
-                    <Button
-                      onClick={() => setUserPage(p => Math.max(1, p - 1))}
-                      disabled={userPage === 1}
-                      size="sm"
-                      variant="outline"
-                    >
-                      Geri
-                    </Button>
-                    <span className="text-sm">Sayfa {userPage}</span>
-                    <Button
-                      onClick={() => setUserPage(p => p + 1)}
-                      disabled={userPage * USERS_PER_PAGE >= users.length}
-                      size="sm"
-                      variant="outline"
-                    >
-                      İleri
-                    </Button>
+                  <div className="flex items-center justify-center gap-2 mt-6">
+                    <Button onClick={() => setUserPage(p => Math.max(1, p - 1))} disabled={userPage === 1} size="sm" variant="outline">Geri</Button>
+                    <span className="text-xs text-muted-foreground">{userPage}</span>
+                    <Button onClick={() => setUserPage(p => p + 1)} disabled={userPage * USERS_PER_PAGE >= users.length} size="sm" variant="outline">İleri</Button>
                   </div>
                 </>
               )}
@@ -313,91 +287,41 @@ export default function AdminPanel() {
 
           {/* Exercises Tab */}
           {activeTab === 'exercises' && (
-            <div className="space-y-4">
-              {/* Language and Actions */}
-              <div className="flex items-center gap-3 mb-6">
+            <div>
+              {/* Actions Bar */}
+              <div className="flex items-center gap-3 mb-6 flex-wrap">
                 <div className="flex gap-1 bg-muted p-1 rounded-lg">
-                  <Button
-                    onClick={() => setLanguageTab('csharp')}
-                    variant={languageTab === 'csharp' ? 'default' : 'ghost'}
-                    size="sm"
-                    className="rounded-md"
-                  >
-                    C#
-                  </Button>
-                  <Button
-                    onClick={() => setLanguageTab('python')}
-                    variant={languageTab === 'python' ? 'default' : 'ghost'}
-                    size="sm"
-                    className="rounded-md"
-                  >
-                    Python
-                  </Button>
+                  <Button onClick={() => setLanguageTab('csharp')} variant={languageTab === 'csharp' ? 'default' : 'ghost'} size="sm" className="rounded-md">C#</Button>
+                  <Button onClick={() => setLanguageTab('python')} variant={languageTab === 'python' ? 'default' : 'ghost'} size="sm" className="rounded-md">Python</Button>
                 </div>
-
-                <div className="relative flex-1">
+                <div className="relative flex-1 min-w-48">
                   <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                  <Input
-                    placeholder="Ara..."
-                    value={searchExercise}
-                    onChange={(e) => setSearchExercise(e.target.value)}
-                    className="pl-10"
-                  />
+                  <Input placeholder="Ara..." value={searchExercise} onChange={(e) => setSearchExercise(e.target.value)} className="pl-10 h-9" />
                 </div>
-
-                <Button
-                  onClick={() => setEditingExercise('new')}
-                  size="sm"
-                  className="gap-2"
-                  data-testid="button-add-exercise"
-                >
-                  <Plus className="w-4 h-4" />
-                  Ekle
+                <Button onClick={() => setEditingExercise('new')} size="sm" className="gap-1" data-testid="button-add-exercise">
+                  <Plus className="w-4 h-4" /> Ekle
                 </Button>
-                <Button
-                  onClick={() => bulkImport()}
-                  disabled={isImporting || exercises.length > 0}
-                  size="sm"
-                  variant="outline"
-                  className="gap-2"
-                >
-                  <Download className="w-4 h-4" />
-                  {isImporting ? 'Yükleniyor...' : 'Yükle'}
+                <Button onClick={() => bulkImport()} disabled={isImporting || exercises.length > 0} size="sm" variant="outline" className="gap-1">
+                  <Download className="w-4 h-4" /> {isImporting ? 'Yükleniyor' : 'Yükle'}
                 </Button>
               </div>
 
               {/* Exercises Grid */}
               {exercisesLoading ? (
-                <div className="flex items-center justify-center py-12">
-                  <div className="animate-spin w-8 h-8 border-4 border-primary/20 border-t-primary rounded-full"></div>
-                </div>
+                <div className="flex justify-center py-12"><div className="animate-spin w-8 h-8 border-4 border-primary/20 border-t-primary rounded-full"></div></div>
               ) : filteredExercises.length > 0 ? (
-                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
                   {filteredExercises.map((ex: Exercise) => (
-                    <Card key={ex.id} className="p-4 flex flex-col hover-elevate transition-all">
-                      <div className="mb-3">
-                        <h3 className="font-bold text-sm line-clamp-2">{ex.title}</h3>
-                        <p className="text-xs text-muted-foreground mt-1 line-clamp-2">{ex.description}</p>
-                      </div>
-                      <div className="flex gap-1 flex-wrap mb-3">
+                    <Card key={ex.id} className="p-3 flex flex-col">
+                      <h3 className="font-medium text-sm line-clamp-1 mb-1">{ex.title}</h3>
+                      <p className="text-xs text-muted-foreground line-clamp-1 mb-2">{ex.description}</p>
+                      <div className="flex gap-1 mb-3">
                         <Badge variant="secondary" className="text-xs">{ex.difficulty}</Badge>
                         <Badge variant="outline" className="text-xs">{ex.category}</Badge>
                       </div>
-                      <div className="mt-auto flex gap-2 pt-3 border-t">
-                        <Button
-                          onClick={() => setEditingExercise(ex)}
-                          size="sm"
-                          className="flex-1"
-                        >
-                          <Edit2 className="w-3 h-3 mr-1" />
-                          Düzenle
-                        </Button>
-                        <Button
-                          onClick={() => handleDeleteExercise(ex.id)}
-                          size="sm"
-                          variant="ghost"
-                          className="px-2"
-                        >
+                      <div className="flex gap-2 mt-auto pt-2 border-t">
+                        <Button onClick={() => setEditingExercise(ex)} size="sm" className="flex-1 text-xs">Düzenle</Button>
+                        <Button onClick={() => handleDeleteExercise(ex.id)} size="sm" variant="ghost" className="px-2">
                           <Trash2 className="w-4 h-4" />
                         </Button>
                       </div>
@@ -405,11 +329,11 @@ export default function AdminPanel() {
                   ))}
                 </div>
               ) : (
-                <div className="col-span-full flex items-center justify-center py-12">
-                  <Card className="p-8 text-center text-muted-foreground max-w-sm">
-                    <p className="mb-2">Egzersiz yok</p>
-                    <p className="text-xs">Yeni egzersiz eklemek için "Ekle" butonuna tıklayın</p>
-                  </Card>
+                <div className="flex justify-center py-12">
+                  <div className="text-center text-muted-foreground">
+                    <p className="text-sm mb-1">Egzersiz yok</p>
+                    <p className="text-xs">"Ekle" butonuyla yeni egzersiz oluşturun</p>
+                  </div>
                 </div>
               )}
             </div>
