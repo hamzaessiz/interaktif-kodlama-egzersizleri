@@ -28,6 +28,8 @@ const autoCloseChars: Record<string, string> = {
   '(': ')',
   '[': ']',
   '{': '}',
+  '"': '"',
+  "'": "'",
 };
 
 export default function CodeEditor({ code, onChange, onRun, onReset, isRunning = false, exerciseTitle }: CodeEditorProps) {
@@ -135,15 +137,16 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
       const pos = textarea.selectionStart;
       const text = textarea.value;
       const beforeCursor = text.substring(0, pos);
-      const afterCursor = text.substring(pos);
       const lines = beforeCursor.split('\n');
       const currentLine = lines[lines.length - 1];
       const indentation = getLineIndentation(currentLine);
 
-      // Check if previous line ends with { to add extra indentation
       let newIndentation = indentation;
       if (currentLine.trim().endsWith('{')) {
         newIndentation = indentation + '    ';
+      } else if (currentLine.trim().endsWith('}')) {
+        // Dedent if closing brace
+        newIndentation = indentation.length >= 4 ? indentation.substring(4) : '';
       }
 
       const newCode = text.substring(0, pos) + '\n' + newIndentation + text.substring(pos);
@@ -158,7 +161,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
       return;
     }
 
-    // Auto-close brackets
+    // Auto-close brackets and quotes
     const char = e.key;
     if (char in autoCloseChars) {
       e.preventDefault();
@@ -170,6 +173,17 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
       const start = pos;
       const selected = code.substring(start, end);
       const closingChar = autoCloseChars[char];
+
+      // For quotes, don't auto-close if next char is same quote
+      if ((char === '"' || char === "'") && code[pos] === char) {
+        onChange(code.substring(0, pos) + char + code.substring(pos));
+        setTimeout(() => {
+          if (textarea) {
+            textarea.selectionStart = textarea.selectionEnd = pos + 1;
+          }
+        }, 0);
+        return;
+      }
 
       let newCode: string;
       if (selected) {
@@ -368,7 +382,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
           <span className="px-1 py-0.5 bg-muted rounded">Ctrl+Enter</span> çalıştır • 
           <span className="px-1 py-0.5 bg-muted rounded">↓↑</span> seç • 
           <span className="px-1 py-0.5 bg-muted rounded">Enter</span> tamamla • 
-          <span className="px-1 py-0.5 bg-muted rounded">( [  {'{}'}</span> otomatik kapat
+          <span className="px-1 py-0.5 bg-muted rounded">{`( [ { " '`}</span> otomatik kapat
         </span>
         <span className="sm:hidden">Ctrl+Enter | Seç: ↓↑ | Otomatik parantez</span>
       </div>
