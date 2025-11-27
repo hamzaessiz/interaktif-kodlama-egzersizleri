@@ -142,6 +142,7 @@ export async function registerRoutes(
         return {
           userId: user.id,
           username: user.username,
+          isAdmin: user.isAdmin,
           completed,
           total: exercises.length,
           completedExercises,
@@ -151,6 +152,80 @@ export async function registerRoutes(
       res.json(usersWithProgress);
     } catch (error) {
       console.error("Error fetching users:", error);
+      res.status(500).json({ error: "Internal server error" });
+    }
+  });
+
+  app.patch("/api/admin/users/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const { isAdmin } = req.body;
+      
+      const updated = await storage.updateUser(id, { isAdmin });
+      if (!updated) {
+        return res.status(404).json({ error: "User not found" });
+      }
+      res.json(updated);
+    } catch (error) {
+      console.error("Error updating user:", error);
+      res.status(500).json({ error: "Internal server error" });
+    }
+  });
+
+  app.delete("/api/admin/users/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      await storage.deleteUser(id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting user:", error);
+      res.status(500).json({ error: "Internal server error" });
+    }
+  });
+
+  app.get("/api/admin/exercises", async (req, res) => {
+    try {
+      const dbExercises = await storage.getAllExercises();
+      res.json(dbExercises);
+    } catch (error) {
+      console.error("Error fetching exercises:", error);
+      res.json(exercises);
+    }
+  });
+
+  app.post("/api/admin/exercises", async (req, res) => {
+    try {
+      const exercise = req.body;
+      const created = await storage.createExercise(exercise);
+      res.json(created);
+    } catch (error) {
+      console.error("Error creating exercise:", error);
+      res.status(500).json({ error: "Internal server error" });
+    }
+  });
+
+  app.patch("/api/admin/exercises/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const exercise = req.body;
+      const updated = await storage.updateExercise(id, exercise);
+      if (!updated) {
+        return res.status(404).json({ error: "Exercise not found" });
+      }
+      res.json(updated);
+    } catch (error) {
+      console.error("Error updating exercise:", error);
+      res.status(500).json({ error: "Internal server error" });
+    }
+  });
+
+  app.delete("/api/admin/exercises/:id", async (req, res) => {
+    try {
+      const { id } = req.params;
+      await storage.deleteExercise(id);
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error deleting exercise:", error);
       res.status(500).json({ error: "Internal server error" });
     }
   });

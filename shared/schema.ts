@@ -36,6 +36,29 @@ export const insertUserProgressSchema = createInsertSchema(userProgress).omit({
 export type InsertUserProgress = z.infer<typeof insertUserProgressSchema>;
 export type UserProgress = typeof userProgress.$inferSelect;
 
+export const exercises = pgTable("exercises", {
+  id: text("id").primaryKey(),
+  title: text("title").notNull(),
+  category: text("category").notNull(),
+  difficulty: text("difficulty").notNull(),
+  description: text("description").notNull(),
+  instructions: text("instructions").notNull(),
+  hints: text("hints").notNull(),
+  starterCode: text("starter_code").notNull(),
+  solution: text("solution").notNull(),
+  testCases: text("test_cases").notNull(),
+  createdAt: timestamp("created_at").default(sql`now()`),
+  updatedAt: timestamp("updated_at").default(sql`now()`),
+});
+
+export const insertExerciseSchema = createInsertSchema(exercises).omit({
+  createdAt: true,
+  updatedAt: true,
+});
+
+export type InsertExercise = z.infer<typeof insertExerciseSchema>;
+export type ExerciseRecord = typeof exercises.$inferSelect;
+
 export type Difficulty = 'Kolay' | 'Orta' | 'Zor';
 export type ExerciseStatus = 'completed' | 'in_progress' | 'locked';
 export type Category = 'variables' | 'operators' | 'conditionals' | 'loops' | 'functions' | 'classes' | 'py_variables' | 'py_operators' | 'py_conditionals' | 'py_loops' | 'py_functions' | 'py_lists' | 'py_dictionaries';
@@ -72,11 +95,11 @@ export const categoryNames: Record<Category, string> = {
   loops: 'Döngüler',
   functions: 'Fonksiyonlar',
   classes: 'Sınıflar ve Nesneler',
-  py_variables: '[Python] Değişkenler',
-  py_operators: '[Python] Operatörler',
-  py_conditionals: '[Python] Koşullar',
-  py_loops: '[Python] Döngüler',
-  py_functions: '[Python] Fonksiyonlar',
-  py_lists: '[Python] Listeler',
-  py_dictionaries: '[Python] Sözlükler',
+  py_variables: 'Değişkenler',
+  py_operators: 'Operatörler',
+  py_conditionals: 'Koşullar',
+  py_loops: 'Döngüler',
+  py_functions: 'Fonksiyonlar',
+  py_lists: 'Listeler',
+  py_dictionaries: 'Sözlükler',
 };

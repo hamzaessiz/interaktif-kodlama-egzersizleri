@@ -16,6 +16,7 @@ import SuccessModal from '@/components/SuccessModal';
 import Dashboard from '@/components/Dashboard';
 import UsernameModal from '@/components/UsernameModal';
 import AdminDashboard from '@/pages/AdminDashboard';
+import AdminPanel from '@/pages/AdminPanel';
 
 import { fetchExercises, runTests, fetchProgress, saveCode, type ProgressData } from '@/lib/api';
 import type { Exercise, TestCase, Category } from '@shared/schema';
@@ -401,6 +402,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={LearningPlatform} />
+      <Route path="/admin" component={AdminPanel} />
       <Route>
         <div className="flex items-center justify-center h-screen">
           <p>Sayfa bulunamadı</p>

@@ -1,0 +1,149 @@
+import { useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import { Trash2, Edit2, Shield } from 'lucide-react';
+import { queryClient } from '@/lib/queryClient';
+
+export default function AdminPanel() {
+  const [activeTab, setActiveTab] = useState<'users' | 'exercises'>('users');
+
+  const { data: users } = useQuery({
+    queryKey: ['/api/admin/users'],
+    queryFn: () => fetch('/api/admin/users').then(r => r.json()),
+  });
+
+  const { data: exercises } = useQuery({
+    queryKey: ['/api/admin/exercises'],
+    queryFn: () => fetch('/api/admin/exercises').then(r => r.json()),
+  });
+
+  const handleToggleAdmin = async (userId: string, isAdmin: boolean) => {
+    try {
+      await fetch(`/api/admin/users/${userId}`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ isAdmin: !isAdmin }),
+      });
+      queryClient.invalidateQueries({ queryKey: ['/api/admin/users'] });
+    } catch (error) {
+      console.error('Error updating user:', error);
+    }
+  };
+
+  const handleDeleteUser = async (userId: string) => {
+    if (confirm('Bu kullanıcıyı silmek istediğinize emin misiniz?')) {
+      try {
+        await fetch(`/api/admin/users/${userId}`, { method: 'DELETE' });
+        queryClient.invalidateQueries({ queryKey: ['/api/admin/users'] });
+      } catch (error) {
+        console.error('Error deleting user:', error);
+      }
+    }
+  };
+
+  return (
+    <div className="p-6 max-w-6xl mx-auto">
+      <div className="mb-6">
+        <h1 className="text-3xl font-bold mb-2">Admin Paneli</h1>
+        <p className="text-muted-foreground">Egzersizleri ve kullanıcıları yönetin</p>
+      </div>
+
+      <div className="flex gap-2 mb-6 bg-sidebar-accent/20 p-1 rounded w-fit">
+        <button
+          onClick={() => setActiveTab('users')}
+          className={`px-4 py-2 text-sm font-medium rounded transition-colors ${
+            activeTab === 'users'
+              ? 'bg-sidebar-accent text-sidebar-accent-foreground'
+              : 'text-muted-foreground hover:text-foreground'
+          }`}
+          data-testid="tab-admin-users"
+        >
+          Kullanıcılar
+        </button>
+        <button
+          onClick={() => setActiveTab('exercises')}
+          className={`px-4 py-2 text-sm font-medium rounded transition-colors ${
+            activeTab === 'exercises'
+              ? 'bg-sidebar-accent text-sidebar-accent-foreground'
+              : 'text-muted-foreground hover:text-foreground'
+          }`}
+          data-testid="tab-admin-exercises"
+        >
+          Egzersizler
+        </button>
+      </div>
+
+      {activeTab === 'users' && (
+        <div className="space-y-4">
+          {users?.map((user: any) => (
+            <Card key={user.userId} className="p-4">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="font-semibold">{user.username}</h3>
+                  <p className="text-sm text-muted-foreground">
+                    {user.completed}/{user.total} egzersiz tamamlandı
+                  </p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <Badge variant={user.isAdmin ? 'default' : 'outline'}>
+                    {user.isAdmin ? 'Admin' : 'Kullanıcı'}
+                  </Badge>
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    onClick={() => handleToggleAdmin(user.userId, user.isAdmin)}
+                    data-testid={`button-admin-toggle-${user.userId}`}
+                  >
+                    <Shield className="w-4 h-4" />
+                  </Button>
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    className="text-destructive hover:text-destructive"
+                    onClick={() => handleDeleteUser(user.userId)}
+                    data-testid={`button-delete-user-${user.userId}`}
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </Button>
+                </div>
+              </div>
+            </Card>
+          ))}
+        </div>
+      )}
+
+      {activeTab === 'exercises' && (
+        <div className="space-y-4">
+          {exercises?.map((exercise: any) => (
+            <Card key={exercise.id} className="p-4">
+              <div className="flex items-center justify-between">
+                <div className="flex-1">
+                  <h3 className="font-semibold">{exercise.title}</h3>
+                  <div className="flex gap-2 mt-2">
+                    <Badge variant="outline">{exercise.category}</Badge>
+                    <Badge variant="outline">{exercise.difficulty}</Badge>
+                  </div>
+                </div>
+                <div className="flex gap-2">
+                  <Button size="icon" variant="ghost">
+                    <Edit2 className="w-4 h-4" />
+                  </Button>
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    className="text-destructive hover:text-destructive"
+                    data-testid={`button-delete-exercise-${exercise.id}`}
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </Button>
+                </div>
+              </div>
+            </Card>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
