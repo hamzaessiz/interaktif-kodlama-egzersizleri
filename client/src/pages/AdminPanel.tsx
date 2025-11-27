@@ -84,6 +84,28 @@ export default function AdminPanel() {
     }
   };
 
+  const handleDeleteExercise = async (exerciseId: string) => {
+    if (confirm('Bu egzersizi silmek istediğinize emin misiniz?')) {
+      try {
+        const userId_local = localStorage.getItem('userId');
+        const res = await fetch(`/api/admin/exercises/${exerciseId}`, { 
+          method: 'DELETE',
+          headers: {
+            'x-user-id': userId_local || ''
+          }
+        });
+        if (!res.ok) {
+          const error = await res.json();
+          console.error('Error deleting exercise:', error);
+          return;
+        }
+        queryClient.invalidateQueries({ queryKey: ['/api/admin/exercises'] });
+      } catch (error) {
+        console.error('Error deleting exercise:', error);
+      }
+    }
+  };
+
   return (
     <div className="p-6 max-w-6xl mx-auto">
       <div className="mb-6">
@@ -185,6 +207,7 @@ export default function AdminPanel() {
                     size="icon"
                     variant="ghost"
                     className="text-destructive hover:text-destructive"
+                    onClick={() => handleDeleteExercise(exercise.id)}
                     data-testid={`button-delete-exercise-${exercise.id}`}
                   >
                     <Trash2 className="w-4 h-4" />

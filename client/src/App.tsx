@@ -297,13 +297,14 @@ function LearningPlatform() {
             onToggleDarkMode={() => setIsDarkMode(!isDarkMode)}
             onShowDashboard={() => setShowDashboard(true)}
             onShowAdmin={isAdmin ? () => setShowAdminDashboard(true) : undefined}
+            isAdmin={isAdmin}
             progressData={progressData}
             username={username}
             onLogout={handleLogout}
           />
 
           {showAdminDashboard ? (
-            <AdminDashboard onBack={() => setShowAdminDashboard(false)} />
+            <AdminPanel />
           ) : editorFullScreen ? (
             <main className="flex-1 overflow-hidden flex gap-3 h-full">
               {/* Editor - Full size or with right panel */}
