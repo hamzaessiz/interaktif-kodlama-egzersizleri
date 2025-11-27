@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { Switch, Route } from 'wouter';
 import { queryClient } from './lib/queryClient';
-import { QueryClientProvider } from '@tanstack/react-query';
+import { QueryClientProvider, useQuery, useMutation } from '@tanstack/react-query';
 import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { SidebarProvider } from '@/components/ui/sidebar';
@@ -15,7 +15,8 @@ import TestResults from '@/components/TestResults';
 import SuccessModal from '@/components/SuccessModal';
 import Dashboard from '@/components/Dashboard';
 
-import { exercises as initialExercises, type Exercise, type TestCase, type Category } from '@/lib/exercises';
+import { fetchExercises, runTests, fetchProgress, saveCode, type ProgressData } from '@/lib/api';
+import type { Exercise, TestCase, Category } from '@shared/schema';
 
 function LearningPlatform() {
   const { toast } = useToast();
@@ -25,14 +26,54 @@ function LearningPlatform() {
     }
     return false;
   });
-  const [exercises, setExercises] = useState<Exercise[]>(initialExercises);
-  const [currentExerciseId, setCurrentExerciseId] = useState('var-1');
+  const [currentExerciseId, setCurrentExerciseId] = useState<string | null>(null);
   const [code, setCode] = useState('');
-  const [isRunning, setIsRunning] = useState(false);
   const [hasRun, setHasRun] = useState(false);
   const [testResults, setTestResults] = useState<TestCase[]>([]);
   const [showSuccess, setShowSuccess] = useState(false);
   const [showDashboard, setShowDashboard] = useState(false);
+
+  const { data: exercises = [], isLoading: exercisesLoading, refetch: refetchExercises } = useQuery<Exercise[]>({
+    queryKey: ['/api/exercises'],
+    queryFn: fetchExercises,
+  });
+
+  const { data: progressData } = useQuery<ProgressData>({
+    queryKey: ['/api/progress'],
+    queryFn: fetchProgress,
+  });
+
+  const runTestsMutation = useMutation({
+    mutationFn: ({ exerciseId, code }: { exerciseId: string; code: string }) =>
+      runTests(exerciseId, code),
+    onSuccess: (data) => {
+      setTestResults(data.results);
+      setHasRun(true);
+
+      if (data.allPassed) {
+        setShowSuccess(true);
+        refetchExercises();
+        queryClient.invalidateQueries({ queryKey: ['/api/progress'] });
+        toast({
+          title: 'Tebrikler!',
+          description: 'Tüm testler başarılı. Harika iş çıkardınız!',
+        });
+      } else {
+        toast({
+          title: 'Testler başarısız',
+          description: 'Bazı testler geçemedi. Kodunuzu kontrol edin.',
+          variant: 'destructive',
+        });
+      }
+    },
+    onError: () => {
+      toast({
+        title: 'Hata',
+        description: 'Testler çalıştırılırken bir hata oluştu.',
+        variant: 'destructive',
+      });
+    },
+  });
 
   const currentExercise = exercises.find(e => e.id === currentExerciseId);
 
@@ -47,60 +88,26 @@ function LearningPlatform() {
   }, [isDarkMode]);
 
   useEffect(() => {
+    if (exercises.length > 0 && !currentExerciseId) {
+      const inProgress = exercises.find(e => e.status === 'in_progress');
+      const firstUnlocked = exercises.find(e => e.status !== 'locked');
+      setCurrentExerciseId(inProgress?.id || firstUnlocked?.id || exercises[0].id);
+    }
+  }, [exercises, currentExerciseId]);
+
+  useEffect(() => {
     if (currentExercise) {
       setCode(currentExercise.starterCode);
       setTestResults(currentExercise.testCases.map(t => ({ ...t, passed: undefined })));
       setHasRun(false);
       setShowSuccess(false);
     }
-  }, [currentExerciseId]);
+  }, [currentExerciseId, currentExercise?.id]);
 
   const handleRunTests = useCallback(() => {
-    if (!currentExercise) return;
-    
-    setIsRunning(true);
-    setHasRun(false);
-
-    // todo: remove mock functionality - simulate test execution
-    setTimeout(() => {
-      const results = currentExercise.testCases.map(testCase => {
-        const passed = code.includes(testCase.expected.split(' ')[0]) || 
-                       code.toLowerCase().includes(testCase.expected.toLowerCase().split(' ')[0]);
-        return {
-          ...testCase,
-          passed,
-          actual: passed ? testCase.expected : 'Kod beklenen yapıyı içermiyor',
-          errorMessage: passed ? undefined : 'Beklenen kod yapısı bulunamadı.',
-        };
-      });
-
-      setTestResults(results);
-      setHasRun(true);
-      setIsRunning(false);
-
-      const allPassed = results.every(r => r.passed);
-      if (allPassed) {
-        setExercises(prev => prev.map(e => 
-          e.id === currentExerciseId 
-            ? { ...e, status: 'completed' as const }
-            : e.id === getNextExerciseId()
-              ? { ...e, status: 'in_progress' as const }
-              : e
-        ));
-        setShowSuccess(true);
-        toast({
-          title: 'Tebrikler!',
-          description: 'Tüm testler başarılı. Harika iş çıkardınız!',
-        });
-      } else {
-        toast({
-          title: 'Testler başarısız',
-          description: 'Bazı testler geçemedi. Kodunuzu kontrol edin.',
-          variant: 'destructive',
-        });
-      }
-    }, 1500);
-  }, [currentExercise, code, currentExerciseId, toast]);
+    if (!currentExerciseId) return;
+    runTestsMutation.mutate({ exerciseId: currentExerciseId, code });
+  }, [currentExerciseId, code, runTestsMutation]);
 
   const handleResetCode = useCallback(() => {
     if (currentExercise) {
@@ -114,7 +121,12 @@ function LearningPlatform() {
     }
   }, [currentExercise, toast]);
 
+  const handleCodeChange = useCallback((newCode: string) => {
+    setCode(newCode);
+  }, []);
+
   const getNextExerciseId = useCallback(() => {
+    if (!currentExerciseId) return null;
     const currentIndex = exercises.findIndex(e => e.id === currentExerciseId);
     if (currentIndex < exercises.length - 1) {
       return exercises[currentIndex + 1].id;
@@ -150,8 +162,23 @@ function LearningPlatform() {
     '--sidebar-width-icon': '3rem',
   } as React.CSSProperties;
 
+  if (exercisesLoading) {
+    return (
+      <div className="flex items-center justify-center h-screen bg-background">
+        <div className="text-center">
+          <div className="w-8 h-8 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-muted-foreground">Yükleniyor...</p>
+        </div>
+      </div>
+    );
+  }
+
   if (!currentExercise) {
-    return <div className="flex items-center justify-center h-screen">Yükleniyor...</div>;
+    return (
+      <div className="flex items-center justify-center h-screen bg-background">
+        <p className="text-muted-foreground">Alıştırma bulunamadı</p>
+      </div>
+    );
   }
 
   return (
@@ -159,7 +186,7 @@ function LearningPlatform() {
       <div className="flex h-screen w-full bg-background">
         <ExerciseSidebar
           exercises={exercises}
-          currentExerciseId={currentExerciseId}
+          currentExerciseId={currentExerciseId || ''}
           onSelectExercise={handleSelectExercise}
         />
 
@@ -168,6 +195,7 @@ function LearningPlatform() {
             isDarkMode={isDarkMode}
             onToggleDarkMode={() => setIsDarkMode(!isDarkMode)}
             onShowDashboard={() => setShowDashboard(true)}
+            progressData={progressData}
           />
 
           <main className="flex-1 overflow-hidden p-4">
@@ -179,10 +207,10 @@ function LearningPlatform() {
                 <div className="flex-1 min-h-0">
                   <CodeEditor
                     code={code}
-                    onChange={setCode}
+                    onChange={handleCodeChange}
                     onRun={handleRunTests}
                     onReset={handleResetCode}
-                    isRunning={isRunning}
+                    isRunning={runTestsMutation.isPending}
                   />
                 </div>
               </div>
@@ -190,7 +218,7 @@ function LearningPlatform() {
               <div className="lg:col-span-2 overflow-hidden">
                 <TestResults
                   testCases={testResults}
-                  isRunning={isRunning}
+                  isRunning={runTestsMutation.isPending}
                   hasRun={hasRun}
                 />
               </div>
@@ -211,6 +239,7 @@ function LearningPlatform() {
           open={showDashboard}
           onClose={() => setShowDashboard(false)}
           onContinue={handleContinueCategory}
+          progressData={progressData}
         />
       </div>
     </SidebarProvider>

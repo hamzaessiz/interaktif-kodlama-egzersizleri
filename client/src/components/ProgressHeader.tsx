@@ -2,18 +2,19 @@ import { Progress } from '@/components/ui/progress';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
 import { Moon, Sun, BarChart3 } from 'lucide-react';
-import { getCompletedCount, getTotalCount } from '@/lib/exercises';
+import type { ProgressData } from '@/lib/api';
 
 interface ProgressHeaderProps {
   isDarkMode: boolean;
   onToggleDarkMode: () => void;
   onShowDashboard: () => void;
+  progressData?: ProgressData;
 }
 
-export default function ProgressHeader({ isDarkMode, onToggleDarkMode, onShowDashboard }: ProgressHeaderProps) {
-  const completed = getCompletedCount();
-  const total = getTotalCount();
-  const progressPercent = (completed / total) * 100;
+export default function ProgressHeader({ isDarkMode, onToggleDarkMode, onShowDashboard, progressData }: ProgressHeaderProps) {
+  const completed = progressData?.completed ?? 0;
+  const total = progressData?.total ?? 16;
+  const progressPercent = total > 0 ? (completed / total) * 100 : 0;
 
   return (
     <header className="h-14 border-b border-border bg-background flex items-center justify-between px-4 gap-4">

@@ -1,15 +1,23 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Trophy, Clock, Target, Variable, GitBranch, Repeat, ArrowRight, X } from 'lucide-react';
-import { categoryNames, getCategoryProgress, getCompletedCount, getTotalCount, type Category } from '@/lib/exercises';
+import type { Category } from '@shared/schema';
+import type { ProgressData } from '@/lib/api';
 
 interface DashboardProps {
   open: boolean;
   onClose: () => void;
   onContinue: (category: Category) => void;
+  progressData?: ProgressData;
 }
+
+const categoryNames: Record<Category, string> = {
+  variables: 'Temel Veri Türleri',
+  conditionals: 'Karar Yapıları',
+  loops: 'Döngüler',
+};
 
 const categoryIcons: Record<Category, typeof Variable> = {
   variables: Variable,
@@ -23,15 +31,11 @@ const categoryColors: Record<Category, string> = {
   loops: 'bg-chart-3/10 text-chart-3',
 };
 
-export default function Dashboard({ open, onClose, onContinue }: DashboardProps) {
-  const completed = getCompletedCount();
-  const total = getTotalCount();
-  const progressPercent = (completed / total) * 100;
+export default function Dashboard({ open, onClose, onContinue, progressData }: DashboardProps) {
+  const completed = progressData?.completed ?? 0;
+  const total = progressData?.total ?? 16;
+  const progressPercent = total > 0 ? (completed / total) * 100 : 0;
   const categories: Category[] = ['variables', 'conditionals', 'loops'];
-
-  // todo: remove mock functionality - these are placeholder stats
-  const mockTimeSpent = '2s 15dk';
-  const mockStreak = 3;
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
@@ -67,8 +71,8 @@ export default function Dashboard({ open, onClose, onContinue }: DashboardProps)
                   <Target className="w-6 h-6 text-chart-4" />
                 </div>
                 <div>
-                  <p className="text-2xl font-bold">{mockStreak}</p>
-                  <p className="text-sm text-muted-foreground">Gün Serisi</p>
+                  <p className="text-2xl font-bold">{total - completed}</p>
+                  <p className="text-sm text-muted-foreground">Kalan</p>
                 </div>
               </div>
             </CardContent>
@@ -81,8 +85,8 @@ export default function Dashboard({ open, onClose, onContinue }: DashboardProps)
                   <Clock className="w-6 h-6 text-chart-3" />
                 </div>
                 <div>
-                  <p className="text-2xl font-bold">{mockTimeSpent}</p>
-                  <p className="text-sm text-muted-foreground">Toplam Süre</p>
+                  <p className="text-2xl font-bold">{Math.round(progressPercent)}%</p>
+                  <p className="text-sm text-muted-foreground">İlerleme</p>
                 </div>
               </div>
             </CardContent>
@@ -94,8 +98,8 @@ export default function Dashboard({ open, onClose, onContinue }: DashboardProps)
           <div className="grid grid-cols-1 gap-4">
             {categories.map((category) => {
               const Icon = categoryIcons[category];
-              const progress = getCategoryProgress(category);
-              const progressPercent = (progress.completed / progress.total) * 100;
+              const catProgress = progressData?.categoryProgress?.[category] ?? { completed: 0, total: 5 };
+              const catProgressPercent = catProgress.total > 0 ? (catProgress.completed / catProgress.total) * 100 : 0;
 
               return (
                 <Card key={category} className="border-card-border">
@@ -109,10 +113,10 @@ export default function Dashboard({ open, onClose, onContinue }: DashboardProps)
                           <div className="flex items-center justify-between mb-2">
                             <p className="font-medium">{categoryNames[category]}</p>
                             <span className="text-sm text-muted-foreground">
-                              {progress.completed}/{progress.total}
+                              {catProgress.completed}/{catProgress.total}
                             </span>
                           </div>
-                          <Progress value={progressPercent} className="h-2" />
+                          <Progress value={catProgressPercent} className="h-2" />
                         </div>
                       </div>
                       <Button 

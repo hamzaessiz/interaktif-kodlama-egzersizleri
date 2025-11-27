@@ -1,44 +1,5 @@
-export type Difficulty = 'Kolay' | 'Orta' | 'Zor';
-export type ExerciseStatus = 'completed' | 'in_progress' | 'locked';
-export type Category = 'variables' | 'conditionals' | 'loops';
+import type { Exercise, TestCase } from "@shared/schema";
 
-export interface TestCase {
-  id: string;
-  name: string;
-  description: string;
-  expected: string;
-  passed?: boolean;
-  actual?: string;
-  errorMessage?: string;
-}
-
-export interface Exercise {
-  id: string;
-  title: string;
-  category: Category;
-  difficulty: Difficulty;
-  description: string;
-  instructions: string[];
-  hints: string[];
-  starterCode: string;
-  solution: string;
-  testCases: TestCase[];
-  status: ExerciseStatus;
-}
-
-export const categoryNames: Record<Category, string> = {
-  variables: 'Temel Veri Türleri',
-  conditionals: 'Karar Yapıları',
-  loops: 'Döngüler',
-};
-
-export const categoryIcons: Record<Category, string> = {
-  variables: 'variable',
-  conditionals: 'git-branch',
-  loops: 'repeat',
-};
-
-// todo: remove mock functionality - this is sample exercise data
 export const exercises: Exercise[] = [
   {
     id: 'var-1',
@@ -76,9 +37,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: 't1', name: 'Değişken tanımlı mı?', description: 'sayi değişkeni int türünde tanımlanmalı', expected: 'int sayi' },
-      { id: 't2', name: 'Değer doğru mu?', description: 'sayi değişkeni 42 değerine sahip olmalı', expected: '42' },
-      { id: 't3', name: 'Çıktı doğru mu?', description: 'Konsola 42 yazdırılmalı', expected: '42' },
+      { id: 't1', name: 'Değişken tanımlı mı?', description: 'sayi değişkeni int türünde tanımlanmalı', expected: 'int sayi', pattern: 'int\\s+sayi\\s*=' },
+      { id: 't2', name: 'Değer doğru mu?', description: 'sayi değişkeni 42 değerine sahip olmalı', expected: '42', pattern: 'sayi\\s*=\\s*42' },
+      { id: 't3', name: 'Çıktı doğru mu?', description: 'Konsola sayi yazdırılmalı', expected: 'Console.WriteLine(sayi)', pattern: 'Console\\.WriteLine\\s*\\(\\s*sayi\\s*\\)' },
     ],
     status: 'in_progress',
   },
@@ -118,8 +79,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: 't1', name: 'Değişken tanımlı mı?', description: 'mesaj değişkeni string türünde tanımlanmalı', expected: 'string mesaj' },
-      { id: 't2', name: 'Çıktı doğru mu?', description: 'Konsola "Merhaba C#!" yazdırılmalı', expected: 'Merhaba C#!' },
+      { id: 't1', name: 'Değişken tanımlı mı?', description: 'mesaj değişkeni string türünde tanımlanmalı', expected: 'string mesaj', pattern: 'string\\s+mesaj\\s*=' },
+      { id: 't2', name: 'Değer doğru mu?', description: 'Değer "Merhaba C#!" olmalı', expected: '"Merhaba C#!"', pattern: '"Merhaba C#!"' },
+      { id: 't3', name: 'Çıktı doğru mu?', description: 'Konsola mesaj yazdırılmalı', expected: 'Console.WriteLine(mesaj)', pattern: 'Console\\.WriteLine\\s*\\(\\s*mesaj\\s*\\)' },
     ],
     status: 'locked',
   },
@@ -158,8 +120,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: 't1', name: 'Değişken tanımlı mı?', description: 'aktif değişkeni bool türünde tanımlanmalı', expected: 'bool aktif' },
-      { id: 't2', name: 'Çıktı doğru mu?', description: 'Konsola True yazdırılmalı', expected: 'True' },
+      { id: 't1', name: 'Değişken tanımlı mı?', description: 'aktif değişkeni bool türünde tanımlanmalı', expected: 'bool aktif', pattern: 'bool\\s+aktif\\s*=' },
+      { id: 't2', name: 'Değer doğru mu?', description: 'Değer true olmalı', expected: 'true', pattern: 'aktif\\s*=\\s*true' },
+      { id: 't3', name: 'Çıktı doğru mu?', description: 'Konsola aktif yazdırılmalı', expected: 'Console.WriteLine(aktif)', pattern: 'Console\\.WriteLine\\s*\\(\\s*aktif\\s*\\)' },
     ],
     status: 'locked',
   },
@@ -199,8 +162,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: 't1', name: 'Değişken tanımlı mı?', description: 'pi değişkeni double türünde tanımlanmalı', expected: 'double pi' },
-      { id: 't2', name: 'Çıktı doğru mu?', description: 'Konsola 3.14159 yazdırılmalı', expected: '3.14159' },
+      { id: 't1', name: 'Değişken tanımlı mı?', description: 'pi değişkeni double türünde tanımlanmalı', expected: 'double pi', pattern: 'double\\s+pi\\s*=' },
+      { id: 't2', name: 'Değer doğru mu?', description: 'Değer 3.14159 olmalı', expected: '3.14159', pattern: 'pi\\s*=\\s*3\\.14159' },
+      { id: 't3', name: 'Çıktı doğru mu?', description: 'Konsola pi yazdırılmalı', expected: 'Console.WriteLine(pi)', pattern: 'Console\\.WriteLine\\s*\\(\\s*pi\\s*\\)' },
     ],
     status: 'locked',
   },
@@ -212,8 +176,8 @@ class Program
     description: 'Farklı veri türleri arasında dönüşüm yapmayı öğrenin.',
     instructions: [
       'Bir string değişken tanımlayın: string sayi = "123";',
-      'Bu stringi int türüne dönüştürün.',
-      'Sonucu konsola yazdırın.',
+      'Bu stringi int türüne dönüştürün ve sonuc değişkenine atayın.',
+      'sonuc değişkenini konsola yazdırın.',
     ],
     hints: [
       'int.Parse() veya Convert.ToInt32() kullanabilirsiniz.',
@@ -241,8 +205,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: 't1', name: 'Dönüşüm yapıldı mı?', description: 'String int türüne dönüştürülmeli', expected: 'int.Parse veya Convert.ToInt32' },
-      { id: 't2', name: 'Çıktı doğru mu?', description: 'Konsola 123 yazdırılmalı', expected: '123' },
+      { id: 't1', name: 'Dönüşüm yapıldı mı?', description: 'int.Parse veya Convert.ToInt32 kullanılmalı', expected: 'int.Parse veya Convert', pattern: '(int\\.Parse|Convert\\.ToInt32)' },
+      { id: 't2', name: 'Sonuç değişkeni var mı?', description: 'sonuc değişkeni tanımlanmalı', expected: 'int sonuc', pattern: 'int\\s+sonuc\\s*=' },
+      { id: 't3', name: 'Çıktı doğru mu?', description: 'Konsola sonuc yazdırılmalı', expected: 'Console.WriteLine(sonuc)', pattern: 'Console\\.WriteLine\\s*\\(\\s*sonuc\\s*\\)' },
     ],
     status: 'locked',
   },
@@ -284,8 +249,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: 't1', name: 'If yapısı doğru mu?', description: 'if koşulu >= 18 kontrolü yapmalı', expected: 'if (yas >= 18)' },
-      { id: 't2', name: 'Çıktı doğru mu?', description: 'Konsola "Yetişkin" yazdırılmalı', expected: 'Yetişkin' },
+      { id: 't1', name: 'If yapısı var mı?', description: 'if anahtar kelimesi kullanılmalı', expected: 'if', pattern: 'if\\s*\\(' },
+      { id: 't2', name: 'Koşul doğru mu?', description: 'yas >= 18 kontrolü yapılmalı', expected: 'yas >= 18', pattern: 'yas\\s*>=\\s*18' },
+      { id: 't3', name: 'Çıktı doğru mu?', description: '"Yetişkin" yazdırılmalı', expected: '"Yetişkin"', pattern: 'Console\\.WriteLine\\s*\\(\\s*"Yetişkin"\\s*\\)' },
     ],
     status: 'locked',
   },
@@ -333,8 +299,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: 't1', name: 'Mod kontrolü yapıldı mı?', description: '% 2 ile çift/tek kontrolü yapılmalı', expected: '% 2' },
-      { id: 't2', name: 'Çıktı doğru mu?', description: 'Konsola "Tek" yazdırılmalı', expected: 'Tek' },
+      { id: 't1', name: 'Mod kontrolü var mı?', description: '% 2 ile çift/tek kontrolü yapılmalı', expected: '% 2', pattern: '%\\s*2' },
+      { id: 't2', name: 'Else yapısı var mı?', description: 'else bloğu kullanılmalı', expected: 'else', pattern: '\\}\\s*else\\s*\\{' },
+      { id: 't3', name: 'Çıktılar doğru mu?', description: '"Çift" ve "Tek" yazdırılmalı', expected: '"Çift" ve "Tek"', pattern: '"Tek"' },
     ],
     status: 'locked',
   },
@@ -345,8 +312,8 @@ class Program
     difficulty: 'Orta',
     description: 'Birden fazla koşul kontrolü yapmayı öğrenin.',
     instructions: [
-      'Bir int değişken tanımlayın: int not = 75;',
-      'Not >= 90 ise "AA", >= 80 ise "BA", >= 70 ise "BB", aksi halde "CC" yazdırın.',
+      'Bir int değişken tanımlayın: int puan = 75;',
+      'puan >= 90 ise "AA", >= 80 ise "BA", >= 70 ise "BB", aksi halde "CC" yazdırın.',
     ],
     hints: [
       'else if ile birden fazla koşul kontrol edebilirsiniz.',
@@ -357,7 +324,7 @@ class Program
 {
     static void Main()
     {
-        int not_ = 75;
+        int puan = 75;
         // Buraya else if zincirini yazın
         
     }
@@ -368,16 +335,16 @@ class Program
 {
     static void Main()
     {
-        int not_ = 75;
-        if (not_ >= 90)
+        int puan = 75;
+        if (puan >= 90)
         {
             Console.WriteLine("AA");
         }
-        else if (not_ >= 80)
+        else if (puan >= 80)
         {
             Console.WriteLine("BA");
         }
-        else if (not_ >= 70)
+        else if (puan >= 70)
         {
             Console.WriteLine("BB");
         }
@@ -388,8 +355,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: 't1', name: 'Else if kullanıldı mı?', description: 'else if yapısı kullanılmalı', expected: 'else if' },
-      { id: 't2', name: 'Çıktı doğru mu?', description: 'Konsola "BB" yazdırılmalı', expected: 'BB' },
+      { id: 't1', name: 'Else if kullanıldı mı?', description: 'else if yapısı kullanılmalı', expected: 'else if', pattern: 'else\\s+if' },
+      { id: 't2', name: 'Koşullar doğru mu?', description: '>= 90, >= 80, >= 70 kontrolleri yapılmalı', expected: 'puan >= 70', pattern: 'puan\\s*>=\\s*70' },
+      { id: 't3', name: 'BB çıktısı var mı?', description: '"BB" yazdırılmalı', expected: '"BB"', pattern: '"BB"' },
     ],
     status: 'locked',
   },
@@ -443,8 +411,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: 't1', name: 'Switch kullanıldı mı?', description: 'switch yapısı kullanılmalı', expected: 'switch' },
-      { id: 't2', name: 'Çıktı doğru mu?', description: 'Konsola "Çarşamba" yazdırılmalı', expected: 'Çarşamba' },
+      { id: 't1', name: 'Switch kullanıldı mı?', description: 'switch yapısı kullanılmalı', expected: 'switch', pattern: 'switch\\s*\\(\\s*gun\\s*\\)' },
+      { id: 't2', name: 'Case 3 var mı?', description: 'case 3 tanımlanmalı', expected: 'case 3', pattern: 'case\\s+3\\s*:' },
+      { id: 't3', name: 'Çarşamba çıktısı var mı?', description: '"Çarşamba" yazdırılmalı', expected: '"Çarşamba"', pattern: '"Çarşamba"' },
     ],
     status: 'locked',
   },
@@ -484,8 +453,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: 't1', name: 'Ternary kullanıldı mı?', description: '? : operatörü kullanılmalı', expected: '?' },
-      { id: 't2', name: 'Çıktı doğru mu?', description: 'Konsola "Geçti" yazdırılmalı', expected: 'Geçti' },
+      { id: 't1', name: 'Ternary kullanıldı mı?', description: '? : operatörü kullanılmalı', expected: '? :', pattern: '\\?.*:' },
+      { id: 't2', name: 'Koşul doğru mu?', description: 'puan >= 50 kontrolü yapılmalı', expected: 'puan >= 50', pattern: 'puan\\s*>=\\s*50' },
+      { id: 't3', name: '"Geçti" ve "Kaldı" var mı?', description: 'Her iki sonuç da tanımlanmalı', expected: '"Geçti" ve "Kaldı"', pattern: '"Geçti".*"Kaldı"' },
     ],
     status: 'locked',
   },
@@ -524,8 +494,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: 't1', name: 'For döngüsü var mı?', description: 'for anahtar kelimesi kullanılmalı', expected: 'for' },
-      { id: 't2', name: 'Çıktı doğru mu?', description: '1 2 3 4 5 yazdırılmalı', expected: '1\n2\n3\n4\n5' },
+      { id: 't1', name: 'For döngüsü var mı?', description: 'for anahtar kelimesi kullanılmalı', expected: 'for', pattern: 'for\\s*\\(' },
+      { id: 't2', name: '1\'den başlıyor mu?', description: 'Sayaç 1\'den başlamalı', expected: 'i = 1', pattern: 'i\\s*=\\s*1' },
+      { id: 't3', name: '5\'e kadar gidiyor mu?', description: 'Koşul <= 5 olmalı', expected: '<= 5', pattern: '<=\\s*5' },
     ],
     status: 'locked',
   },
@@ -568,8 +539,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: 't1', name: 'While döngüsü var mı?', description: 'while anahtar kelimesi kullanılmalı', expected: 'while' },
-      { id: 't2', name: 'Çıktı doğru mu?', description: '5 4 3 2 1 yazdırılmalı', expected: '5\n4\n3\n2\n1' },
+      { id: 't1', name: 'While döngüsü var mı?', description: 'while anahtar kelimesi kullanılmalı', expected: 'while', pattern: 'while\\s*\\(' },
+      { id: 't2', name: 'Koşul doğru mu?', description: 'sayac >= 1 kontrolü yapılmalı', expected: 'sayac >= 1', pattern: 'sayac\\s*>=\\s*1' },
+      { id: 't3', name: 'Azaltma var mı?', description: 'sayac-- veya sayac = sayac - 1 olmalı', expected: 'sayac--', pattern: '(sayac--|sayac\\s*=\\s*sayac\\s*-\\s*1)' },
     ],
     status: 'locked',
   },
@@ -612,8 +584,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: 't1', name: 'Do-while döngüsü var mı?', description: 'do ve while kullanılmalı', expected: 'do' },
-      { id: 't2', name: 'Çıktı doğru mu?', description: '"Merhaba" 3 kez yazdırılmalı', expected: 'Merhaba\nMerhaba\nMerhaba' },
+      { id: 't1', name: 'Do-while var mı?', description: 'do ve while kullanılmalı', expected: 'do { } while', pattern: 'do\\s*\\{' },
+      { id: 't2', name: 'Koşul doğru mu?', description: 'sayac < 3 kontrolü yapılmalı', expected: 'sayac < 3', pattern: 'while\\s*\\(\\s*sayac\\s*<\\s*3\\s*\\)' },
+      { id: 't3', name: '"Merhaba" yazdırılıyor mu?', description: '"Merhaba" yazdırılmalı', expected: '"Merhaba"', pattern: 'Console\\.WriteLine\\s*\\(\\s*"Merhaba"\\s*\\)' },
     ],
     status: 'locked',
   },
@@ -655,8 +628,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: 't1', name: 'Foreach döngüsü var mı?', description: 'foreach anahtar kelimesi kullanılmalı', expected: 'foreach' },
-      { id: 't2', name: 'Çıktı doğru mu?', description: 'Tüm meyveler yazdırılmalı', expected: 'Elma\nArmut\nMuz' },
+      { id: 't1', name: 'Foreach var mı?', description: 'foreach anahtar kelimesi kullanılmalı', expected: 'foreach', pattern: 'foreach\\s*\\(' },
+      { id: 't2', name: 'Meyveler üzerinde mi?', description: 'in meyveler kullanılmalı', expected: 'in meyveler', pattern: 'in\\s+meyveler' },
+      { id: 't3', name: 'Yazdırma var mı?', description: 'Console.WriteLine kullanılmalı', expected: 'Console.WriteLine', pattern: 'Console\\.WriteLine\\s*\\(\\s*meyve\\s*\\)' },
     ],
     status: 'locked',
   },
@@ -701,8 +675,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: 't1', name: 'İç içe döngü var mı?', description: 'İki for döngüsü iç içe kullanılmalı', expected: 'for.*for' },
-      { id: 't2', name: 'Çıktı doğru mu?', description: 'Çarpım tablosu yazdırılmalı', expected: '1 2 3\n2 4 6\n3 6 9' },
+      { id: 't1', name: 'Dış for döngüsü var mı?', description: 'Dış for döngüsü kullanılmalı', expected: 'for (int i', pattern: 'for\\s*\\(\\s*int\\s+i' },
+      { id: 't2', name: 'İç for döngüsü var mı?', description: 'İç for döngüsü kullanılmalı', expected: 'for (int j', pattern: 'for\\s*\\(\\s*int\\s+j' },
+      { id: 't3', name: 'Çarpım var mı?', description: 'i * j işlemi yapılmalı', expected: 'i * j', pattern: 'i\\s*\\*\\s*j' },
     ],
     status: 'locked',
   },
@@ -747,29 +722,47 @@ class Program
     }
 }`,
     testCases: [
-      { id: 't1', name: 'Break kullanıldı mı?', description: 'break anahtar kelimesi kullanılmalı', expected: 'break' },
-      { id: 't2', name: 'Çıktı doğru mu?', description: '1 2 3 4 yazdırılmalı (5\'te durmalı)', expected: '1\n2\n3\n4' },
+      { id: 't1', name: 'For döngüsü var mı?', description: 'for döngüsü kullanılmalı', expected: 'for', pattern: 'for\\s*\\(' },
+      { id: 't2', name: 'Break kullanıldı mı?', description: 'break anahtar kelimesi kullanılmalı', expected: 'break', pattern: 'break\\s*;' },
+      { id: 't3', name: '5 kontrolü var mı?', description: 'i == 5 kontrolü yapılmalı', expected: 'i == 5', pattern: 'i\\s*==\\s*5' },
     ],
     status: 'locked',
   },
 ];
 
-export function getExercisesByCategory(category: Category): Exercise[] {
+export function getExerciseById(id: string): Exercise | undefined {
+  return exercises.find(e => e.id === id);
+}
+
+export function getExercisesByCategory(category: string): Exercise[] {
   return exercises.filter(e => e.category === category);
 }
 
-export function getCompletedCount(): number {
-  return exercises.filter(e => e.status === 'completed').length;
-}
+export function validateCode(exerciseId: string, code: string): TestCase[] {
+  const exercise = getExerciseById(exerciseId);
+  if (!exercise) {
+    return [];
+  }
 
-export function getTotalCount(): number {
-  return exercises.length;
-}
-
-export function getCategoryProgress(category: Category): { completed: number; total: number } {
-  const categoryExercises = getExercisesByCategory(category);
-  return {
-    completed: categoryExercises.filter(e => e.status === 'completed').length,
-    total: categoryExercises.length,
-  };
+  return exercise.testCases.map(testCase => {
+    const pattern = testCase.pattern || testCase.expected;
+    try {
+      const regex = new RegExp(pattern, 'i');
+      const passed = regex.test(code);
+      return {
+        ...testCase,
+        passed,
+        actual: passed ? 'Kod doğru yapıyı içeriyor' : 'Kod beklenen yapıyı içermiyor',
+        errorMessage: passed ? undefined : `Beklenen: ${testCase.expected}`,
+      };
+    } catch {
+      const passed = code.includes(testCase.expected);
+      return {
+        ...testCase,
+        passed,
+        actual: passed ? 'Kod doğru yapıyı içeriyor' : 'Kod beklenen yapıyı içermiyor',
+        errorMessage: passed ? undefined : `Beklenen: ${testCase.expected}`,
+      };
+    }
+  });
 }

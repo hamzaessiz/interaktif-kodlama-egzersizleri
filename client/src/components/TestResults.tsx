@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Check, X, Clock, FlaskConical } from 'lucide-react';
-import type { TestCase } from '@/lib/exercises';
+import type { TestCase } from '@shared/schema';
 
 interface TestResultsProps {
   testCases: TestCase[];
@@ -61,7 +61,7 @@ function TestCaseItem({ testCase, hasRun }: { testCase: TestCase; hasRun: boolea
           </div>
           {testCase.actual && (
             <div className="p-2 bg-background rounded border border-border">
-              <p className="text-xs text-muted-foreground mb-1">Gerçek:</p>
+              <p className="text-xs text-muted-foreground mb-1">Sonuç:</p>
               <code className="text-xs font-mono text-destructive">{testCase.actual}</code>
             </div>
           )}

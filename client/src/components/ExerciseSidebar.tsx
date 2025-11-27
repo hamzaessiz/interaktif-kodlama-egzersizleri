@@ -14,8 +14,8 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { ChevronDown, Check, Circle, Lock, Variable, GitBranch, Repeat } from 'lucide-react';
-import type { Exercise, Category } from '@/lib/exercises';
-import { categoryNames, getCategoryProgress } from '@/lib/exercises';
+import type { Exercise, Category } from '@shared/schema';
+import { categoryNames } from '@shared/schema';
 
 interface ExerciseSidebarProps {
   exercises: Exercise[];
@@ -69,6 +69,14 @@ export default function ExerciseSidebar({ exercises, currentExerciseId, onSelect
   const exercisesByCategory = (category: Category) => 
     exercises.filter(e => e.category === category);
 
+  const getCategoryProgress = (category: Category) => {
+    const categoryExercises = exercisesByCategory(category);
+    return {
+      completed: categoryExercises.filter(e => e.status === 'completed').length,
+      total: categoryExercises.length,
+    };
+  };
+
   return (
     <Sidebar>
       <SidebarHeader className="border-b border-sidebar-border p-4">
@@ -87,7 +95,7 @@ export default function ExerciseSidebar({ exercises, currentExerciseId, onSelect
         {categories.map((category) => {
           const Icon = categoryIcons[category];
           const progress = getCategoryProgress(category);
-          const progressPercent = (progress.completed / progress.total) * 100;
+          const progressPercent = progress.total > 0 ? (progress.completed / progress.total) * 100 : 0;
 
           return (
             <Collapsible

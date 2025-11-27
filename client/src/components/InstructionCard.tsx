@@ -4,7 +4,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Lightbulb, ChevronDown, BookOpen } from 'lucide-react';
-import type { Exercise } from '@/lib/exercises';
+import type { Exercise } from '@shared/schema';
 
 interface InstructionCardProps {
   exercise: Exercise;
