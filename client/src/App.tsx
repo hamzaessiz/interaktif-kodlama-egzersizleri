@@ -15,7 +15,6 @@ import TestResults from '@/components/TestResults';
 import SuccessModal from '@/components/SuccessModal';
 import Dashboard from '@/components/Dashboard';
 import LoginPage from '@/pages/LoginPage';
-import AdminDashboard from '@/pages/AdminDashboard';
 import AdminPanel from '@/pages/AdminPanel';
 
 import { fetchExercises, runTests, fetchProgress, saveCode, type ProgressData } from '@/lib/api';
@@ -67,7 +66,6 @@ function LearningPlatform() {
   const [testResults, setTestResults] = useState<TestCase[]>([]);
   const [showSuccess, setShowSuccess] = useState(false);
   const [showDashboard, setShowDashboard] = useState(false);
-  const [showAdminDashboard, setShowAdminDashboard] = useState(false);
   const [editorFullScreen, setEditorFullScreen] = useState(false);
   const [fullScreenShowInstructions, setFullScreenShowInstructions] = useState(false);
   const [fullScreenShowTests, setFullScreenShowTests] = useState(false);
@@ -338,15 +336,12 @@ function LearningPlatform() {
             isDarkMode={isDarkMode}
             onToggleDarkMode={() => setIsDarkMode(!isDarkMode)}
             onShowDashboard={() => setShowDashboard(true)}
-            onShowAdmin={isAdmin && !isMasterAdmin ? () => setShowAdminDashboard(true) : undefined}
             progressData={progressData}
             username={username}
             onLogout={handleLogout}
           />
 
-          {showAdminDashboard ? (
-            <AdminPanel />
-          ) : editorFullScreen ? (
+          {editorFullScreen ? (
             <main className="flex-1 overflow-hidden flex gap-3 h-full">
               {/* Editor - Full size or with right panel */}
               <div className="flex-1 h-full flex flex-col min-w-0">
