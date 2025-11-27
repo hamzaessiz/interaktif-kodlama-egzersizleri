@@ -32,7 +32,6 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
   const [selectedSuggestionIndex, setSelectedSuggestionIndex] = useState(-1);
   const [suggestionPosition, setSuggestionPosition] = useState({ top: 0, left: 0 });
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const editorContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setLineCount(code.split('\n').length);
@@ -46,7 +45,6 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
     const pos = textarea.selectionStart;
     let start = pos;
     
-    // Include letters, numbers, underscore, and dot for namespace/method calls
     while (start > 0 && /[a-zA-Z0-9_.]/.test(text[start - 1])) {
       start--;
     }
@@ -60,13 +58,10 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
     return csharpSuggestions
       .filter(s => s.toLowerCase().startsWith(lower))
       .sort((a, b) => {
-        // Exact match first
         if (a.toLowerCase() === lower) return -1;
         if (b.toLowerCase() === lower) return 1;
-        // Full matches (e.g., "Console.WriteLine") before partial
         if (a.includes('.') && !b.includes('.')) return -1;
         if (!a.includes('.') && b.includes('.')) return 1;
-        // Then by length
         return a.length - b.length;
       })
       .slice(0, 12);
@@ -74,34 +69,25 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
 
   const calculateSuggestionPosition = useCallback(() => {
     const textarea = textareaRef.current;
-    const container = editorContainerRef.current;
-    
-    if (!textarea || !container) return { top: 0, left: 0 };
+    if (!textarea) return { top: 0, left: 0 };
 
+    // Get cursor position in text
     const pos = textarea.selectionStart;
     const text = textarea.value.substring(0, pos);
     const lines = text.split('\n');
     const currentLineNum = lines.length - 1;
     const charPosInLine = lines[lines.length - 1].length;
 
-    // Get textarea's position in viewport
-    const textareaRect = textarea.getBoundingClientRect();
-    const containerRect = container.getBoundingClientRect();
-    
-    // Calculate line height (exact)
+    // Get textarea position and dimensions
+    const rect = textarea.getBoundingClientRect();
     const lineHeight = parseInt(window.getComputedStyle(textarea).lineHeight) || 20;
-    
-    // Estimate character width for monospace font
-    const charWidth = fontSize * 0.55; // Better estimate for monospace
-    
-    // Position relative to container
-    const topOffset = currentLineNum * lineHeight + lineHeight + 8; // Below the line
-    const leftOffset = Math.max(40, charPosInLine * charWidth + 20); // Relative to left of editor area
+    const charWidth = fontSize * 0.55;
 
-    return {
-      top: topOffset,
-      left: leftOffset,
-    };
+    // Calculate position in viewport
+    const top = rect.top + (currentLineNum * lineHeight) + lineHeight + 8;
+    const left = rect.left + 20 + (charPosInLine * charWidth);
+
+    return { top: Math.round(top), left: Math.round(left) };
   }, [fontSize]);
 
   const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -159,7 +145,6 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
     const pos = textarea.selectionStart;
     let start = pos;
     
-    // Find word start (including dots)
     while (start > 0 && /[a-zA-Z0-9_.]/.test(text[start - 1])) {
       start--;
     }
@@ -186,7 +171,6 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
     const pos = textarea.selectionStart;
     let start = pos;
     
-    // Include dots for method calls
     while (start > 0 && /[a-zA-Z0-9_.]/.test(text[start - 1])) {
       start--;
     }
@@ -242,7 +226,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
       </div>
 
       {/* Editor Container */}
-      <div className="flex-1 flex overflow-hidden" ref={editorContainerRef}>
+      <div className="flex-1 flex overflow-hidden">
         {/* Line Numbers */}
         <div className="flex-shrink-0 select-none bg-sidebar/30 border-r border-card-border text-muted-foreground text-right text-xs sm:text-sm p-2 sm:p-3 font-mono overflow-hidden"
           style={{ fontSize: `${fontSize}px`, lineHeight: '1.5', width: 'auto', minWidth: '2.5rem' }}>
@@ -251,8 +235,8 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
           ))}
         </div>
 
-        {/* Code Area with Autocomplete */}
-        <div className="flex-1 overflow-hidden relative">
+        {/* Code Area */}
+        <div className="flex-1 overflow-hidden">
           <textarea
             ref={textareaRef}
             value={code}
@@ -263,38 +247,38 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
             spellCheck={false}
             data-testid="input-code-editor"
           />
-
-          {/* Autocomplete Dropdown - positioned relative to editor container */}
-          {suggestions.length > 0 && (
-            <div
-              className="absolute bg-card border border-primary rounded-md shadow-lg z-50"
-              style={{
-                top: `${suggestionPosition.top}px`,
-                left: `${suggestionPosition.left}px`,
-                minWidth: '150px',
-                maxWidth: '300px',
-                maxHeight: '240px',
-                overflowY: 'auto',
-              }}
-            >
-              {suggestions.map((suggestion, index) => (
-                <button
-                  key={suggestion}
-                  onClick={() => insertSuggestion(suggestion)}
-                  className={`w-full px-3 py-2 text-left text-sm font-mono whitespace-nowrap transition-colors block ${
-                    index === selectedSuggestionIndex
-                      ? 'bg-primary text-primary-foreground'
-                      : 'text-foreground hover:bg-sidebar/50'
-                  }`}
-                  data-testid={`suggestion-${suggestion}`}
-                >
-                  {suggestion}
-                </button>
-              ))}
-            </div>
-          )}
         </div>
       </div>
+
+      {/* Autocomplete Dropdown - Using fixed positioning to avoid container overflow */}
+      {suggestions.length > 0 && (
+        <div
+          className="fixed bg-card border border-primary rounded-md shadow-lg z-50"
+          style={{
+            top: `${suggestionPosition.top}px`,
+            left: `${suggestionPosition.left}px`,
+            minWidth: '150px',
+            maxWidth: '300px',
+            maxHeight: '240px',
+            overflowY: 'auto',
+          }}
+        >
+          {suggestions.map((suggestion, index) => (
+            <button
+              key={suggestion}
+              onClick={() => insertSuggestion(suggestion)}
+              className={`w-full px-3 py-2 text-left text-sm font-mono whitespace-nowrap transition-colors block ${
+                index === selectedSuggestionIndex
+                  ? 'bg-primary text-primary-foreground'
+                  : 'text-foreground hover:bg-sidebar/50'
+              }`}
+              data-testid={`suggestion-${suggestion}`}
+            >
+              {suggestion}
+            </button>
+          ))}
+        </div>
+      )}
 
       {/* Footer */}
       <div className="px-2 sm:px-3 py-1 border-t border-card-border bg-sidebar/30 text-xs text-muted-foreground overflow-x-auto">
