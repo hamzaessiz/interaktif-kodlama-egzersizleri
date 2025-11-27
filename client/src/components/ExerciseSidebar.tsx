@@ -15,7 +15,7 @@ import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import { Button } from '@/components/ui/button';
-import { ChevronDown, Check, Circle, Lock, Variable, GitBranch, Repeat, LogOut, User } from 'lucide-react';
+import { ChevronDown, Check, Circle, Lock, Variable, GitBranch, Repeat, LogOut, User, Plus, Code2 } from 'lucide-react';
 import type { Exercise, Category } from '@shared/schema';
 import { categoryNames } from '@shared/schema';
 
@@ -31,6 +31,9 @@ const categoryIcons: Record<Category, typeof Variable> = {
   variables: Variable,
   conditionals: GitBranch,
   loops: Repeat,
+  operators: Plus,
+  functions: Code2,
+  classes: User,
 };
 
 function StatusIcon({ status }: { status: Exercise['status'] }) {
@@ -62,9 +65,12 @@ export default function ExerciseSidebar({ exercises, currentExerciseId, onSelect
     variables: true,
     conditionals: true,
     loops: true,
+    operators: false,
+    functions: false,
+    classes: false,
   });
 
-  const categories: Category[] = ['variables', 'conditionals', 'loops'];
+  const categories: Category[] = ['variables', 'conditionals', 'loops', 'operators', 'functions', 'classes'];
 
   const toggleCategory = (category: Category) => {
     setOpenCategories(prev => ({ ...prev, [category]: !prev[category] }));

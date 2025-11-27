@@ -728,6 +728,747 @@ class Program
     ],
     status: 'locked',
   },
+  {
+    id: 'op-1',
+    title: 'Aritmetik Operatörler',
+    category: 'operators',
+    difficulty: 'Kolay',
+    description: 'Temel matematik işlemleri için operatörleri öğrenin.',
+    instructions: [
+      'İki int değişken tanımlayın: a = 10, b = 3',
+      'Toplama, çıkarma, çarpma, bölme ve mod işlemlerini yapın.',
+      'Sonuçları konsola yazdırın.',
+    ],
+    hints: [
+      '+ toplama, - çıkarma, * çarpma, / bölme, % mod',
+    ],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int a = 10;
+        int b = 3;
+        // Buraya işlemleri yazın
+        
+    }
+}`,
+    solution: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int a = 10;
+        int b = 3;
+        Console.WriteLine(a + b);
+        Console.WriteLine(a - b);
+        Console.WriteLine(a * b);
+        Console.WriteLine(a / b);
+        Console.WriteLine(a % b);
+    }
+}`,
+    testCases: [
+      { id: 't1', name: 'Toplama var mı?', description: 'a + b işlemi yapılmalı', expected: '+', pattern: 'a\\s*\\+\\s*b' },
+      { id: 't2', name: 'Bölme var mı?', description: 'a / b işlemi yapılmalı', expected: '/', pattern: 'a\\s*/\\s*b' },
+      { id: 't3', name: 'Mod var mı?', description: 'a % b işlemi yapılmalı', expected: '%', pattern: 'a\\s*%\\s*b' },
+    ],
+    status: 'locked',
+  },
+  {
+    id: 'op-2',
+    title: 'Karşılaştırma Operatörleri',
+    category: 'operators',
+    difficulty: 'Kolay',
+    description: 'Sayıları karşılaştırma operatörlerini öğrenin.',
+    instructions: [
+      'İki int değişken: a = 5, b = 8',
+      'Karşılaştırma işlemlerini yapın (==, !=, <, >, <=, >=).',
+      'Sonuçları bool olarak yazdırın.',
+    ],
+    hints: [
+      '== eşit, != eşit değil, < küçük, > büyük, <= küçük eşit, >= büyük eşit',
+    ],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int a = 5;
+        int b = 8;
+        // Buraya karşılaştırmaları yazın
+        
+    }
+}`,
+    solution: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int a = 5;
+        int b = 8;
+        Console.WriteLine(a == b);
+        Console.WriteLine(a != b);
+        Console.WriteLine(a < b);
+        Console.WriteLine(a > b);
+        Console.WriteLine(a <= b);
+        Console.WriteLine(a >= b);
+    }
+}`,
+    testCases: [
+      { id: 't1', name: 'Eşit kontrolü var mı?', description: '== operatörü kullanılmalı', expected: '==', pattern: '==\\s*' },
+      { id: 't2', name: 'Küçük kontrolü var mı?', description: '< operatörü kullanılmalı', expected: '<', pattern: '<\\s*b' },
+      { id: 't3', name: 'Console.WriteLine var mı?', description: 'Sonuçlar yazdırılmalı', expected: 'Console.WriteLine', pattern: 'Console\\.WriteLine' },
+    ],
+    status: 'locked',
+  },
+  {
+    id: 'op-3',
+    title: 'Mantıksal Operatörler',
+    category: 'operators',
+    difficulty: 'Orta',
+    description: 'Bool değerleri birleştiren mantıksal operatörleri öğrenin.',
+    instructions: [
+      'Üç bool değişken tanımlayın: a = true, b = false, c = true',
+      'AND (&&), OR (||), NOT (!) operatörlerini kullanın.',
+      'Sonuçları yazdırın.',
+    ],
+    hints: [
+      '&& ve, || veya, ! değil',
+    ],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        bool a = true;
+        bool b = false;
+        bool c = true;
+        // Buraya mantıksal işlemleri yazın
+        
+    }
+}`,
+    solution: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        bool a = true;
+        bool b = false;
+        bool c = true;
+        Console.WriteLine(a && b);
+        Console.WriteLine(a || b);
+        Console.WriteLine(!a);
+        Console.WriteLine(a && c);
+    }
+}`,
+    testCases: [
+      { id: 't1', name: 'AND operatörü var mı?', description: '&& operatörü kullanılmalı', expected: '&&', pattern: '&&' },
+      { id: 't2', name: 'OR operatörü var mı?', description: '|| operatörü kullanılmalı', expected: '||', pattern: '\\|\\|' },
+      { id: 't3', name: 'NOT operatörü var mı?', description: '! operatörü kullanılmalı', expected: '!', pattern: '!' },
+    ],
+    status: 'locked',
+  },
+  {
+    id: 'op-4',
+    title: 'Atama Operatörleri',
+    category: 'operators',
+    difficulty: 'Orta',
+    description: 'Atama operatörlerinin kısayollarını öğrenin.',
+    instructions: [
+      'Bir int değişken: x = 10',
+      'Atama kısayollarını kullanın: +=, -=, *=, /=, %=',
+      'Her işlemden sonra sonucu yazdırın.',
+    ],
+    hints: [
+      'x += 5 aynı x = x + 5 ile',
+      'x -= 2 aynı x = x - 2 ile',
+    ],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int x = 10;
+        // Buraya atama operatörlerini yazın
+        
+    }
+}`,
+    solution: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int x = 10;
+        x += 5;
+        Console.WriteLine(x);
+        x -= 2;
+        Console.WriteLine(x);
+        x *= 2;
+        Console.WriteLine(x);
+        x /= 4;
+        Console.WriteLine(x);
+    }
+}`,
+    testCases: [
+      { id: 't1', name: '+= var mı?', description: '+= operatörü kullanılmalı', expected: '+=', pattern: '\\+=' },
+      { id: 't2', name: '-= var mı?', description: '-= operatörü kullanılmalı', expected: '-=', pattern: '-=' },
+      { id: 't3', name: '*= var mı?', description: '*= operatörü kullanılmalı', expected: '*=', pattern: '\\*=' },
+    ],
+    status: 'locked',
+  },
+  {
+    id: 'op-5',
+    title: 'Increment ve Decrement',
+    category: 'operators',
+    difficulty: 'Orta',
+    description: '++, -- operatörlerini öğrenin.',
+    instructions: [
+      'int x = 5 tanımlayın',
+      'x++ ve x-- kullanarak değerleri gösterin.',
+      'Pre ve post increment farkını öğrenin.',
+    ],
+    hints: [
+      'x++ veya ++x sayıyı 1 arttırır.',
+      'x-- veya --x sayıyı 1 azaltır.',
+    ],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int x = 5;
+        // Buraya increment/decrement yazın
+        
+    }
+}`,
+    solution: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int x = 5;
+        Console.WriteLine(x++);
+        Console.WriteLine(x);
+        Console.WriteLine(++x);
+        Console.WriteLine(x--);
+        Console.WriteLine(x);
+    }
+}`,
+    testCases: [
+      { id: 't1', name: 'x++ var mı?', description: 'x++ kullanılmalı', expected: 'x++', pattern: 'x\\+\\+' },
+      { id: 't2', name: '++x var mı?', description: '++x kullanılmalı', expected: '++x', pattern: '\\+\\+x' },
+      { id: 't3', name: 'x-- var mı?', description: 'x-- kullanılmalı', expected: 'x--', pattern: 'x--' },
+    ],
+    status: 'locked',
+  },
+  {
+    id: 'func-1',
+    title: 'İlk Fonksiyon',
+    category: 'functions',
+    difficulty: 'Kolay',
+    description: 'Basit bir fonksiyon yazıp çağırmayı öğrenin.',
+    instructions: [
+      'Merhaba isminde bir fonksiyon oluşturun.',
+      'Bu fonksiyon "Merhaba Dünya!" yazdırsın.',
+      'Main metod içinde bu fonksiyonu çağırın.',
+    ],
+    hints: [
+      'static void FonksiyonAdi() { } şeklinde yazılır.',
+    ],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        // Buraya fonksiyon çağrısını yazın
+        
+    }
+}`,
+    solution: `using System;
+
+class Program
+{
+    static void Merhaba()
+    {
+        Console.WriteLine("Merhaba Dünya!");
+    }
+    
+    static void Main()
+    {
+        Merhaba();
+    }
+}`,
+    testCases: [
+      { id: 't1', name: 'Fonksiyon tanımlı mı?', description: 'Merhaba metodu tanımlanmalı', expected: 'static void Merhaba', pattern: 'static\\s+void\\s+Merhaba\\s*\\(' },
+      { id: 't2', name: 'Console.WriteLine var mı?', description: 'Merhaba Dünya! yazdırılmalı', expected: '"Merhaba Dünya!"', pattern: '"Merhaba Dünya!"' },
+      { id: 't3', name: 'Fonksiyon çağrılıyor mu?', description: 'Merhaba() çağrısı yapılmalı', expected: 'Merhaba()', pattern: 'Merhaba\\s*\\(\\s*\\)' },
+    ],
+    status: 'locked',
+  },
+  {
+    id: 'func-2',
+    title: 'Parametreli Fonksiyon',
+    category: 'functions',
+    difficulty: 'Kolay',
+    description: 'Parametreli fonksiyon yazmayı öğrenin.',
+    instructions: [
+      'Selamla isminde fonksiyon oluşturun.',
+      'Bu fonksiyon bir string parametresi alıp yazdırsın.',
+      'Main içinde bu fonksiyonu "Ali" adı ile çağırın.',
+    ],
+    hints: [
+      'static void FonksiyonAdi(string parametre) { }',
+    ],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        // Buraya fonksiyon çağrısını yazın
+        
+    }
+}`,
+    solution: `using System;
+
+class Program
+{
+    static void Selamla(string ad)
+    {
+        Console.WriteLine("Merhaba " + ad);
+    }
+    
+    static void Main()
+    {
+        Selamla("Ali");
+    }
+}`,
+    testCases: [
+      { id: 't1', name: 'Fonksiyon tanımlı mı?', description: 'Selamla metodu tanımlanmalı', expected: 'static void Selamla', pattern: 'static\\s+void\\s+Selamla\\s*\\(' },
+      { id: 't2', name: 'String parametresi var mı?', description: 'string ad parametresi olmalı', expected: 'string ad', pattern: 'string\\s+ad' },
+      { id: 't3', name: 'Fonksiyon "Ali" ile çağrılıyor mu?', description: 'Selamla("Ali") yapılmalı', expected: 'Selamla("Ali")', pattern: 'Selamla\\s*\\(\\s*"Ali"\\s*\\)' },
+    ],
+    status: 'locked',
+  },
+  {
+    id: 'func-3',
+    title: 'Return ile Değer Döndürme',
+    category: 'functions',
+    difficulty: 'Orta',
+    description: 'Fonksiyondan değer döndürmeyi öğrenin.',
+    instructions: [
+      'Topla isminde int parametre alan fonksiyon oluşturun.',
+      'a + b toplamını return edin.',
+      'Main içinde sonucu yazdırın.',
+    ],
+    hints: [
+      'static int Topla(int a, int b) { return a + b; }',
+    ],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        // Buraya fonksiyon çağrısı ve sonuç yazdırma yazın
+        
+    }
+}`,
+    solution: `using System;
+
+class Program
+{
+    static int Topla(int a, int b)
+    {
+        return a + b;
+    }
+    
+    static void Main()
+    {
+        int sonuc = Topla(5, 3);
+        Console.WriteLine(sonuc);
+    }
+}`,
+    testCases: [
+      { id: 't1', name: 'İnt fonksiyon tanımlı mı?', description: 'static int Topla tanımlanmalı', expected: 'static int Topla', pattern: 'static\\s+int\\s+Topla\\s*\\(' },
+      { id: 't2', name: 'Return var mı?', description: 'return a + b olmalı', expected: 'return a + b', pattern: 'return\\s+a\\s*\\+\\s*b' },
+      { id: 't3', name: 'Sonuç yazdırılıyor mu?', description: 'Console.WriteLine(sonuc) olmalı', expected: 'Console.WriteLine(sonuc)', pattern: 'Console\\.WriteLine\\s*\\(\\s*sonuc\\s*\\)' },
+    ],
+    status: 'locked',
+  },
+  {
+    id: 'func-4',
+    title: 'Çoklu Parametreler',
+    category: 'functions',
+    difficulty: 'Orta',
+    description: 'Birden fazla parametreli fonksiyon yapmayı öğrenin.',
+    instructions: [
+      'Alanı Hesapla isminde fonksiyon (width, height).',
+      'width * height çarpımını return edin.',
+      'Main içinde 5x10 alan hesaplayıp yazdırın.',
+    ],
+    hints: [
+      'Birden fazla parametreler virgül ile ayrılır.',
+    ],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        // Buraya fonksiyon çağrısını yazın
+        
+    }
+}`,
+    solution: `using System;
+
+class Program
+{
+    static int AlanıHesapla(int width, int height)
+    {
+        return width * height;
+    }
+    
+    static void Main()
+    {
+        int alan = AlanıHesapla(5, 10);
+        Console.WriteLine(alan);
+    }
+}`,
+    testCases: [
+      { id: 't1', name: 'Fonksiyon tanımlı mı?', description: 'AlanıHesapla fonksiyonu olmalı', expected: 'AlanıHesapla', pattern: 'AlanıHesapla\\s*\\(\\s*int' },
+      { id: 't2', name: 'Çarpma var mı?', description: 'width * height olmalı', expected: '*', pattern: 'width\\s*\\*\\s*height' },
+      { id: 't3', name: 'Çağrı doğru mu?', description: 'AlanıHesapla(5, 10) olmalı', expected: '5, 10', pattern: '5\\s*,\\s*10' },
+    ],
+    status: 'locked',
+  },
+  {
+    id: 'func-5',
+    title: 'Overloading Başlangıcı',
+    category: 'functions',
+    difficulty: 'Zor',
+    description: 'Aynı isimde farklı parametreli fonksiyonları öğrenin.',
+    instructions: [
+      'Topla isminde iki fonksiyon oluşturun.',
+      'Biri int, diğeri double parametresi alacak.',
+      'Her ikisini de çağırıp sonuç yazdırın.',
+    ],
+    hints: [
+      'Aynı isim, farklı parametreler = overloading',
+    ],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        // Buraya fonksiyon çağrılarını yazın
+        
+    }
+}`,
+    solution: `using System;
+
+class Program
+{
+    static int Topla(int a, int b)
+    {
+        return a + b;
+    }
+    
+    static double Topla(double a, double b)
+    {
+        return a + b;
+    }
+    
+    static void Main()
+    {
+        Console.WriteLine(Topla(5, 3));
+        Console.WriteLine(Topla(5.5, 3.2));
+    }
+}`,
+    testCases: [
+      { id: 't1', name: 'Int Topla var mı?', description: 'int versiyonu tanımlanmalı', expected: 'static int Topla(int', pattern: 'static\\s+int\\s+Topla\\s*\\(\\s*int' },
+      { id: 't2', name: 'Double Topla var mı?', description: 'double versiyonu tanımlanmalı', expected: 'static double Topla(double', pattern: 'static\\s+double\\s+Topla\\s*\\(\\s*double' },
+      { id: 't3', name: 'Her ikisi çağrılıyor mu?', description: 'Her iki fonksiyon çağrılmalı', expected: 'Topla', pattern: 'Topla\\s*\\(.*Topla\\s*\\(' },
+    ],
+    status: 'locked',
+  },
+  {
+    id: 'class-1',
+    title: 'İlk Sınıf Oluşturma',
+    category: 'classes',
+    difficulty: 'Kolay',
+    description: 'Basit bir sınıf oluşturmayı öğrenin.',
+    instructions: [
+      'Kisi isminde bir sınıf oluşturun.',
+      'public string Ad özelliği olsun.',
+      'Main içinde Kisi nesnesi oluşturup ad atayın.',
+    ],
+    hints: [
+      'class KisiAdi { public string Ad; }',
+    ],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        // Buraya sınıf tanımı yapın
+        
+    }
+}`,
+    solution: `using System;
+
+class Kisi
+{
+    public string Ad;
+}
+
+class Program
+{
+    static void Main()
+    {
+        Kisi kisi = new Kisi();
+        kisi.Ad = "Ali";
+        Console.WriteLine(kisi.Ad);
+    }
+}`,
+    testCases: [
+      { id: 't1', name: 'Kisi sınıfı var mı?', description: 'class Kisi tanımlanmalı', expected: 'class Kisi', pattern: 'class\\s+Kisi\\s*\\{' },
+      { id: 't2', name: 'Ad özelliği var mı?', description: 'public string Ad olmalı', expected: 'public string Ad', pattern: 'public\\s+string\\s+Ad' },
+      { id: 't3', name: 'Nesne oluşturulmuş mu?', description: 'new Kisi() yapılmalı', expected: 'new Kisi()', pattern: 'new\\s+Kisi\\s*\\(\\s*\\)' },
+    ],
+    status: 'locked',
+  },
+  {
+    id: 'class-2',
+    title: 'Yapıcı Metod (Constructor)',
+    category: 'classes',
+    difficulty: 'Orta',
+    description: 'Yapıcı metodu öğrenin.',
+    instructions: [
+      'Araba isminde sınıf oluşturun.',
+      'Marka ve Model yapıcı parametresi alacak.',
+      'Main içinde Araba nesnesi oluşturup bilgileri yazdırın.',
+    ],
+    hints: [
+      'Yapıcı sınıf adı ile aynıdır: public Araba()',
+    ],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        // Buraya sınıf tanımı ve kullanımı yazın
+        
+    }
+}`,
+    solution: `using System;
+
+class Araba
+{
+    public string Marka;
+    public string Model;
+    
+    public Araba(string marka, string model)
+    {
+        Marka = marka;
+        Model = model;
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Araba araba = new Araba("Toyota", "Corolla");
+        Console.WriteLine(araba.Marka);
+        Console.WriteLine(araba.Model);
+    }
+}`,
+    testCases: [
+      { id: 't1', name: 'Araba sınıfı var mı?', description: 'class Araba tanımlanmalı', expected: 'class Araba', pattern: 'class\\s+Araba' },
+      { id: 't2', name: 'Yapıcı var mı?', description: 'public Araba() tanımlanmalı', expected: 'public Araba', pattern: 'public\\s+Araba\\s*\\(' },
+      { id: 't3', name: 'new ile oluşturulmuş mu?', description: 'new Araba(...) olmalı', expected: 'new Araba', pattern: 'new\\s+Araba\\s*\\(' },
+    ],
+    status: 'locked',
+  },
+  {
+    id: 'class-3',
+    title: 'Sınıf Metotları',
+    category: 'classes',
+    difficulty: 'Orta',
+    description: 'Sınıfa metot eklemeyi öğrenin.',
+    instructions: [
+      'Hesapla isminde sınıf oluşturun.',
+      'Topla ve Çarp isminde metodlar ekleyin.',
+      'Main içinde bu metodları çağırıp sonuç yazdırın.',
+    ],
+    hints: [
+      'public int Topla(int a, int b) { return a + b; }',
+    ],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        // Buraya sınıf tanımı ve kullanımı yazın
+        
+    }
+}`,
+    solution: `using System;
+
+class Hesapla
+{
+    public int Topla(int a, int b)
+    {
+        return a + b;
+    }
+    
+    public int Carp(int a, int b)
+    {
+        return a * b;
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Hesapla h = new Hesapla();
+        Console.WriteLine(h.Topla(5, 3));
+        Console.WriteLine(h.Carp(5, 3));
+    }
+}`,
+    testCases: [
+      { id: 't1', name: 'Hesapla sınıfı var mı?', description: 'class Hesapla tanımlanmalı', expected: 'class Hesapla', pattern: 'class\\s+Hesapla' },
+      { id: 't2', name: 'Topla metodu var mı?', description: 'public int Topla olmalı', expected: 'Topla', pattern: 'public\\s+int\\s+Topla\\s*\\(' },
+      { id: 't3', name: 'Çarp metodu var mı?', description: 'public int Carp olmalı', expected: 'Carp', pattern: 'public\\s+int\\s+Carp\\s*\\(' },
+    ],
+    status: 'locked',
+  },
+  {
+    id: 'class-4',
+    title: 'Properties - Özellikler',
+    category: 'classes',
+    difficulty: 'Orta',
+    description: 'C# Property\'lerini öğrenin.',
+    instructions: [
+      'Ogrenci isminde sınıf oluşturun.',
+      'Ad ve Yas property\'leri (get/set) ekleyin.',
+      'Main içinde nesnesi oluşturup bilgileri ayarlayıp yazdırın.',
+    ],
+    hints: [
+      'public string Ad { get; set; }',
+    ],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        // Buraya sınıf tanımı yapın
+        
+    }
+}`,
+    solution: `using System;
+
+class Ogrenci
+{
+    public string Ad { get; set; }
+    public int Yas { get; set; }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Ogrenci ogrenci = new Ogrenci();
+        ogrenci.Ad = "Ahmet";
+        ogrenci.Yas = 20;
+        Console.WriteLine(ogrenci.Ad);
+        Console.WriteLine(ogrenci.Yas);
+    }
+}`,
+    testCases: [
+      { id: 't1', name: 'Ogrenci sınıfı var mı?', description: 'class Ogrenci tanımlanmalı', expected: 'class Ogrenci', pattern: 'class\\s+Ogrenci' },
+      { id: 't2', name: 'Ad property var mı?', description: 'public string Ad { get; set; } olmalı', expected: 'Ad { get; set; }', pattern: 'public\\s+string\\s+Ad\\s*\\{\\s*get\\s*;\\s*set\\s*;\\s*\\}' },
+      { id: 't3', name: 'Yas property var mı?', description: 'public int Yas { get; set; } olmalı', expected: 'Yas { get; set; }', pattern: 'public\\s+int\\s+Yas\\s*\\{\\s*get\\s*;\\s*set\\s*;\\s*\\}' },
+    ],
+    status: 'locked',
+  },
+  {
+    id: 'class-5',
+    title: 'Sınıf Mirası (Inheritance)',
+    category: 'classes',
+    difficulty: 'Zor',
+    description: 'Sınıf mirasını öğrenin.',
+    instructions: [
+      'Hayvan isminde taban sınıf oluşturun.',
+      'Ses isminde metot ekleyin.',
+      'Kopek isminde sınıf oluşturup Hayvan\'dan miras alın.',
+      'Main içinde Kopek nesnesi oluşturup Ses metodunu çağırın.',
+    ],
+    hints: [
+      'class Kopek : Hayvan { }',
+      'override ile metodu değiştirebilirsiniz.',
+    ],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        // Buraya sınıf tanımları yapın
+        
+    }
+}`,
+    solution: `using System;
+
+class Hayvan
+{
+    public virtual void Ses()
+    {
+        Console.WriteLine("Hayvan sesi");
+    }
+}
+
+class Kopek : Hayvan
+{
+    public override void Ses()
+    {
+        Console.WriteLine("Hav hav!");
+    }
+}
+
+class Program
+{
+    static void Main()
+    {
+        Kopek kopek = new Kopek();
+        kopek.Ses();
+    }
+}`,
+    testCases: [
+      { id: 't1', name: 'Hayvan sınıfı var mı?', description: 'class Hayvan tanımlanmalı', expected: 'class Hayvan', pattern: 'class\\s+Hayvan' },
+      { id: 't2', name: 'Kopek miras alıyor mu?', description: 'class Kopek : Hayvan olmalı', expected: ': Hayvan', pattern: 'class\\s+Kopek\\s*:\\s*Hayvan' },
+      { id: 't3', name: 'Override var mı?', description: 'override anahtar kelimesi olmalı', expected: 'override', pattern: 'override' },
+    ],
+    status: 'locked',
+  },
 ];
 
 export function getExerciseById(id: string): Exercise | undefined {

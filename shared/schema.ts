@@ -38,7 +38,7 @@ export type UserProgress = typeof userProgress.$inferSelect;
 
 export type Difficulty = 'Kolay' | 'Orta' | 'Zor';
 export type ExerciseStatus = 'completed' | 'in_progress' | 'locked';
-export type Category = 'variables' | 'conditionals' | 'loops';
+export type Category = 'variables' | 'conditionals' | 'loops' | 'operators' | 'functions' | 'classes';
 
 export interface TestCase {
   id: string;
@@ -69,4 +69,7 @@ export const categoryNames: Record<Category, string> = {
   variables: 'Temel Veri Türleri',
   conditionals: 'Karar Yapıları',
   loops: 'Döngüler',
+  operators: 'Operatörler',
+  functions: 'Fonksiyonlar',
+  classes: 'Sınıflar ve Nesneler',
 };
