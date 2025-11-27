@@ -153,22 +153,38 @@ export default function AdminPanel() {
 
   const handleSaveExercise = async (exercise: Exercise) => {
     try {
+      // Convert Exercise format to DB format
+      const dbFormat = {
+        id: exercise.id,
+        title: exercise.title,
+        category: exercise.category,
+        difficulty: exercise.difficulty,
+        description: exercise.description,
+        instructions: JSON.stringify(exercise.instructions),
+        hints: JSON.stringify(exercise.hints),
+        starterCode: exercise.starterCode,
+        solution: exercise.solution,
+        testCases: JSON.stringify(exercise.testCases),
+      };
+      
       const res = await fetch(`/api/admin/exercises/${exercise.id}`, {
         method: 'PATCH',
         headers: {
           'Content-Type': 'application/json',
           'x-user-id': localStorage.getItem('userId') || ''
         },
-        body: JSON.stringify(exercise)
+        body: JSON.stringify(dbFormat)
       });
       if (!res.ok) {
         console.error('Error updating exercise:', await res.json());
         return;
       }
+      toast({ title: 'Egzersiz güncellendi' });
       queryClient.invalidateQueries({ queryKey: ['/api/admin/exercises'] });
       setEditingExercise(null);
     } catch (error) {
       console.error('Error updating exercise:', error);
+      toast({ title: 'Hata', description: 'Egzersiz güncellenirken hata oluştu', variant: 'destructive' });
     }
   };
 
@@ -388,7 +404,7 @@ export default function AdminPanel() {
     <>
       {/* Master Admin - Users & Exercises */}
       {isMasterAdmin && (
-        <div className="p-4 md:p-6 w-full">
+        <div className="p-4 md:p-6 w-full overflow-y-auto max-h-[calc(100vh-60px)]">
           <div className="mb-6">
             <h1 className="text-2xl md:text-3xl font-bold mb-2">Admin Paneli</h1>
             <p className="text-muted-foreground text-sm md:text-base">Kullanıcıları ve egzersizleri yönetin</p>
@@ -604,7 +620,7 @@ export default function AdminPanel() {
 
       {/* Editor Only Panel - Responsive */}
       {isEditor && (
-        <div className="p-4 md:p-6 w-full">
+        <div className="p-4 md:p-6 w-full overflow-y-auto max-h-[calc(100vh-60px)]">
           <div className="mb-6">
             <h1 className="text-2xl md:text-3xl font-bold mb-2">Egzersiz Yönetimi</h1>
             <p className="text-muted-foreground text-sm md:text-base">Egzersizleri düzenleyin ve yönetin</p>
