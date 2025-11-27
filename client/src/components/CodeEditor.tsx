@@ -49,9 +49,10 @@ export interface CodeEditorProps {
   onInstructionsToggle?: (show: boolean) => void;
   showTests?: boolean;
   onTestsToggle?: (show: boolean) => void;
+  language?: 'python' | 'csharp';
 }
 
-export default function CodeEditor({ code, onChange, onRun, onReset, isRunning = false, exerciseTitle, fullScreen = false, onFullScreenChange, variableNames = [], showInstructions = false, onInstructionsToggle, showTests = false, onTestsToggle }: CodeEditorProps) {
+export default function CodeEditor({ code, onChange, onRun, onReset, isRunning = false, exerciseTitle, fullScreen = false, onFullScreenChange, variableNames = [], showInstructions = false, onInstructionsToggle, showTests = false, onTestsToggle, language = 'csharp' }: CodeEditorProps) {
   const [fontSize, setFontSize] = useState(14);
   const [lineCount, setLineCount] = useState(1);
   const [suggestions, setSuggestions] = useState<string[]>([]);
@@ -62,19 +63,17 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
 
   useEffect(() => {
     setLineCount(code.split('\n').length);
-    const isPython = code.includes('def ') || code.includes('print(') || code.includes('import ') || code.startsWith('#');
-    if (isPython) {
+    if (language === 'python') {
       setSyntaxErrors(validatePythonSyntax(code));
     } else {
       setSyntaxErrors(validateCSharpSyntax(code));
     }
-  }, [code]);
+  }, [code, language]);
 
   const getFilteredSuggestions = useCallback((word: string) => {
     if (word.length < 1) return [];
     const lower = word.toLowerCase();
-    const isPython = code.includes('def ') || code.includes('print(') || code.includes('import ') || code.startsWith('#');
-    const suggestionList = isPython ? pythonSuggestions : csharpSuggestions;
+    const suggestionList = language === 'python' ? pythonSuggestions : csharpSuggestions;
     const allSuggestions = [...suggestionList, ...variableNames];
     return allSuggestions
       .filter(s => s.toLowerCase().startsWith(lower))
@@ -85,7 +84,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
         if (!a.includes('.') && b.includes('.')) return 1;
         return a.length - b.length;
       });
-  }, [variableNames, code]);
+  }, [variableNames, language]);
 
   const calculateSuggestionPosition = useCallback(() => {
     const textarea = textareaRef.current;

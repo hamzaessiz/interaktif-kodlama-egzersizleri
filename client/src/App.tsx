@@ -295,6 +295,7 @@ function LearningPlatform() {
                   onInstructionsToggle={setFullScreenShowInstructions}
                   showTests={fullScreenShowTests}
                   onTestsToggle={setFullScreenShowTests}
+                  language={currentExercise?.category?.startsWith('py_') ? 'python' : 'csharp'}
                 />
               </div>
 
@@ -361,6 +362,7 @@ function LearningPlatform() {
                       onInstructionsToggle={setFullScreenShowInstructions}
                       showTests={fullScreenShowTests}
                       onTestsToggle={setFullScreenShowTests}
+                      language={currentExercise?.category?.startsWith('py_') ? 'python' : 'csharp'}
                     />
                   </div>
                 </div>
