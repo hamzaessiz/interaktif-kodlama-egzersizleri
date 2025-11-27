@@ -10,43 +10,25 @@ interface CodeEditorProps {
   isRunning?: boolean;
 }
 
-function highlightCode(code: string): string {
-  // Escape HTML
-  let result = code
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-
-  // Keywords - wrap with color spans
-  const keywords = 'using|namespace|class|public|private|protected|static|void|int|string|bool|double|float|char|var|const|if|else|switch|case|default|break|continue|return|for|foreach|while|do|in|new|true|false|null';
-  result = result.replace(new RegExp(`\\b(${keywords})\\b`, 'g'), '<span class="keyword">$1</span>');
-
-  // Strings
-  result = result.replace(/"[^"]*"/g, '<span class="string">$&</span>');
-
-  // Comments
-  result = result.replace(/\/\/.*/g, '<span class="comment">$&</span>');
-
-  // Numbers
-  result = result.replace(/\b(\d+(?:\.\d+)?)\b/g, '<span class="number">$1</span>');
-
-  // Built-in types
-  result = result.replace(/\b(Console|System|Math|String|Convert)\b/g, '<span class="builtin">$1</span>');
-
-  // Methods
-  result = result.replace(/\b(WriteLine|Write|Parse|ToString|ReadLine)\b/g, '<span class="method">$1</span>');
-
-  return result;
-}
-
 export default function CodeEditor({ code, onChange, onRun, onReset, isRunning = false }: CodeEditorProps) {
   const [fontSize, setFontSize] = useState(14);
   const [lineCount, setLineCount] = useState(1);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setLineCount(code.split('\n').length);
   }, [code]);
+
+  const handleScroll = useCallback(() => {
+    if (containerRef.current && textareaRef.current) {
+      const highlightContainer = containerRef.current.querySelector('[data-highlight]') as HTMLElement;
+      if (highlightContainer) {
+        highlightContainer.scrollTop = textareaRef.current.scrollTop;
+        highlightContainer.scrollLeft = textareaRef.current.scrollLeft;
+      }
+    }
+  }, []);
 
   const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (e.key === 'Tab') {
@@ -66,6 +48,29 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
       onRun();
     }
   }, [code, onChange, onRun]);
+
+  // Simplified highlight - just color specific patterns
+  const renderHighlight = () => {
+    let html = code
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+
+    // Keywords
+    html = html.replace(/\b(using|namespace|class|public|private|protected|static|void|int|string|bool|double|float|char|var|const|if|else|switch|case|default|break|continue|return|for|foreach|while|do|in|new|true|false|null)\b/g, 
+      '<span style="color:#3b82f6">$1</span>');
+
+    // Strings (after keywords to avoid conflict)
+    html = html.replace(/"[^"]*"/g, '<span style="color:#22c55e">$&</span>');
+
+    // Comments
+    html = html.replace(/\/\/.*/g, '<span style="color:#999">$&</span>');
+
+    // Numbers
+    html = html.replace(/\b\d+(?:\.\d+)?\b/g, '<span style="color:#eab308">$&</span>');
+
+    return html;
+  };
 
   return (
     <div className="flex flex-col h-full bg-card rounded-md border border-card-border overflow-hidden">
@@ -104,17 +109,8 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
         </div>
       </div>
 
-      <style>{`
-        .code-highlight .keyword { color: #3b82f6; }
-        .code-highlight .string { color: #22c55e; }
-        .code-highlight .comment { color: #999999; }
-        .code-highlight .number { color: #eab308; }
-        .code-highlight .builtin { color: #06b6d4; }
-        .code-highlight .method { color: #ec4899; }
-      `}</style>
-
       {/* Editor Container */}
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 flex overflow-hidden" ref={containerRef}>
         {/* Line Numbers */}
         <div className="flex-shrink-0 select-none bg-sidebar/30 border-r border-card-border text-muted-foreground text-right text-xs sm:text-sm p-2 sm:p-3 font-mono overflow-hidden"
           style={{ fontSize: `${fontSize}px`, lineHeight: '1.5', width: 'auto', minWidth: '2.5rem' }}>
@@ -123,23 +119,26 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
           ))}
         </div>
 
-        {/* Code Area - Overlay approach */}
+        {/* Code Editor with Highlight */}
         <div className="flex-1 relative overflow-hidden">
-          {/* Highlighted background */}
+          {/* Highlight layer */}
           <pre
-            className="absolute inset-0 p-2 sm:p-3 font-mono whitespace-pre text-sm pointer-events-none overflow-hidden code-highlight"
-            style={{ fontSize: `${fontSize}px`, lineHeight: '1.5', margin: 0 }}
+            data-highlight="true"
+            className="absolute inset-0 p-2 sm:p-3 font-mono whitespace-pre text-sm pointer-events-none m-0"
+            style={{ fontSize: `${fontSize}px`, lineHeight: '1.5' }}
             aria-hidden="true"
-            dangerouslySetInnerHTML={{ __html: highlightCode(code) }}
+            dangerouslySetInnerHTML={{ __html: renderHighlight() }}
           />
-          {/* Textarea overlay */}
+          
+          {/* Textarea layer */}
           <textarea
             ref={textareaRef}
             value={code}
             onChange={(e) => onChange(e.target.value)}
             onKeyDown={handleKeyDown}
-            className="absolute inset-0 p-2 sm:p-3 font-mono resize-none bg-transparent text-transparent caret-foreground outline-none text-sm relative z-10"
-            style={{ fontSize: `${fontSize}px`, lineHeight: '1.5', margin: 0 }}
+            onScroll={handleScroll}
+            className="absolute inset-0 p-2 sm:p-3 font-mono resize-none bg-transparent text-transparent caret-white outline-none text-sm m-0"
+            style={{ fontSize: `${fontSize}px`, lineHeight: '1.5' }}
             spellCheck={false}
             data-testid="input-code-editor"
           />
