@@ -1,6 +1,6 @@
 import { useState, useCallback, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
-import { Play, RotateCcw, ZoomIn, ZoomOut } from 'lucide-react';
+import { Play, RotateCcw, ZoomIn, ZoomOut, X } from 'lucide-react';
 
 interface CodeEditorProps {
   code: string;
@@ -10,16 +10,81 @@ interface CodeEditorProps {
   isRunning?: boolean;
 }
 
+const csharpSuggestions = [
+  // Keywords
+  'using', 'namespace', 'class', 'public', 'private', 'protected', 'static',
+  'void', 'int', 'string', 'bool', 'double', 'float', 'char', 'var', 'const',
+  'if', 'else', 'switch', 'case', 'default', 'break', 'continue', 'return',
+  'for', 'foreach', 'while', 'do', 'in', 'new', 'true', 'false', 'null',
+  // Common methods
+  'WriteLine', 'Write', 'Parse', 'ToString', 'ReadLine',
+  // Common types/namespaces
+  'Console', 'System', 'Math', 'String', 'Convert',
+];
+
 export default function CodeEditor({ code, onChange, onRun, onReset, isRunning = false }: CodeEditorProps) {
   const [fontSize, setFontSize] = useState(14);
   const [lineCount, setLineCount] = useState(1);
+  const [suggestions, setSuggestions] = useState<string[]>([]);
+  const [selectedSuggestionIndex, setSelectedSuggestionIndex] = useState(-1);
+  const [suggestionPosition, setSuggestionPosition] = useState({ top: 0, left: 0 });
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const suggestionsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setLineCount(code.split('\n').length);
   }, [code]);
 
+  const getCurrentWord = useCallback(() => {
+    const textarea = textareaRef.current;
+    if (!textarea) return '';
+    
+    const text = textarea.value;
+    const pos = textarea.selectionStart;
+    let start = pos;
+    
+    while (start > 0 && /[a-zA-Z0-9_]/.test(text[start - 1])) {
+      start--;
+    }
+    
+    return text.substring(start, pos);
+  }, []);
+
+  const getFilteredSuggestions = useCallback((word: string) => {
+    if (word.length < 1) return [];
+    return csharpSuggestions.filter(s => 
+      s.toLowerCase().startsWith(word.toLowerCase())
+    ).slice(0, 8);
+  }, []);
+
   const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLTextAreaElement>) => {
+    if (suggestions.length > 0) {
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        setSelectedSuggestionIndex(prev => 
+          prev < suggestions.length - 1 ? prev + 1 : 0
+        );
+        return;
+      }
+      if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        setSelectedSuggestionIndex(prev => 
+          prev > 0 ? prev - 1 : suggestions.length - 1
+        );
+        return;
+      }
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        insertSuggestion(suggestions[selectedSuggestionIndex]);
+        return;
+      }
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setSuggestions([]);
+        return;
+      }
+    }
+
     if (e.key === 'Tab') {
       e.preventDefault();
       const start = textareaRef.current?.selectionStart || 0;
@@ -36,7 +101,57 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
       e.preventDefault();
       onRun();
     }
-  }, [code, onChange, onRun]);
+  }, [code, onChange, onRun, suggestions, selectedSuggestionIndex]);
+
+  const insertSuggestion = useCallback((suggestion: string) => {
+    const textarea = textareaRef.current;
+    if (!textarea) return;
+
+    const text = textarea.value;
+    const pos = textarea.selectionStart;
+    let start = pos;
+    
+    while (start > 0 && /[a-zA-Z0-9_]/.test(text[start - 1])) {
+      start--;
+    }
+
+    const newCode = text.substring(0, start) + suggestion + text.substring(pos);
+    onChange(newCode);
+    setSuggestions([]);
+    setSelectedSuggestionIndex(-1);
+    
+    setTimeout(() => {
+      if (textarea) {
+        textarea.selectionStart = textarea.selectionEnd = start + suggestion.length;
+        textarea.focus();
+      }
+    }, 0);
+  }, [onChange]);
+
+  const handleInputChange = useCallback((e: React.ChangeEvent<HTMLTextAreaElement>) => {
+    const newCode = e.currentTarget.value;
+    onChange(newCode);
+
+    const word = getCurrentWord();
+    const filtered = getFilteredSuggestions(word);
+    
+    if (filtered.length > 0) {
+      setSuggestions(filtered);
+      setSelectedSuggestionIndex(0);
+      
+      const textarea = e.currentTarget;
+      const lines = textarea.value.substring(0, textarea.selectionStart).split('\n');
+      const currentLine = lines.length - 1;
+      const charPos = lines[lines.length - 1].length;
+      
+      setSuggestionPosition({
+        top: currentLine * parseInt(window.getComputedStyle(textarea).lineHeight) + 20,
+        left: charPos * (fontSize * 0.6),
+      });
+    } else {
+      setSuggestions([]);
+    }
+  }, [onChange, getCurrentWord, getFilteredSuggestions, fontSize]);
 
   return (
     <div className="flex flex-col h-full bg-card rounded-md border border-card-border overflow-hidden">
@@ -76,7 +191,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
       </div>
 
       {/* Editor Container */}
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 flex overflow-hidden relative">
         {/* Line Numbers */}
         <div className="flex-shrink-0 select-none bg-sidebar/30 border-r border-card-border text-muted-foreground text-right text-xs sm:text-sm p-2 sm:p-3 font-mono overflow-hidden"
           style={{ fontSize: `${fontSize}px`, lineHeight: '1.5', width: 'auto', minWidth: '2.5rem' }}>
@@ -85,25 +200,52 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
           ))}
         </div>
 
-        {/* Code Area - Textarea only */}
-        <div className="flex-1 overflow-hidden">
+        {/* Code Area */}
+        <div className="flex-1 overflow-hidden relative">
           <textarea
             ref={textareaRef}
             value={code}
-            onChange={(e) => onChange(e.target.value)}
+            onChange={handleInputChange}
             onKeyDown={handleKeyDown}
             className="w-full h-full p-2 sm:p-3 font-mono resize-none bg-background text-foreground outline-none text-sm"
             style={{ fontSize: `${fontSize}px`, lineHeight: '1.5', margin: 0 }}
             spellCheck={false}
             data-testid="input-code-editor"
           />
+
+          {/* Autocomplete Dropdown */}
+          {suggestions.length > 0 && (
+            <div
+              ref={suggestionsRef}
+              className="absolute bg-card border border-card-border rounded-md shadow-lg z-50 max-h-48 overflow-y-auto"
+              style={{
+                top: `${suggestionPosition.top}px`,
+                left: `${suggestionPosition.left}px`,
+              }}
+            >
+              {suggestions.map((suggestion, index) => (
+                <button
+                  key={suggestion}
+                  onClick={() => insertSuggestion(suggestion)}
+                  className={`w-full px-3 py-2 text-left text-sm font-mono whitespace-nowrap ${
+                    index === selectedSuggestionIndex
+                      ? 'bg-primary text-primary-foreground'
+                      : 'hover:bg-sidebar/50'
+                  }`}
+                  data-testid={`suggestion-${suggestion}`}
+                >
+                  {suggestion}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
       {/* Footer */}
       <div className="px-2 sm:px-3 py-1 border-t border-card-border bg-sidebar/30 text-xs text-muted-foreground overflow-x-auto">
-        <span className="hidden sm:inline"><kbd className="px-1 py-0.5 bg-muted rounded text-xs">Ctrl+Enter</kbd> ile çalıştırın</span>
-        <span className="sm:hidden">Ctrl+Enter</span>
+        <span className="hidden sm:inline"><kbd className="px-1 py-0.5 bg-muted rounded text-xs">Ctrl+Enter</kbd> ile çalıştırın • Yazarken <kbd className="px-1 py-0.5 bg-muted rounded text-xs">↓↑ Enter</kbd> tamamlamak için</span>
+        <span className="sm:hidden">Ctrl+Enter | Yazarken tamamla</span>
       </div>
     </div>
   );
