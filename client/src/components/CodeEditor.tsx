@@ -2,6 +2,7 @@ import { useState, useCallback, useRef, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Play, RotateCcw, ZoomIn, ZoomOut, Maximize2, Minimize2 } from 'lucide-react';
 import { validateCSharpSyntax } from '@/lib/csharpValidator';
+import { validatePythonSyntax } from '@/lib/pythonValidator';
 
 
 const csharpSuggestions = [
@@ -61,7 +62,12 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
 
   useEffect(() => {
     setLineCount(code.split('\n').length);
-    setSyntaxErrors(validateCSharpSyntax(code));
+    const isPython = code.includes('def ') || code.includes('print(') || code.includes('import ') || code.startsWith('#');
+    if (isPython) {
+      setSyntaxErrors(validatePythonSyntax(code));
+    } else {
+      setSyntaxErrors(validateCSharpSyntax(code));
+    }
   }, [code]);
 
   const getFilteredSuggestions = useCallback((word: string) => {
