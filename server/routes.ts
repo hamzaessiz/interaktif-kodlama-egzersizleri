@@ -68,6 +68,33 @@ export async function registerRoutes(
       res.status(500).json({ error: "Login failed" });
     }
   });
+
+  app.get("/api/auth/me", async (req, res) => {
+    try {
+      const userId = req.headers['x-user-id'] as string;
+      if (!userId) {
+        return res.status(401).json({ error: "Not authenticated" });
+      }
+
+      const user = await storage.getUser(userId);
+      if (!user) {
+        return res.status(404).json({ error: "User not found" });
+      }
+
+      const MASTER_ADMIN_ID = 'da8f90fc-540b-4faa-ae0e-8531f4c4d251';
+      const isMasterAdmin = user.id === MASTER_ADMIN_ID;
+
+      res.json({
+        id: user.id,
+        username: user.username,
+        isAdmin: user.isAdmin || false,
+        isMasterAdmin
+      });
+    } catch (error) {
+      console.error("Error fetching current user:", error);
+      res.status(500).json({ error: "Internal server error" });
+    }
+  });
   
   app.get("/api/exercises", async (req, res) => {
     const visitorId = req.query.visitorId as string;
