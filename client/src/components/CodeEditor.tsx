@@ -10,69 +10,62 @@ interface CodeEditorProps {
   isRunning?: boolean;
 }
 
-const csharpKeywords = [
-  'using', 'namespace', 'class', 'public', 'private', 'protected', 'static',
-  'void', 'int', 'string', 'bool', 'double', 'float', 'char', 'var', 'const',
-  'if', 'else', 'switch', 'case', 'default', 'break', 'continue', 'return',
-  'for', 'foreach', 'while', 'do', 'in', 'new', 'true', 'false', 'null',
-];
-
-function escapeHtml(text: string): string {
-  const div = document.createElement('div');
-  div.textContent = text;
-  return div.innerHTML;
-}
-
 function highlightCSharp(code: string): string {
-  // Split by lines to handle comments that go to end of line
-  const lines = code.split('\n').map(line => {
-    let highlighted = line;
-    
-    // First escape HTML special chars
-    highlighted = highlighted
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;');
-    
-    // Track positions of processed sections to avoid double-processing
-    const processed: Array<[number, number]> = [];
-    
-    // Process comments (// to end of line)
-    const commentMatch = highlighted.match(/\/\/.*/);
-    if (commentMatch && commentMatch.index !== undefined) {
-      const start = commentMatch.index;
-      const end = start + commentMatch[0].length;
-      highlighted = highlighted.slice(0, start) + 
-        `<span style="color:#999999;">${commentMatch[0]}</span>` + 
-        highlighted.slice(end);
-      processed.push([start, end]);
-      return highlighted;
-    }
-    
-    // Helper to check if position is in processed section
-    const isProcessed = (pos: number) => processed.some(([s, e]) => pos >= s && pos < e);
-    
-    // Process strings
-    const stringRegex = /"(?:[^"\\]|\\.)*"/g;
-    highlighted = highlighted.replace(stringRegex, match => `<span style="color:#22c55e;">${match}</span>`);
-    
-    // Process keywords
-    const keywordPattern = new RegExp(`\\b(${csharpKeywords.join('|')})\\b`, 'g');
-    highlighted = highlighted.replace(keywordPattern, match => `<span style="color:#3b82f6;">${match}</span>`);
-    
-    // Process numbers
-    highlighted = highlighted.replace(/\b(\d+\.?\d*)\b/g, match => `<span style="color:#eab308;">${match}</span>`);
-    
-    // Process namespaces
-    highlighted = highlighted.replace(/\b(Console|System|Math|String|Convert)\b/g, match => `<span style="color:#06b6d4;">${match}</span>`);
-    
-    // Process methods
-    highlighted = highlighted.replace(/\b(WriteLine|Write|Parse|ToString)\b/g, match => `<span style="color:#ec4899;">${match}</span>`);
-    
-    return highlighted;
+  // Escape HTML
+  let html = code
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+
+  // Match strings FIRST before anything else to protect them
+  const stringMarkers = new Map<string, string>();
+  let stringCounter = 0;
+  html = html.replace(/"[^"]*"/g, (match) => {
+    const marker = `__STRING_${stringCounter}__`;
+    stringMarkers.set(marker, `<span style="color:#22c55e;">${match}</span>`);
+    stringCounter++;
+    return marker;
   });
+
+  // Match comments
+  const commentMarkers = new Map<string, string>();
+  let commentCounter = 0;
+  html = html.replace(/\/\/.*/g, (match) => {
+    const marker = `__COMMENT_${commentCounter}__`;
+    commentMarkers.set(marker, `<span style="color:#999999;">${match}</span>`);
+    commentCounter++;
+    return marker;
+  });
+
+  // Keywords
+  const keywords = ['using', 'namespace', 'class', 'public', 'private', 'protected', 'static',
+    'void', 'int', 'string', 'bool', 'double', 'float', 'char', 'var', 'const',
+    'if', 'else', 'switch', 'case', 'default', 'break', 'continue', 'return',
+    'for', 'foreach', 'while', 'do', 'in', 'new', 'true', 'false', 'null'];
   
-  return lines.join('\n');
+  const keywordRegex = new RegExp(`\\b(${keywords.join('|')})\\b`, 'g');
+  html = html.replace(keywordRegex, '<span style="color:#3b82f6;">$1</span>');
+
+  // Numbers
+  html = html.replace(/\b(\d+(?:\.\d+)?)\b/g, '<span style="color:#eab308;">$1</span>');
+
+  // Built-in types and namespaces
+  html = html.replace(/\b(Console|System|Math|String|Convert)\b/g, '<span style="color:#06b6d4;">$1</span>');
+
+  // Methods
+  html = html.replace(/\b(WriteLine|Write|Parse|ToString|ReadLine)\b/g, '<span style="color:#ec4899;">$1</span>');
+
+  // Restore strings
+  stringMarkers.forEach((replacement, marker) => {
+    html = html.replace(marker, replacement);
+  });
+
+  // Restore comments
+  commentMarkers.forEach((replacement, marker) => {
+    html = html.replace(marker, replacement);
+  });
+
+  return html;
 }
 
 export default function CodeEditor({ code, onChange, onRun, onReset, isRunning = false }: CodeEditorProps) {
@@ -146,8 +139,8 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
       <div className="flex-1 relative overflow-auto">
         <div className="absolute inset-0 flex">
           <div 
-            className="flex-shrink-0 py-4 px-2 text-right select-none bg-sidebar/30 border-r border-card-border text-muted-foreground"
-            style={{ fontSize: `${fontSize}px`, lineHeight: '1.5', width: 'auto', minWidth: '3rem' }}
+            className="flex-shrink-0 py-3 px-2 text-right select-none bg-sidebar/30 border-r border-card-border text-muted-foreground"
+            style={{ fontSize: `${fontSize}px`, lineHeight: '1.5', width: 'auto', minWidth: '3rem', fontFamily: 'monospace' }}
           >
             {lineNumbers.map((num, i) => (
               <div key={i} className="px-2 h-6">{num}</div>
@@ -157,7 +150,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
           <div className="flex-1 relative">
             <pre
               className="absolute inset-0 p-3 sm:p-4 font-mono whitespace-pre overflow-hidden pointer-events-none text-sm"
-              style={{ fontSize: `${fontSize}px`, lineHeight: '1.5' }}
+              style={{ fontSize: `${fontSize}px`, lineHeight: '1.5', margin: 0 }}
               aria-hidden="true"
               dangerouslySetInnerHTML={{ __html: highlightCSharp(code) }}
             />
@@ -166,8 +159,8 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
               value={code}
               onChange={(e) => onChange(e.target.value)}
               onKeyDown={handleKeyDown}
-              className="absolute inset-0 p-3 sm:p-4 font-mono bg-transparent text-transparent caret-foreground resize-none outline-none text-sm"
-              style={{ fontSize: `${fontSize}px`, lineHeight: '1.5' }}
+              className="absolute inset-0 p-3 sm:p-4 font-mono bg-transparent text-transparent caret-foreground resize-none outline-none text-sm relative z-10"
+              style={{ fontSize: `${fontSize}px`, lineHeight: '1.5', margin: 0 }}
               spellCheck={false}
               data-testid="input-code-editor"
             />
