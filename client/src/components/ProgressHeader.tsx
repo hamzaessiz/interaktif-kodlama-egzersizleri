@@ -41,22 +41,13 @@ export default function ProgressHeader({ isDarkMode, onToggleDarkMode, onShowDas
             <span className="hidden sm:inline text-muted-foreground">{username}</span>
           </div>
         )}
-        <Button 
-          size="icon" 
-          variant="ghost" 
-          onClick={onShowDashboard}
-          data-testid="button-show-dashboard"
-          title="Pano"
-        >
-          <BarChart3 className="w-4 h-4" />
-        </Button>
-        {onShowAdmin && (
+        {!onShowAdmin && (
           <Button 
             size="icon" 
             variant="ghost" 
-            onClick={onShowAdmin}
-            data-testid="button-show-admin"
-            title="Admin"
+            onClick={onShowDashboard}
+            data-testid="button-show-dashboard"
+            title="Pano"
           >
             <BarChart3 className="w-4 h-4" />
           </Button>

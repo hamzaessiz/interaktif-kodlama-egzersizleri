@@ -31,7 +31,7 @@ export default function ExerciseEditModal({
       title,
       description,
       starterCode,
-      difficulty: difficulty as 'beginner' | 'intermediate' | 'advanced',
+      difficulty: (difficulty === 'beginner' || difficulty === 'intermediate' || difficulty === 'advanced') ? difficulty : exercise.difficulty,
       category: category as any,
     });
     onClose();

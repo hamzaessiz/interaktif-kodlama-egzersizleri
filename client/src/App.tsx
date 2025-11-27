@@ -338,8 +338,7 @@ function LearningPlatform() {
             isDarkMode={isDarkMode}
             onToggleDarkMode={() => setIsDarkMode(!isDarkMode)}
             onShowDashboard={() => setShowDashboard(true)}
-            onShowAdmin={isAdmin ? () => setShowAdminDashboard(true) : undefined}
-            isAdmin={isAdmin}
+            onShowAdmin={isAdmin && !isMasterAdmin ? () => setShowAdminDashboard(true) : undefined}
             progressData={progressData}
             username={username}
             onLogout={handleLogout}
