@@ -267,7 +267,7 @@ function LearningPlatform() {
                   onReset={handleResetCode}
                   isRunning={runTestsMutation.isPending}
                   exerciseTitle={currentExercise?.title}
-                  fullScreen={editorFullScreen}
+                  fullScreen={false}
                   onFullScreenChange={setEditorFullScreen}
                   variableNames={extractVariableNames(code)}
                   showInstructions={false}
