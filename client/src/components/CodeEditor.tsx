@@ -330,6 +330,16 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
           <Button size="icon" variant="ghost" onClick={() => setFontSize(prev => Math.min(prev + 2, 24))} data-testid="button-zoom-in">
             <ZoomIn className="w-3 h-3 sm:w-4 sm:h-4" />
           </Button>
+          {fullScreen && (
+            <Button 
+              size="icon" 
+              variant={showInstructions ? "default" : "ghost"} 
+              onClick={() => onInstructionsToggle?.(!showInstructions)} 
+              data-testid="button-toggle-instructions-fullscreen"
+            >
+              <span className="text-xs">📝</span>
+            </Button>
+          )}
           <Button size="icon" variant="ghost" onClick={() => onFullScreenChange?.(!fullScreen)} data-testid="button-fullscreen">
             {fullScreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           </Button>

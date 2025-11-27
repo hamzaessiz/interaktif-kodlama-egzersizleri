@@ -258,7 +258,25 @@ function LearningPlatform() {
           {showAdminDashboard ? (
             <AdminDashboard onBack={() => setShowAdminDashboard(false)} />
           ) : editorFullScreen ? (
-            <main className="flex-1 overflow-hidden p-2 sm:p-4 flex gap-4">
+            <main className="flex-1 overflow-hidden flex gap-4 p-2 sm:p-4 relative">
+              {/* Instructions Panel - Overlay */}
+              {fullScreenShowInstructions && (
+                <div className="absolute left-0 top-0 bottom-0 w-80 bg-card border border-card-border rounded-md z-40 overflow-y-auto p-3 shadow-lg">
+                  <div className="flex items-center justify-between mb-3 pb-2 border-b border-card-border">
+                    <h3 className="font-semibold text-sm">Görevler</h3>
+                    <button
+                      onClick={() => setFullScreenShowInstructions(false)}
+                      className="text-xs px-2 py-1 hover:bg-sidebar/50 rounded"
+                      data-testid="button-close-instructions"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                  <InstructionCard exercise={currentExercise} />
+                </div>
+              )}
+              
+              {/* Editor */}
               <div className="flex-1 min-h-0 flex flex-col">
                 <CodeEditor
                   code={code}
@@ -270,12 +288,14 @@ function LearningPlatform() {
                   fullScreen={false}
                   onFullScreenChange={setEditorFullScreen}
                   variableNames={extractVariableNames(code)}
-                  showInstructions={false}
-                  onInstructionsToggle={() => {}}
-                  showTests={false}
-                  onTestsToggle={() => {}}
+                  showInstructions={fullScreenShowInstructions}
+                  onInstructionsToggle={setFullScreenShowInstructions}
+                  showTests={fullScreenShowTests}
+                  onTestsToggle={setFullScreenShowTests}
                 />
               </div>
+
+              {/* Tests Panel */}
               {fullScreenShowTests && (
                 <div className="flex-shrink-0 w-72 min-h-0 overflow-y-auto border border-card-border rounded-md p-3 bg-card">
                   <div className="flex items-center justify-between mb-3 pb-2 border-b border-card-border">
@@ -295,14 +315,16 @@ function LearningPlatform() {
                   />
                 </div>
               )}
+              
+              {/* Right Buttons Stack */}
               {!fullScreenShowTests && (
                 <button
                   onClick={() => setFullScreenShowTests(true)}
-                  className="flex-shrink-0 w-12 h-12 flex items-center justify-center bg-primary text-primary-foreground rounded-md hover:bg-primary/90 transition-colors"
+                  className="flex-shrink-0 w-10 h-10 flex items-center justify-center bg-primary text-primary-foreground rounded hover:bg-primary/90 transition-colors"
                   data-testid="button-show-tests-panel"
                   title="Testleri göster"
                 >
-                  <span className="text-lg">📋</span>
+                  <span className="text-sm">📋</span>
                 </button>
               )}
             </main>
