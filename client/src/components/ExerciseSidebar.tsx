@@ -19,15 +19,6 @@ import { ChevronDown, Check, Circle, Lock, Variable, GitBranch, Repeat, LogOut, 
 import type { Exercise, Category } from '@shared/schema';
 import { categoryNames } from '@shared/schema';
 
-interface ExerciseSidebarProps {
-  exercises: Exercise[];
-  currentExerciseId: string;
-  onSelectExercise: (exerciseId: string) => void;
-  username?: string;
-  onLogout?: () => void;
-  selectedLanguages?: ('csharp' | 'python')[];
-}
-
 const categoryIcons: Record<Category, typeof Variable> = {
   variables: Variable,
   conditionals: GitBranch,
@@ -68,8 +59,25 @@ function DifficultyBadge({ difficulty }: { difficulty: Exercise['difficulty'] })
   );
 }
 
-export default function ExerciseSidebar({ exercises, currentExerciseId, onSelectExercise, username, onLogout }: ExerciseSidebarProps) {
-  const [activeTab, setActiveTab] = useState<'csharp' | 'python'>('csharp');
+interface ExerciseSidebarProps {
+  exercises: Exercise[];
+  currentExerciseId: string | null;
+  onSelectExercise: (id: string) => void;
+  username?: string;
+  onLogout?: () => void;
+  selectedLanguages?: ('csharp' | 'python')[];
+}
+
+export default function ExerciseSidebar({ exercises, currentExerciseId, onSelectExercise, username, onLogout, selectedLanguages = ['csharp', 'python'] }: ExerciseSidebarProps) {
+  const [activeTab, setActiveTab] = useState<'csharp' | 'python'>(() => {
+    if (selectedLanguages.includes('python') && !selectedLanguages.includes('csharp')) {
+      return 'python';
+    }
+    if (selectedLanguages.includes('csharp')) {
+      return 'csharp';
+    }
+    return selectedLanguages[0] as 'csharp' | 'python' || 'csharp';
+  });
   const [openCategories, setOpenCategories] = useState<Record<Category, boolean>>({
     variables: true,
     operators: false,
@@ -118,8 +126,12 @@ export default function ExerciseSidebar({ exercises, currentExerciseId, onSelect
           </div>
         </div>
         <div className="flex gap-2 bg-sidebar-accent/20 p-1 rounded">
-          <button onClick={() => setActiveTab('csharp')} className={`flex-1 py-1.5 text-xs font-medium rounded transition-colors ${activeTab === 'csharp' ? 'bg-sidebar-accent text-sidebar-accent-foreground' : 'text-muted-foreground hover:text-foreground'}`} data-testid="tab-csharp">C#</button>
-          <button onClick={() => setActiveTab('python')} className={`flex-1 py-1.5 text-xs font-medium rounded transition-colors ${activeTab === 'python' ? 'bg-sidebar-accent text-sidebar-accent-foreground' : 'text-muted-foreground hover:text-foreground'}`} data-testid="tab-python">Python</button>
+          {selectedLanguages.includes('csharp') && (
+            <button onClick={() => setActiveTab('csharp')} className={`flex-1 py-1.5 text-xs font-medium rounded transition-colors ${activeTab === 'csharp' ? 'bg-sidebar-accent text-sidebar-accent-foreground' : 'text-muted-foreground hover:text-foreground'}`} data-testid="tab-csharp">C#</button>
+          )}
+          {selectedLanguages.includes('python') && (
+            <button onClick={() => setActiveTab('python')} className={`flex-1 py-1.5 text-xs font-medium rounded transition-colors ${activeTab === 'python' ? 'bg-sidebar-accent text-sidebar-accent-foreground' : 'text-muted-foreground hover:text-foreground'}`} data-testid="tab-python">Python</button>
+          )}
         </div>
       </SidebarHeader>
 

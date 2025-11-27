@@ -221,7 +221,10 @@ function LearningPlatform() {
 
   const handleLogout = useCallback(() => {
     localStorage.removeItem('username');
+    localStorage.removeItem('userId');
+    localStorage.removeItem('languages');
     setUsername('');
+    setSelectedLanguages(['csharp', 'python']);
     setShowUsernameModal(true);
   }, []);
 
@@ -258,6 +261,7 @@ function LearningPlatform() {
           onSelectExercise={handleSelectExercise}
           username={username}
           onLogout={handleLogout}
+          selectedLanguages={selectedLanguages}
         />
 
         <div className="flex flex-col flex-1 overflow-hidden w-full">

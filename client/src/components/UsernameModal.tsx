@@ -32,8 +32,9 @@ export default function UsernameModal({ open, onSubmit, onLanguagesSubmit }: Use
 
     setIsLoading(true);
     try {
-      // Register user in database
-      const response = await fetch('/api/auth/register', {
+      const endpoint = localStorage.getItem('userId') ? '/api/auth/login' : '/api/auth/register';
+      
+      const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username: username.trim(), languages: selected })
@@ -41,7 +42,7 @@ export default function UsernameModal({ open, onSubmit, onLanguagesSubmit }: Use
       
       if (!response.ok) {
         const data = await response.json();
-        setError(data.error || 'Kayıt başarısız');
+        setError(data.error || 'Kayıt/giriş başarısız');
         setIsLoading(false);
         return;
       }

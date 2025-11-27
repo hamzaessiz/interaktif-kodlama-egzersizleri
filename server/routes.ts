@@ -38,6 +38,30 @@ export async function registerRoutes(
       res.status(500).json({ error: "Registration failed" });
     }
   });
+
+  app.post("/api/auth/login", async (req, res) => {
+    try {
+      const { username, languages } = req.body;
+      if (!username) {
+        return res.status(400).json({ error: "Username required" });
+      }
+      
+      const user = await storage.getUserByUsername(username);
+      if (!user) {
+        return res.status(401).json({ error: "User not found" });
+      }
+      
+      res.json({ 
+        id: user.id, 
+        username: user.username,
+        isAdmin: user.isAdmin,
+        languages: languages || ['csharp']
+      });
+    } catch (error) {
+      console.error("Error logging in:", error);
+      res.status(500).json({ error: "Login failed" });
+    }
+  });
   
   app.get("/api/exercises", async (req, res) => {
     const visitorId = req.query.visitorId as string;
