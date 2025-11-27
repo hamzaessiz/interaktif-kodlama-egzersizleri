@@ -451,6 +451,7 @@ export default function AdminPanel() {
                   Yükleniyor...
                 </Card>
               ) : Array.isArray(exercises) && exercises.length > 0 ? (
+
                 exercises.map((exercise: any) => (
                   <Card key={exercise.id} className="p-4">
                     <div className="flex items-center justify-between">
