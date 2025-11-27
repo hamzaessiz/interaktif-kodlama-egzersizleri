@@ -258,7 +258,7 @@ function LearningPlatform() {
           {showAdminDashboard ? (
             <AdminDashboard onBack={() => setShowAdminDashboard(false)} />
           ) : editorFullScreen ? (
-            <main className="flex-1 overflow-hidden flex gap-2 relative">
+            <main className="flex-1 overflow-hidden flex gap-2 relative h-full">
               {/* Instructions Panel - Overlay */}
               {fullScreenShowInstructions && (
                 <div className="absolute left-0 top-0 bottom-0 w-80 bg-card border border-card-border rounded-md z-40 overflow-y-auto p-3 shadow-lg">
@@ -285,7 +285,7 @@ function LearningPlatform() {
                   onReset={handleResetCode}
                   isRunning={runTestsMutation.isPending}
                   exerciseTitle={currentExercise?.title}
-                  fullScreen={false}
+                  fullScreen={true}
                   onFullScreenChange={setEditorFullScreen}
                   variableNames={extractVariableNames(code)}
                   showInstructions={fullScreenShowInstructions}
@@ -313,20 +313,6 @@ function LearningPlatform() {
                     isRunning={runTestsMutation.isPending}
                     hasRun={hasRun}
                   />
-                </div>
-              )}
-              
-              {/* Right Buttons Stack */}
-              {!fullScreenShowTests && (
-                <div className="flex-shrink-0 flex flex-col gap-1 p-2">
-                  <button
-                    onClick={() => setFullScreenShowTests(true)}
-                    className="w-9 h-9 flex items-center justify-center bg-sidebar text-sidebar-foreground rounded hover:bg-sidebar/80 transition-colors"
-                    data-testid="button-show-tests-panel"
-                    title="Testleri göster"
-                  >
-                    <span className="text-sm">📋</span>
-                  </button>
                 </div>
               )}
             </main>

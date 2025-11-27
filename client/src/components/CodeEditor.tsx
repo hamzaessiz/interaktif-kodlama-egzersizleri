@@ -295,7 +295,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
   }, [onChange, getFilteredSuggestions, calculateSuggestionPosition]);
 
   const editorContent = (
-    <div className={`flex flex-col h-full bg-card rounded-md border border-card-border overflow-hidden`}>
+    <div className={`flex flex-col h-full bg-card overflow-hidden ${fullScreen ? 'border-0 rounded-none' : 'rounded-md border border-card-border'}`}>
       {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b border-card-border bg-sidebar/50">
         <div className="flex items-center gap-2 flex-wrap">
@@ -321,6 +321,16 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
             <RotateCcw className="w-4 h-4 mr-1" />
             <span className="hidden sm:inline">Sıfırla</span>
           </Button>
+          {fullScreen && (
+            <Button
+              size="sm"
+              variant={showTests ? "default" : "ghost"}
+              onClick={() => onTestsToggle?.(!showTests)}
+              data-testid="button-toggle-tests-fullscreen"
+            >
+              <span className="text-xs">📋</span>
+            </Button>
+          )}
         </div>
         <div className="flex items-center gap-1">
           <Button size="icon" variant="ghost" onClick={() => setFontSize(prev => Math.max(prev - 2, 10))} data-testid="button-zoom-out">
