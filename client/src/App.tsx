@@ -241,6 +241,7 @@ function LearningPlatform() {
                       onRun={handleRunTests}
                       onReset={handleResetCode}
                       isRunning={runTestsMutation.isPending}
+                      exerciseTitle={currentExercise?.title}
                     />
                   </div>
                 </div>

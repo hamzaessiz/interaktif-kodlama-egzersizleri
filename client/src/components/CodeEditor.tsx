@@ -9,6 +9,7 @@ interface CodeEditorProps {
   onRun: () => void;
   onReset: () => void;
   isRunning?: boolean;
+  exerciseTitle?: string;
 }
 
 const csharpSuggestions = [
@@ -23,7 +24,13 @@ const csharpSuggestions = [
   'Array', 'List', 'String', 'Random',
 ];
 
-export default function CodeEditor({ code, onChange, onRun, onReset, isRunning = false }: CodeEditorProps) {
+const autoCloseChars: Record<string, string> = {
+  '(': ')',
+  '[': ']',
+  '{': '}',
+};
+
+export default function CodeEditor({ code, onChange, onRun, onReset, isRunning = false, exerciseTitle }: CodeEditorProps) {
   const [fontSize, setFontSize] = useState(14);
   const [lineCount, setLineCount] = useState(1);
   const [suggestions, setSuggestions] = useState<string[]>([]);
@@ -32,7 +39,6 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
   const [fullScreen, setFullScreen] = useState(false);
   const [syntaxErrors, setSyntaxErrors] = useState<Array<{ line: number; message: string; severity: string }>>([]);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setLineCount(code.split('\n').length);
@@ -72,6 +78,11 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
 
     return { top: Math.round(top), left: Math.round(left) };
   }, [fontSize]);
+
+  const getLineIndentation = useCallback((lineText: string): string => {
+    const match = lineText.match(/^(\s*)/);
+    return match ? match[1] : '';
+  }, []);
 
   const handleKeyDown = useCallback((e: React.KeyboardEvent<HTMLTextAreaElement>) => {
     if (suggestions.length > 0) {
@@ -113,12 +124,82 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
           textareaRef.current.selectionStart = textareaRef.current.selectionEnd = start + 4;
         }
       }, 0);
+      return;
     }
+
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const textarea = textareaRef.current;
+      if (!textarea) return;
+
+      const pos = textarea.selectionStart;
+      const text = textarea.value;
+      const beforeCursor = text.substring(0, pos);
+      const afterCursor = text.substring(pos);
+      const lines = beforeCursor.split('\n');
+      const currentLine = lines[lines.length - 1];
+      const indentation = getLineIndentation(currentLine);
+
+      // Check if previous line ends with { to add extra indentation
+      let newIndentation = indentation;
+      if (currentLine.trim().endsWith('{')) {
+        newIndentation = indentation + '    ';
+      }
+
+      const newCode = text.substring(0, pos) + '\n' + newIndentation + text.substring(pos);
+      onChange(newCode);
+
+      setTimeout(() => {
+        if (textarea) {
+          const newPos = pos + 1 + newIndentation.length;
+          textarea.selectionStart = textarea.selectionEnd = newPos;
+        }
+      }, 0);
+      return;
+    }
+
+    // Auto-close brackets
+    const char = e.key;
+    if (char in autoCloseChars) {
+      e.preventDefault();
+      const textarea = textareaRef.current;
+      if (!textarea) return;
+
+      const pos = textarea.selectionStart;
+      const end = textarea.selectionEnd;
+      const start = pos;
+      const selected = code.substring(start, end);
+      const closingChar = autoCloseChars[char];
+
+      let newCode: string;
+      if (selected) {
+        // Wrap selection
+        newCode = code.substring(0, start) + char + selected + closingChar + code.substring(end);
+      } else {
+        // Insert pair
+        newCode = code.substring(0, pos) + char + closingChar + code.substring(pos);
+      }
+
+      onChange(newCode);
+
+      setTimeout(() => {
+        if (textarea) {
+          if (selected) {
+            textarea.selectionStart = start;
+            textarea.selectionEnd = start + selected.length + 2;
+          } else {
+            textarea.selectionStart = textarea.selectionEnd = pos + 1;
+          }
+        }
+      }, 0);
+      return;
+    }
+
     if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
       e.preventDefault();
       onRun();
     }
-  }, [code, onChange, onRun, suggestions, selectedSuggestionIndex]);
+  }, [code, onChange, onRun, suggestions, selectedSuggestionIndex, getLineIndentation]);
 
   const insertSuggestion = useCallback((suggestion: string) => {
     const textarea = textareaRef.current;
@@ -172,10 +253,13 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
   }, [onChange, getFilteredSuggestions, calculateSuggestionPosition]);
 
   const editorContent = (
-    <div className={`flex flex-col h-full bg-card rounded-md border border-card-border overflow-hidden ${fullScreen ? 'fixed inset-0 z-50' : ''}`}>
+    <div className={`flex flex-col h-full bg-card rounded-md border border-card-border overflow-hidden ${fullScreen ? 'fixed inset-0 z-50 m-0' : ''}`}>
       {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 border-b border-card-border bg-sidebar/50">
         <div className="flex items-center gap-2 flex-wrap">
+          {fullScreen && exerciseTitle && (
+            <h2 className="text-sm font-semibold" data-testid="text-exercise-title-fullscreen">{exerciseTitle}</h2>
+          )}
           <Button
             size="sm"
             onClick={onRun}
@@ -280,11 +364,16 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
 
       {/* Footer */}
       <div className="px-2 sm:px-3 py-1 border-t border-card-border bg-sidebar/30 text-xs text-muted-foreground overflow-x-auto">
-        <span className="hidden sm:inline"><kbd className="px-1 py-0.5 bg-muted rounded text-xs">Ctrl+Enter</kbd> çalıştır • <kbd className="px-1 py-0.5 bg-muted rounded text-xs">↓↑</kbd> seç • <kbd className="px-1 py-0.5 bg-muted rounded text-xs">Enter</kbd> tamamla</span>
-        <span className="sm:hidden">Ctrl+Enter | Autocomplete: ↓↑ Enter</span>
+        <span className="hidden sm:inline">
+          <span className="px-1 py-0.5 bg-muted rounded">Ctrl+Enter</span> çalıştır • 
+          <span className="px-1 py-0.5 bg-muted rounded">↓↑</span> seç • 
+          <span className="px-1 py-0.5 bg-muted rounded">Enter</span> tamamla • 
+          <span className="px-1 py-0.5 bg-muted rounded">( [  {'{}'}</span> otomatik kapat
+        </span>
+        <span className="sm:hidden">Ctrl+Enter | Seç: ↓↑ | Otomatik parantez</span>
       </div>
     </div>
   );
 
-  return fullScreen ? editorContent : <div ref={containerRef}>{editorContent}</div>;
+  return fullScreen ? editorContent : <div>{editorContent}</div>;
 }
