@@ -75,13 +75,20 @@ function LearningPlatform() {
     queryFn: fetchExercises,
   });
 
-  const filteredExercises = exercises.filter(ex => {
-    const isCSharp = ex.category && !ex.category.startsWith('py_');
-    const isPython = ex.category && ex.category.startsWith('py_');
-    if (isCSharp) return selectedLanguages.includes('csharp');
-    if (isPython) return selectedLanguages.includes('python');
-    return true;
-  });
+  const filteredExercises = exercises
+    .filter(ex => {
+      const isCSharp = ex.category && !ex.category.startsWith('py_');
+      const isPython = ex.category && ex.category.startsWith('py_');
+      if (isCSharp) return selectedLanguages.includes('csharp');
+      if (isPython) return selectedLanguages.includes('python');
+      return true;
+    })
+    .sort((a, b) => {
+      const difficultyOrder = { 'Kolay': 0, 'Orta': 1, 'Zor': 2 };
+      const aDiff = difficultyOrder[a.difficulty as keyof typeof difficultyOrder] ?? 999;
+      const bDiff = difficultyOrder[b.difficulty as keyof typeof difficultyOrder] ?? 999;
+      return aDiff - bDiff;
+    });
 
   const { data: progressData } = useQuery<ProgressData>({
     queryKey: ['/api/progress'],
