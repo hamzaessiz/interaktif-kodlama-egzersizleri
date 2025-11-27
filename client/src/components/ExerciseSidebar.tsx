@@ -9,11 +9,13 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarHeader,
+  SidebarFooter,
 } from '@/components/ui/sidebar';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
-import { ChevronDown, Check, Circle, Lock, Variable, GitBranch, Repeat } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { ChevronDown, Check, Circle, Lock, Variable, GitBranch, Repeat, LogOut, User } from 'lucide-react';
 import type { Exercise, Category } from '@shared/schema';
 import { categoryNames } from '@shared/schema';
 
@@ -21,6 +23,8 @@ interface ExerciseSidebarProps {
   exercises: Exercise[];
   currentExerciseId: string;
   onSelectExercise: (exerciseId: string) => void;
+  username?: string;
+  onLogout?: () => void;
 }
 
 const categoryIcons: Record<Category, typeof Variable> = {
@@ -53,7 +57,7 @@ function DifficultyBadge({ difficulty }: { difficulty: Exercise['difficulty'] })
   );
 }
 
-export default function ExerciseSidebar({ exercises, currentExerciseId, onSelectExercise }: ExerciseSidebarProps) {
+export default function ExerciseSidebar({ exercises, currentExerciseId, onSelectExercise, username, onLogout }: ExerciseSidebarProps) {
   const [openCategories, setOpenCategories] = useState<Record<Category, boolean>>({
     variables: true,
     conditionals: true,
@@ -151,6 +155,28 @@ export default function ExerciseSidebar({ exercises, currentExerciseId, onSelect
           );
         })}
       </SidebarContent>
+      
+      {username && (
+        <SidebarFooter className="border-t border-sidebar-border p-3">
+          <div className="flex items-center justify-between gap-2 w-full">
+            <div className="flex items-center gap-2 min-w-0">
+              <User className="w-4 h-4 flex-shrink-0 text-muted-foreground" />
+              <span className="text-sm truncate text-muted-foreground">{username}</span>
+            </div>
+            {onLogout && (
+              <Button
+                size="icon"
+                variant="ghost"
+                onClick={onLogout}
+                data-testid="button-logout-sidebar"
+                className="flex-shrink-0"
+              >
+                <LogOut className="w-4 h-4" />
+              </Button>
+            )}
+          </div>
+        </SidebarFooter>
+      )}
     </Sidebar>
   );
 }

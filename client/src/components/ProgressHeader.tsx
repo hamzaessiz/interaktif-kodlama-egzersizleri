@@ -1,7 +1,7 @@
 import { Progress } from '@/components/ui/progress';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
-import { Moon, Sun, BarChart3 } from 'lucide-react';
+import { Moon, Sun, BarChart3, LogOut, User } from 'lucide-react';
 import type { ProgressData } from '@/lib/api';
 
 interface ProgressHeaderProps {
@@ -9,9 +9,11 @@ interface ProgressHeaderProps {
   onToggleDarkMode: () => void;
   onShowDashboard: () => void;
   progressData?: ProgressData;
+  username?: string;
+  onLogout?: () => void;
 }
 
-export default function ProgressHeader({ isDarkMode, onToggleDarkMode, onShowDashboard, progressData }: ProgressHeaderProps) {
+export default function ProgressHeader({ isDarkMode, onToggleDarkMode, onShowDashboard, progressData, username, onLogout }: ProgressHeaderProps) {
   const completed = progressData?.completed ?? 0;
   const total = progressData?.total ?? 16;
   const progressPercent = total > 0 ? (completed / total) * 100 : 0;
@@ -32,6 +34,12 @@ export default function ProgressHeader({ isDarkMode, onToggleDarkMode, onShowDas
       </div>
 
       <div className="flex items-center gap-1">
+        {username && (
+          <div className="flex items-center gap-2 px-3 py-1 rounded-md bg-sidebar/50 text-sm">
+            <User className="w-4 h-4" />
+            <span className="hidden sm:inline text-muted-foreground">{username}</span>
+          </div>
+        )}
         <Button 
           size="icon" 
           variant="ghost" 
@@ -48,6 +56,17 @@ export default function ProgressHeader({ isDarkMode, onToggleDarkMode, onShowDas
         >
           {isDarkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
         </Button>
+        {username && onLogout && (
+          <Button 
+            size="icon" 
+            variant="ghost" 
+            onClick={onLogout}
+            data-testid="button-logout"
+            title="Çıkış yap"
+          >
+            <LogOut className="w-4 h-4" />
+          </Button>
+        )}
       </div>
     </header>
   );

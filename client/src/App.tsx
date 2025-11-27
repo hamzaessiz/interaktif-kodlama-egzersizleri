@@ -14,6 +14,7 @@ import CodeEditor from '@/components/CodeEditor';
 import TestResults from '@/components/TestResults';
 import SuccessModal from '@/components/SuccessModal';
 import Dashboard from '@/components/Dashboard';
+import UsernameModal from '@/components/UsernameModal';
 
 import { fetchExercises, runTests, fetchProgress, saveCode, type ProgressData } from '@/lib/api';
 import type { Exercise, TestCase, Category } from '@shared/schema';
@@ -26,6 +27,13 @@ function LearningPlatform() {
     }
     return false;
   });
+  const [username, setUsername] = useState(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('username') || '';
+    }
+    return '';
+  });
+  const [showUsernameModal, setShowUsernameModal] = useState(!username);
   const [currentExerciseId, setCurrentExerciseId] = useState<string | null>(null);
   const [code, setCode] = useState('');
   const [hasRun, setHasRun] = useState(false);
@@ -157,6 +165,18 @@ function LearningPlatform() {
     setShowDashboard(false);
   }, [exercises]);
 
+  const handleSetUsername = useCallback((newUsername: string) => {
+    localStorage.setItem('username', newUsername);
+    setUsername(newUsername);
+    setShowUsernameModal(false);
+  }, []);
+
+  const handleLogout = useCallback(() => {
+    localStorage.removeItem('username');
+    setUsername('');
+    setShowUsernameModal(true);
+  }, []);
+
   const sidebarStyle = {
     '--sidebar-width': '18rem',
     '--sidebar-width-icon': '3rem',
@@ -188,6 +208,8 @@ function LearningPlatform() {
           exercises={exercises}
           currentExerciseId={currentExerciseId || ''}
           onSelectExercise={handleSelectExercise}
+          username={username}
+          onLogout={handleLogout}
         />
 
         <div className="flex flex-col flex-1 overflow-hidden w-full">
@@ -196,6 +218,8 @@ function LearningPlatform() {
             onToggleDarkMode={() => setIsDarkMode(!isDarkMode)}
             onShowDashboard={() => setShowDashboard(true)}
             progressData={progressData}
+            username={username}
+            onLogout={handleLogout}
           />
 
           <main className="flex-1 overflow-hidden p-2 sm:p-4">
@@ -240,6 +264,11 @@ function LearningPlatform() {
           onClose={() => setShowDashboard(false)}
           onContinue={handleContinueCategory}
           progressData={progressData}
+        />
+
+        <UsernameModal
+          open={showUsernameModal}
+          onSubmit={handleSetUsername}
         />
       </div>
     </SidebarProvider>
