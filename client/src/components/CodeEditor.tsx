@@ -10,58 +10,10 @@ interface CodeEditorProps {
   isRunning?: boolean;
 }
 
-// Simple highlight function - process strings first to protect them
-function highlightCode(code: string): string {
-  let html = code
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
-
-  // Protect strings and comments with placeholders
-  const protected_: Record<string, string> = {};
-  let idx = 0;
-
-  // Strings first
-  html = html.replace(/"(?:[^"\\]|\\.)*"/g, (m) => {
-    const id = `__STR${idx}__`;
-    protected_[id] = `<span style="color:#22c55e;">${m}</span>`;
-    idx++;
-    return id;
-  });
-
-  // Comments
-  html = html.replace(/\/\/.*/g, (m) => {
-    const id = `__COM${idx}__`;
-    protected_[id] = `<span style="color:#999999;">${m}</span>`;
-    idx++;
-    return id;
-  });
-
-  // Keywords
-  const keywords = 'using|namespace|class|public|private|protected|static|void|int|string|bool|double|float|char|var|const|if|else|switch|case|default|break|continue|return|for|foreach|while|do|in|new|true|false|null';
-  html = html.replace(new RegExp(`\\b(${keywords})\\b`, 'g'), '<span style="color:#3b82f6;">$1</span>');
-
-  // Numbers
-  html = html.replace(/\b(\d+(?:\.\d+)?)\b/g, '<span style="color:#eab308;">$1</span>');
-
-  // Namespaces
-  html = html.replace(/\b(Console|System|Math|String|Convert)\b/g, '<span style="color:#06b6d4;">$1</span>');
-
-  // Methods
-  html = html.replace(/\b(WriteLine|Write|Parse|ToString|ReadLine)\b/g, '<span style="color:#ec4899;">$1</span>');
-
-  // Restore protected sections
-  Object.entries(protected_).forEach(([id, replacement]) => {
-    html = html.split(id).join(replacement);
-  });
-
-  return html;
-}
-
 export default function CodeEditor({ code, onChange, onRun, onReset, isRunning = false }: CodeEditorProps) {
   const [fontSize, setFontSize] = useState(14);
-  const textareaRef = useRef<HTMLTextAreaElement>(null);
   const [lineCount, setLineCount] = useState(1);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
     setLineCount(code.split('\n').length);
@@ -133,20 +85,14 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
           ))}
         </div>
 
-        {/* Code Area */}
-        <div className="flex-1 relative overflow-hidden">
-          <pre
-            className="absolute inset-0 p-2 sm:p-3 font-mono whitespace-pre text-sm pointer-events-none overflow-hidden"
-            style={{ fontSize: `${fontSize}px`, lineHeight: '1.5', margin: 0 }}
-            aria-hidden="true"
-            dangerouslySetInnerHTML={{ __html: highlightCode(code) }}
-          />
+        {/* Code Area - Textarea only */}
+        <div className="flex-1 overflow-hidden">
           <textarea
             ref={textareaRef}
             value={code}
             onChange={(e) => onChange(e.target.value)}
             onKeyDown={handleKeyDown}
-            className="absolute inset-0 p-2 sm:p-3 font-mono resize-none bg-transparent text-transparent caret-foreground outline-none text-sm"
+            className="w-full h-full p-2 sm:p-3 font-mono resize-none bg-background text-foreground outline-none text-sm"
             style={{ fontSize: `${fontSize}px`, lineHeight: '1.5', margin: 0 }}
             spellCheck={false}
             data-testid="input-code-editor"
