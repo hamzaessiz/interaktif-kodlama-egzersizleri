@@ -2,8 +2,8 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { X } from 'lucide-react';
-import type { Exercise } from '@shared/schema';
+import { X, Plus, Trash2 } from 'lucide-react';
+import type { Exercise, TestCase } from '@shared/schema';
 
 interface ExerciseEditModalProps {
   exercise: Exercise | null | 'new';
@@ -25,6 +25,9 @@ export default function ExerciseEditModal({
   const [difficulty, setDifficulty] = useState(exercise && exercise !== 'new' ? exercise.difficulty : 'Kolay');
   const [category, setCategory] = useState(exercise && exercise !== 'new' ? exercise.category : 'variables');
   const [solution, setSolution] = useState(exercise && exercise !== 'new' ? exercise.solution : '');
+  const [instructions, setInstructions] = useState<string[]>(exercise && exercise !== 'new' ? exercise.instructions : []);
+  const [hints, setHints] = useState<string[]>(exercise && exercise !== 'new' ? exercise.hints : []);
+  const [testCases, setTestCases] = useState<TestCase[]>(exercise && exercise !== 'new' ? exercise.testCases : []);
 
   const handleSave = () => {
     if (!exercise) return;
@@ -41,9 +44,9 @@ export default function ExerciseEditModal({
           solution,
           difficulty: validDifficulty as any,
           category: category as any,
-          instructions: [],
-          hints: [],
-          testCases: [],
+          instructions,
+          hints,
+          testCases,
           status: 'in_progress',
         }
       : {
@@ -54,6 +57,9 @@ export default function ExerciseEditModal({
           solution,
           difficulty: validDifficulty as any,
           category: category as any,
+          instructions,
+          hints,
+          testCases,
         };
     
     onSave(newExercise);
@@ -153,6 +159,134 @@ export default function ExerciseEditModal({
               className="w-full px-3 py-2 border rounded-md bg-background resize-none h-32 font-mono text-sm"
               placeholder="Çözüm kodu"
             />
+          </div>
+
+          <div className="border-t pt-4">
+            <h3 className="font-semibold mb-3">Görev Adımları</h3>
+            <div className="space-y-2">
+              {instructions.map((inst, idx) => (
+                <div key={idx} className="flex gap-2 items-start">
+                  <input
+                    type="text"
+                    value={inst}
+                    onChange={(e) => {
+                      const newInstructions = [...instructions];
+                      newInstructions[idx] = e.target.value;
+                      setInstructions(newInstructions);
+                    }}
+                    className="flex-1 px-3 py-2 border rounded-md bg-background text-sm"
+                    placeholder={`Adım ${idx + 1}`}
+                  />
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    onClick={() => setInstructions(instructions.filter((_, i) => i !== idx))}
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </Button>
+                </div>
+              ))}
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => setInstructions([...instructions, ''])}
+              >
+                <Plus className="w-4 h-4 mr-2" /> Adım Ekle
+              </Button>
+            </div>
+          </div>
+
+          <div className="border-t pt-4">
+            <h3 className="font-semibold mb-3">İpuçları</h3>
+            <div className="space-y-2">
+              {hints.map((hint, idx) => (
+                <div key={idx} className="flex gap-2 items-start">
+                  <input
+                    type="text"
+                    value={hint}
+                    onChange={(e) => {
+                      const newHints = [...hints];
+                      newHints[idx] = e.target.value;
+                      setHints(newHints);
+                    }}
+                    className="flex-1 px-3 py-2 border rounded-md bg-background text-sm"
+                    placeholder={`İpucu ${idx + 1}`}
+                  />
+                  <Button
+                    size="icon"
+                    variant="ghost"
+                    onClick={() => setHints(hints.filter((_, i) => i !== idx))}
+                  >
+                    <Trash2 className="w-4 h-4" />
+                  </Button>
+                </div>
+              ))}
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => setHints([...hints, ''])}
+              >
+                <Plus className="w-4 h-4 mr-2" /> İpucu Ekle
+              </Button>
+            </div>
+          </div>
+
+          <div className="border-t pt-4">
+            <h3 className="font-semibold mb-3">Test Durumları</h3>
+            <div className="space-y-3">
+              {testCases.map((test, idx) => (
+                <div key={idx} className="border rounded-md p-3 space-y-2">
+                  <div className="flex justify-between items-start">
+                    <span className="text-sm font-medium">Test {idx + 1}</span>
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      onClick={() => setTestCases(testCases.filter((_, i) => i !== idx))}
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </Button>
+                  </div>
+                  <input
+                    type="text"
+                    value={test.description}
+                    onChange={(e) => {
+                      const newTests = [...testCases];
+                      newTests[idx].description = e.target.value;
+                      setTestCases(newTests);
+                    }}
+                    className="w-full px-3 py-2 border rounded-md bg-background text-sm"
+                    placeholder="Test açıklaması"
+                  />
+                  <textarea
+                    value={(test as any).input}
+                    onChange={(e) => {
+                      const newTests = [...testCases];
+                      (newTests[idx] as any).input = e.target.value;
+                      setTestCases(newTests);
+                    }}
+                    className="w-full px-3 py-2 border rounded-md bg-background text-sm resize-none h-16 font-mono"
+                    placeholder="Giriş"
+                  />
+                  <textarea
+                    value={(test as any).expected}
+                    onChange={(e) => {
+                      const newTests = [...testCases];
+                      (newTests[idx] as any).expected = e.target.value;
+                      setTestCases(newTests);
+                    }}
+                    className="w-full px-3 py-2 border rounded-md bg-background text-sm resize-none h-16 font-mono"
+                    placeholder="Beklenen çıkış"
+                  />
+                </div>
+              ))}
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => setTestCases([...testCases, { description: '', input: '', expected: '' } as any])}
+              >
+                <Plus className="w-4 h-4 mr-2" /> Test Ekle
+              </Button>
+            </div>
           </div>
 
           <div className="flex gap-2 justify-end pt-4">
