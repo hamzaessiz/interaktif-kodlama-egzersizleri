@@ -1,9 +1,60 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { X, Plus, Trash2 } from 'lucide-react';
 import type { Exercise, TestCase } from '@shared/schema';
+
+const BOILERPLATE_CODE = {
+  variables: {
+    starter: 'int number = 5;\nstring message = "Merhaba";',
+    solution: 'int number = 10;\nstring message = "Merhaba, Dünya!";'
+  },
+  operators: {
+    starter: 'int a = 10;\nint b = 5;\nint result = a + b;',
+    solution: 'int a = 10;\nint b = 5;\nint result = a + b;\nConsole.WriteLine(result);'
+  },
+  conditionals: {
+    starter: 'int age = 18;\nif (age >= 18) {\n  Console.WriteLine("Yetişkin");\n}',
+    solution: 'int age = 18;\nif (age >= 18) {\n  Console.WriteLine("Yetişkin");\n} else {\n  Console.WriteLine("Reşit değil");\n}'
+  },
+  loops: {
+    starter: 'for (int i = 0; i < 5; i++) {\n  Console.WriteLine(i);\n}',
+    solution: 'for (int i = 0; i < 5; i++) {\n  Console.WriteLine(i);\n}'
+  },
+  functions: {
+    starter: 'static int Add(int a, int b) {\n  return a + b;\n}',
+    solution: 'static int Add(int a, int b) {\n  return a + b;\n}\nConsole.WriteLine(Add(3, 5));'
+  },
+  py_variables: {
+    starter: 'number = 5\nmessage = "Merhaba"',
+    solution: 'number = 10\nmessage = "Merhaba, Dünya!"\nprint(message)'
+  },
+  py_operators: {
+    starter: 'a = 10\nb = 5\nresult = a + b',
+    solution: 'a = 10\nb = 5\nresult = a + b\nprint(result)'
+  },
+  py_conditionals: {
+    starter: 'age = 18\nif age >= 18:\n    print("Yetişkin")',
+    solution: 'age = 18\nif age >= 18:\n    print("Yetişkin")\nelse:\n    print("Reşit değil")'
+  },
+  py_loops: {
+    starter: 'for i in range(5):\n    print(i)',
+    solution: 'for i in range(5):\n    print(i)'
+  },
+  py_functions: {
+    starter: 'def add(a, b):\n    return a + b',
+    solution: 'def add(a, b):\n    return a + b\nprint(add(3, 5))'
+  },
+  py_lists: {
+    starter: 'my_list = [1, 2, 3]\nprint(my_list[0])',
+    solution: 'my_list = [1, 2, 3]\nmy_list.append(4)\nprint(my_list)'
+  },
+  py_dictionaries: {
+    starter: 'my_dict = {"ad": "Ali", "yaş": 25}\nprint(my_dict["ad"])',
+    solution: 'my_dict = {"ad": "Ali", "yaş": 25}\nmy_dict["şehir"] = "İstanbul"\nprint(my_dict)'
+  }
+} as const;
 
 interface ExerciseEditModalProps {
   exercise: Exercise | null | 'new';
@@ -28,6 +79,15 @@ export default function ExerciseEditModal({
   const [instructions, setInstructions] = useState<string[]>(exercise && exercise !== 'new' ? exercise.instructions : []);
   const [hints, setHints] = useState<string[]>(exercise && exercise !== 'new' ? exercise.hints : []);
   const [testCases, setTestCases] = useState<TestCase[]>(exercise && exercise !== 'new' ? exercise.testCases : []);
+
+  // Auto-fill boilerplate code when category changes
+  useEffect(() => {
+    const key = category as keyof typeof BOILERPLATE_CODE;
+    if (BOILERPLATE_CODE[key]) {
+      setStarterCode(BOILERPLATE_CODE[key].starter);
+      setSolution(BOILERPLATE_CODE[key].solution);
+    }
+  }, [category]);
 
   const handleSave = () => {
     if (!exercise) return;
