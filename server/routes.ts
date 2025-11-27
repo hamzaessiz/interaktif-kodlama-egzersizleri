@@ -311,6 +311,48 @@ export async function registerRoutes(
     }
   });
 
+  // Bulk insert exercises from files
+  app.post("/api/admin/exercises/bulk", async (req, res) => {
+    try {
+      const adminUserId = req.headers['x-user-id'] as string;
+      const MASTER_ADMIN_ID = 'da8f90fc-540b-4faa-ae0e-8531f4c4d251';
+      
+      if (adminUserId !== MASTER_ADMIN_ID) {
+        return res.status(403).json({ error: "Unauthorized" });
+      }
+
+      // Convert Exercise format to ExerciseRecord format for DB
+      const toDBFormat = (ex: typeof exercises[0]) => ({
+        id: ex.id,
+        title: ex.title,
+        category: ex.category,
+        difficulty: ex.difficulty,
+        description: ex.description,
+        instructions: JSON.stringify(ex.instructions),
+        hints: JSON.stringify(ex.hints),
+        starterCode: ex.starterCode,
+        solution: ex.solution,
+        testCases: JSON.stringify(ex.testCases),
+      });
+
+      const existingExercises = await storage.getAllExercises();
+      const existingIds = new Set(existingExercises.map(e => e.id));
+      
+      let inserted = 0;
+      for (const exercise of exercises) {
+        if (!existingIds.has(exercise.id)) {
+          await storage.createExercise(toDBFormat(exercise));
+          inserted++;
+        }
+      }
+
+      res.json({ success: true, inserted, total: exercises.length });
+    } catch (error) {
+      console.error("Error bulk inserting exercises:", error);
+      res.status(500).json({ error: "Internal server error" });
+    }
+  });
+
   app.get("/api/admin/exercises", async (req, res) => {
     try {
       const adminUserId = req.headers['x-user-id'] as string;
@@ -321,10 +363,20 @@ export async function registerRoutes(
       }
 
       const dbExercises = await storage.getAllExercises();
-      res.json(dbExercises);
+      
+      // Convert DB format back to Exercise format for frontend
+      const converted = dbExercises.map(ex => ({
+        ...ex,
+        instructions: typeof ex.instructions === 'string' ? JSON.parse(ex.instructions) : ex.instructions,
+        hints: typeof ex.hints === 'string' ? JSON.parse(ex.hints) : ex.hints,
+        testCases: typeof ex.testCases === 'string' ? JSON.parse(ex.testCases) : ex.testCases,
+        status: 'in_progress' as const,
+      }));
+
+      res.json(converted);
     } catch (error) {
       console.error("Error fetching exercises:", error);
-      res.json(exercises);
+      res.json(exercises.map(e => ({ ...e, status: 'in_progress' as const })));
     }
   });
 

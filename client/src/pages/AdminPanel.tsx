@@ -1,13 +1,14 @@
 import { useState, useEffect } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useMutation } from '@tanstack/react-query';
 import { useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
-import { Trash2, Edit2, Shield, Search, Plus } from 'lucide-react';
+import { Trash2, Edit2, Shield, Search, Plus, Download } from 'lucide-react';
 import { queryClient } from '@/lib/queryClient';
 import ExerciseEditModal from './ExerciseEditModal';
+import { useToast } from '@/hooks/use-toast';
 import type { Exercise } from '@shared/schema';
 
 export default function AdminPanel() {
@@ -35,6 +36,7 @@ export default function AdminPanel() {
 
   const isMasterAdmin = currentUser?.isMasterAdmin;
   const isEditor = currentUser?.isAdmin && !isMasterAdmin;
+  const { toast } = useToast();
 
   // Redirect if not authorized
   useEffect(() => {
@@ -43,6 +45,25 @@ export default function AdminPanel() {
       navigate('/');
     }
   }, [currentUser, userLoading, isMasterAdmin, isEditor, navigate]);
+
+  // Bulk import exercises mutation
+  const { mutate: bulkImport, isPending: isImporting } = useMutation({
+    mutationFn: async () => {
+      const res = await fetch('/api/admin/exercises/bulk', {
+        method: 'POST',
+        headers: { 'x-user-id': userId || '' },
+      });
+      if (!res.ok) throw new Error('Import failed');
+      return res.json();
+    },
+    onSuccess: (data) => {
+      toast({ title: `${data.inserted} egzersiz eklendi` });
+      queryClient.invalidateQueries({ queryKey: ['/api/admin/exercises'] });
+    },
+    onError: () => {
+      toast({ title: 'Hata', description: 'Egzersiz ekleme başarısız', variant: 'destructive' });
+    },
+  });
 
   // Only fetch users if master admin
   const { data: users = [], isLoading: usersLoading } = useQuery({
@@ -507,15 +528,27 @@ export default function AdminPanel() {
           {/* Exercises Tab - Responsive */}
           {activeTab === 'exercises' && (
             <div className="space-y-4">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-                <Input
-                  placeholder="Egzersiz ara..."
-                  value={searchExercise}
-                  onChange={(e) => setSearchExercise(e.target.value)}
-                  className="pl-10"
-                  data-testid="input-search-exercises"
-                />
+              <div className="flex gap-2">
+                <div className="relative flex-1">
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                  <Input
+                    placeholder="Egzersiz ara..."
+                    value={searchExercise}
+                    onChange={(e) => setSearchExercise(e.target.value)}
+                    className="pl-10"
+                    data-testid="input-search-exercises"
+                  />
+                </div>
+                <Button
+                  onClick={() => bulkImport()}
+                  disabled={isImporting || exercises.length > 0}
+                  variant="outline"
+                  size="sm"
+                  data-testid="button-bulk-import"
+                >
+                  <Download className="w-4 h-4 mr-1" />
+                  {isImporting ? 'Yükleniyor...' : 'Egzersizleri Yükle'}
+                </Button>
               </div>
               {exercisesLoading ? (
                 <Card className="p-4 text-center text-muted-foreground">
