@@ -75,6 +75,8 @@ function LearningPlatform() {
     queryFn: fetchExercises,
   });
 
+  const difficultyOrder: Record<string, number> = { 'Kolay': 0, 'Orta': 1, 'Zor': 2 };
+  
   const filteredExercises = exercises
     .filter(ex => {
       const isCSharp = ex.category && !ex.category.startsWith('py_');
@@ -84,9 +86,8 @@ function LearningPlatform() {
       return true;
     })
     .sort((a, b) => {
-      const difficultyOrder = { 'Kolay': 0, 'Orta': 1, 'Zor': 2 };
-      const aDiff = difficultyOrder[a.difficulty as keyof typeof difficultyOrder] ?? 999;
-      const bDiff = difficultyOrder[b.difficulty as keyof typeof difficultyOrder] ?? 999;
+      const aDiff = difficultyOrder[a.difficulty] ?? 999;
+      const bDiff = difficultyOrder[b.difficulty] ?? 999;
       return aDiff - bDiff;
     });
 
