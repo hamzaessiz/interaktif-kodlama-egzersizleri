@@ -17,60 +17,62 @@ const csharpKeywords = [
   'for', 'foreach', 'while', 'do', 'in', 'new', 'true', 'false', 'null',
 ];
 
-// CSS colors mapped from theme
-const colors = {
-  comment: '#999999',
-  string: '#22c55e',
-  keyword: '#3b82f6',
-  number: '#eab308',
-  namespace: '#06b6d4',
-  method: '#ec4899',
-};
+function escapeHtml(text: string): string {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
 
 function highlightCSharp(code: string): string {
-  let highlighted = code
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;');
+  // Split by lines to handle comments that go to end of line
+  const lines = code.split('\n').map(line => {
+    let highlighted = line;
+    
+    // First escape HTML special chars
+    highlighted = highlighted
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+    
+    // Track positions of processed sections to avoid double-processing
+    const processed: Array<[number, number]> = [];
+    
+    // Process comments (// to end of line)
+    const commentMatch = highlighted.match(/\/\/.*/);
+    if (commentMatch && commentMatch.index !== undefined) {
+      const start = commentMatch.index;
+      const end = start + commentMatch[0].length;
+      highlighted = highlighted.slice(0, start) + 
+        `<span style="color:#999999;">${commentMatch[0]}</span>` + 
+        highlighted.slice(end);
+      processed.push([start, end]);
+      return highlighted;
+    }
+    
+    // Helper to check if position is in processed section
+    const isProcessed = (pos: number) => processed.some(([s, e]) => pos >= s && pos < e);
+    
+    // Process strings
+    const stringRegex = /"(?:[^"\\]|\\.)*"/g;
+    highlighted = highlighted.replace(stringRegex, match => `<span style="color:#22c55e;">${match}</span>`);
+    
+    // Process keywords
+    const keywordPattern = new RegExp(`\\b(${csharpKeywords.join('|')})\\b`, 'g');
+    highlighted = highlighted.replace(keywordPattern, match => `<span style="color:#3b82f6;">${match}</span>`);
+    
+    // Process numbers
+    highlighted = highlighted.replace(/\b(\d+\.?\d*)\b/g, match => `<span style="color:#eab308;">${match}</span>`);
+    
+    // Process namespaces
+    highlighted = highlighted.replace(/\b(Console|System|Math|String|Convert)\b/g, match => `<span style="color:#06b6d4;">${match}</span>`);
+    
+    // Process methods
+    highlighted = highlighted.replace(/\b(WriteLine|Write|Parse|ToString)\b/g, match => `<span style="color:#ec4899;">${match}</span>`);
+    
+    return highlighted;
+  });
   
-  // Comments
-  highlighted = highlighted.replace(
-    /(\/\/.*$)/gm, 
-    `<span style="color: ${colors.comment};">$1</span>`
-  );
-  
-  // Strings
-  highlighted = highlighted.replace(
-    /("(?:[^"\\]|\\.)*")/g, 
-    `<span style="color: ${colors.string};">$1</span>`
-  );
-  
-  // Keywords
-  const keywordPattern = new RegExp(`\\b(${csharpKeywords.join('|')})\\b`, 'g');
-  highlighted = highlighted.replace(
-    keywordPattern, 
-    `<span style="color: ${colors.keyword};">$1</span>`
-  );
-  
-  // Numbers
-  highlighted = highlighted.replace(
-    /\b(\d+\.?\d*)\b/g, 
-    `<span style="color: ${colors.number};">$1</span>`
-  );
-  
-  // Namespaces (System, Console, etc.)
-  highlighted = highlighted.replace(
-    /\b(Console|System|Math|String|Convert)\b/g, 
-    `<span style="color: ${colors.namespace};">$1</span>`
-  );
-  
-  // Methods
-  highlighted = highlighted.replace(
-    /\b(WriteLine|Write|Parse|ToString)\b/g, 
-    `<span style="color: ${colors.method};">$1</span>`
-  );
-  
-  return highlighted;
+  return lines.join('\n');
 }
 
 export default function CodeEditor({ code, onChange, onRun, onReset, isRunning = false }: CodeEditorProps) {
