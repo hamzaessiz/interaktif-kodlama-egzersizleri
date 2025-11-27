@@ -299,39 +299,53 @@ export default function AdminPanel() {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {exercises
                   .filter((exercise: any) =>
-                    exercise.title.toLowerCase().includes(searchExercise.toLowerCase()) ||
-                    exercise.category.toLowerCase().includes(searchExercise.toLowerCase())
+                    exercise.title?.toLowerCase().includes(searchExercise.toLowerCase()) ||
+                    exercise.category?.toLowerCase().includes(searchExercise.toLowerCase())
                   )
-                  .map((exercise: any) => (
-                  <Card key={exercise.id} className="p-4">
-                    <div className="space-y-3">
-                      <h3 className="font-semibold">{exercise.title}</h3>
-                      <div className="flex gap-2 flex-wrap">
-                        <Badge variant="outline" className="text-xs">{exercise.category}</Badge>
-                        <Badge variant="outline" className="text-xs">{exercise.difficulty}</Badge>
+                  .map((exercise: any) => {
+                    const convertedEx = {
+                      ...exercise,
+                      instructions: typeof exercise.instructions === 'string' ? JSON.parse(exercise.instructions) : exercise.instructions || [],
+                      hints: typeof exercise.hints === 'string' ? JSON.parse(exercise.hints) : exercise.hints || [],
+                      testCases: typeof exercise.testCases === 'string' ? JSON.parse(exercise.testCases) : exercise.testCases || [],
+                      status: exercise.status || 'in_progress' as const,
+                    };
+                    return (
+                    <Card key={exercise.id} className="p-4 flex flex-col">
+                      <div className="space-y-3 flex-1">
+                        <div>
+                          <h3 className="font-bold text-base">{exercise.title}</h3>
+                          <p className="text-xs text-muted-foreground mt-1">{exercise.description}</p>
+                        </div>
+                        <div className="flex gap-2 flex-wrap">
+                          <Badge variant="outline" className="text-xs">{exercise.category}</Badge>
+                          <Badge variant="outline" className="text-xs">{exercise.difficulty}</Badge>
+                        </div>
                       </div>
-                      <div className="flex gap-2 pt-2">
+                      <div className="flex gap-2 pt-3 border-t">
                         <Button 
-                          size="icon" 
-                          variant="ghost"
+                          variant="outline"
+                          size="sm"
                           className="flex-1"
-                          onClick={() => setEditingExercise(exercise)}
+                          onClick={() => setEditingExercise(convertedEx)}
+                          data-testid={`button-edit-exercise-${exercise.id}`}
                         >
-                          <Edit2 className="w-4 h-4" />
+                          <Edit2 className="w-4 h-4 mr-1" />
+                          Düzenle
                         </Button>
                         <Button
-                          size="icon"
                           variant="ghost"
-                          className="text-destructive hover:text-destructive flex-1"
+                          size="sm"
+                          className="text-destructive hover:text-destructive"
                           onClick={() => handleDeleteExercise(exercise.id)}
                           data-testid={`button-delete-exercise-${exercise.id}`}
                         >
                           <Trash2 className="w-4 h-4" />
                         </Button>
                       </div>
-                    </div>
-                  </Card>
-                  ))}
+                    </Card>
+                  );
+                  })}
               </div>
             ) : (
               <Card className="p-4 text-center text-muted-foreground">
@@ -574,39 +588,53 @@ export default function AdminPanel() {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                   {exercises
                     .filter((exercise: any) =>
-                      exercise.title.toLowerCase().includes(searchExercise.toLowerCase()) ||
-                      exercise.category.toLowerCase().includes(searchExercise.toLowerCase())
+                      exercise.title?.toLowerCase().includes(searchExercise.toLowerCase()) ||
+                      exercise.category?.toLowerCase().includes(searchExercise.toLowerCase())
                     )
-                    .map((exercise: any) => (
-                  <Card key={exercise.id} className="p-4">
-                    <div className="space-y-3">
-                      <h3 className="font-semibold">{exercise.title}</h3>
-                      <div className="flex gap-2 flex-wrap">
-                        <Badge variant="outline" className="text-xs">{exercise.category}</Badge>
-                        <Badge variant="outline" className="text-xs">{exercise.difficulty}</Badge>
-                      </div>
-                      <div className="flex gap-2 pt-2">
-                        <Button 
-                          size="icon" 
-                          variant="ghost"
-                          className="flex-1"
-                          onClick={() => setEditingExercise(exercise)}
-                        >
-                          <Edit2 className="w-4 h-4" />
-                        </Button>
-                        <Button
-                          size="icon"
-                          variant="ghost"
-                          className="text-destructive hover:text-destructive flex-1"
-                          onClick={() => handleDeleteExercise(exercise.id)}
-                          data-testid={`button-delete-exercise-${exercise.id}`}
-                        >
-                          <Trash2 className="w-4 h-4" />
-                        </Button>
-                      </div>
-                    </div>
-                  </Card>
-                    ))}
+                    .map((exercise: any) => {
+                      const convertedEx = {
+                        ...exercise,
+                        instructions: typeof exercise.instructions === 'string' ? JSON.parse(exercise.instructions) : exercise.instructions || [],
+                        hints: typeof exercise.hints === 'string' ? JSON.parse(exercise.hints) : exercise.hints || [],
+                        testCases: typeof exercise.testCases === 'string' ? JSON.parse(exercise.testCases) : exercise.testCases || [],
+                        status: exercise.status || 'in_progress' as const,
+                      };
+                      return (
+                      <Card key={exercise.id} className="p-4 flex flex-col">
+                        <div className="space-y-3 flex-1">
+                          <div>
+                            <h3 className="font-bold text-base">{exercise.title}</h3>
+                            <p className="text-xs text-muted-foreground mt-1">{exercise.description}</p>
+                          </div>
+                          <div className="flex gap-2 flex-wrap">
+                            <Badge variant="outline" className="text-xs">{exercise.category}</Badge>
+                            <Badge variant="outline" className="text-xs">{exercise.difficulty}</Badge>
+                          </div>
+                        </div>
+                        <div className="flex gap-2 pt-3 border-t">
+                          <Button 
+                            variant="outline"
+                            size="sm"
+                            className="flex-1"
+                            onClick={() => setEditingExercise(convertedEx)}
+                            data-testid={`button-edit-exercise-${exercise.id}`}
+                          >
+                            <Edit2 className="w-4 h-4 mr-1" />
+                            Düzenle
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            className="text-destructive hover:text-destructive"
+                            onClick={() => handleDeleteExercise(exercise.id)}
+                            data-testid={`button-delete-exercise-${exercise.id}`}
+                          >
+                            <Trash2 className="w-4 h-4" />
+                          </Button>
+                        </div>
+                      </Card>
+                    );
+                    })}
                 </div>
               ) : (
                 <Card className="p-4 text-center text-muted-foreground">
@@ -645,39 +673,53 @@ export default function AdminPanel() {
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {exercises
                   .filter((exercise: any) =>
-                    exercise.title.toLowerCase().includes(searchExercise.toLowerCase()) ||
-                    exercise.category.toLowerCase().includes(searchExercise.toLowerCase())
+                    exercise.title?.toLowerCase().includes(searchExercise.toLowerCase()) ||
+                    exercise.category?.toLowerCase().includes(searchExercise.toLowerCase())
                   )
-                  .map((exercise: any) => (
-                  <Card key={exercise.id} className="p-4">
-                    <div className="space-y-3">
-                      <h3 className="font-semibold">{exercise.title}</h3>
-                      <div className="flex gap-2 flex-wrap">
-                        <Badge variant="outline" className="text-xs">{exercise.category}</Badge>
-                        <Badge variant="outline" className="text-xs">{exercise.difficulty}</Badge>
+                  .map((exercise: any) => {
+                    const convertedEx = {
+                      ...exercise,
+                      instructions: typeof exercise.instructions === 'string' ? JSON.parse(exercise.instructions) : exercise.instructions || [],
+                      hints: typeof exercise.hints === 'string' ? JSON.parse(exercise.hints) : exercise.hints || [],
+                      testCases: typeof exercise.testCases === 'string' ? JSON.parse(exercise.testCases) : exercise.testCases || [],
+                      status: exercise.status || 'in_progress' as const,
+                    };
+                    return (
+                    <Card key={exercise.id} className="p-4 flex flex-col">
+                      <div className="space-y-3 flex-1">
+                        <div>
+                          <h3 className="font-bold text-base">{exercise.title}</h3>
+                          <p className="text-xs text-muted-foreground mt-1">{exercise.description}</p>
+                        </div>
+                        <div className="flex gap-2 flex-wrap">
+                          <Badge variant="outline" className="text-xs">{exercise.category}</Badge>
+                          <Badge variant="outline" className="text-xs">{exercise.difficulty}</Badge>
+                        </div>
                       </div>
-                      <div className="flex gap-2 pt-2">
+                      <div className="flex gap-2 pt-3 border-t">
                         <Button 
-                          size="icon" 
-                          variant="ghost"
+                          variant="outline"
+                          size="sm"
                           className="flex-1"
-                          onClick={() => setEditingExercise(exercise)}
+                          onClick={() => setEditingExercise(convertedEx)}
+                          data-testid={`button-edit-exercise-${exercise.id}`}
                         >
-                          <Edit2 className="w-4 h-4" />
+                          <Edit2 className="w-4 h-4 mr-1" />
+                          Düzenle
                         </Button>
                         <Button
-                          size="icon"
                           variant="ghost"
-                          className="text-destructive hover:text-destructive flex-1"
+                          size="sm"
+                          className="text-destructive hover:text-destructive"
                           onClick={() => handleDeleteExercise(exercise.id)}
                           data-testid={`button-delete-exercise-${exercise.id}`}
                         >
                           <Trash2 className="w-4 h-4" />
                         </Button>
                       </div>
-                    </div>
-                  </Card>
-                  ))}
+                    </Card>
+                  );
+                  })}
               </div>
             ) : (
               <Card className="p-4 text-center text-muted-foreground">
