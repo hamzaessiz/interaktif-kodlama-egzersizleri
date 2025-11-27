@@ -16,6 +16,16 @@ const csharpSuggestions = [
   'Array', 'List', 'String', 'Random',
 ];
 
+const pythonSuggestions = [
+  'def', 'class', 'if', 'elif', 'else', 'for', 'while', 'break', 'continue', 'return', 'pass',
+  'import', 'from', 'as', 'try', 'except', 'finally', 'raise', 'with', 'lambda', 'yield',
+  'True', 'False', 'None', 'and', 'or', 'not', 'in', 'is',
+  'print', 'len', 'range', 'str', 'int', 'float', 'bool', 'list', 'dict', 'tuple', 'set',
+  'append', 'extend', 'insert', 'remove', 'pop', 'clear', 'index', 'count', 'sort', 'reverse',
+  'split', 'join', 'strip', 'replace', 'find', 'format',
+  'open', 'read', 'write', 'close', 'enumerate', 'zip', 'map', 'filter',
+];
+
 const autoCloseChars: Record<string, string> = {
   '(': ')',
   '[': ']',
@@ -57,7 +67,9 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
   const getFilteredSuggestions = useCallback((word: string) => {
     if (word.length < 1) return [];
     const lower = word.toLowerCase();
-    const allSuggestions = [...csharpSuggestions, ...variableNames];
+    const isPython = code.includes('def ') || code.includes('print(') || code.includes('import ') || code.startsWith('#');
+    const suggestionList = isPython ? pythonSuggestions : csharpSuggestions;
+    const allSuggestions = [...suggestionList, ...variableNames];
     return allSuggestions
       .filter(s => s.toLowerCase().startsWith(lower))
       .sort((a, b) => {
@@ -67,7 +79,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
         if (!a.includes('.') && b.includes('.')) return 1;
         return a.length - b.length;
       });
-  }, [variableNames]);
+  }, [variableNames, code]);
 
   const calculateSuggestionPosition = useCallback(() => {
     const textarea = textareaRef.current;

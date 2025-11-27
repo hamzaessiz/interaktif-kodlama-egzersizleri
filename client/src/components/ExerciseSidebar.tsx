@@ -69,6 +69,7 @@ function DifficultyBadge({ difficulty }: { difficulty: Exercise['difficulty'] })
 }
 
 export default function ExerciseSidebar({ exercises, currentExerciseId, onSelectExercise, username, onLogout }: ExerciseSidebarProps) {
+  const [activeTab, setActiveTab] = useState<'csharp' | 'python'>('csharp');
   const [openCategories, setOpenCategories] = useState<Record<Category, boolean>>({
     variables: true,
     operators: false,
@@ -85,7 +86,9 @@ export default function ExerciseSidebar({ exercises, currentExerciseId, onSelect
     py_dictionaries: false,
   });
 
-  const categories: Category[] = ['variables', 'operators', 'conditionals', 'loops', 'functions', 'classes', 'py_variables', 'py_operators', 'py_conditionals', 'py_loops', 'py_functions', 'py_lists', 'py_dictionaries'];
+  const csharpCategories: Category[] = ['variables', 'operators', 'conditionals', 'loops', 'functions', 'classes'];
+  const pythonCategories: Category[] = ['py_variables', 'py_operators', 'py_conditionals', 'py_loops', 'py_functions', 'py_lists', 'py_dictionaries'];
+  const categories = activeTab === 'csharp' ? csharpCategories : pythonCategories;
 
   const toggleCategory = (category: Category) => {
     setOpenCategories(prev => ({ ...prev, [category]: !prev[category] }));
@@ -104,15 +107,19 @@ export default function ExerciseSidebar({ exercises, currentExerciseId, onSelect
 
   return (
     <Sidebar>
-      <SidebarHeader className="border-b border-sidebar-border p-4">
+      <SidebarHeader className="border-b border-sidebar-border p-4 space-y-3">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-md bg-primary flex items-center justify-center">
-            <span className="text-primary-foreground font-bold text-sm">C#</span>
+            <span className="text-primary-foreground font-bold text-sm">✦</span>
           </div>
           <div>
-            <h1 className="font-semibold text-sm">C# Öğren</h1>
-            <p className="text-xs text-muted-foreground">İnteraktif Eğitim</p>
+            <h1 className="font-semibold text-sm">İnteraktif Eğitim</h1>
+            <p className="text-xs text-muted-foreground">Egzersizler</p>
           </div>
+        </div>
+        <div className="flex gap-2 bg-sidebar-accent/20 p-1 rounded">
+          <button onClick={() => setActiveTab('csharp')} className={`flex-1 py-1.5 text-xs font-medium rounded transition-colors ${activeTab === 'csharp' ? 'bg-sidebar-accent text-sidebar-accent-foreground' : 'text-muted-foreground hover:text-foreground'}`} data-testid="tab-csharp">C#</button>
+          <button onClick={() => setActiveTab('python')} className={`flex-1 py-1.5 text-xs font-medium rounded transition-colors ${activeTab === 'python' ? 'bg-sidebar-accent text-sidebar-accent-foreground' : 'text-muted-foreground hover:text-foreground'}`} data-testid="tab-python">Python</button>
         </div>
       </SidebarHeader>
 
