@@ -1,5 +1,5 @@
 import type { Exercise, TestCase } from "@shared/schema";
-import { csharpExercises } from "./exercises/csharp/index";
+import { csharpExercises } from "./exercises-csharp";
 import { pythonExercises } from "./exercises-python";
 
 export const exercises: Exercise[] = [
