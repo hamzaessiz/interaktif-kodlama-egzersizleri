@@ -83,7 +83,7 @@ export interface Exercise {
   instructions: string[];
   hints: string[];
   starterCode: string;
-  solution: string;
+  solution?: string;
   testCases: TestCase[];
   status: ExerciseStatus;
 }
