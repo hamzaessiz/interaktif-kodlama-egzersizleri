@@ -1,5 +1,5 @@
 import type { Exercise, TestCase } from "@shared/schema";
-import { csharpExercises } from "./exercises-csharp";
+import { csharpExercises, validateCode as csharpValidateCode } from "./exercises-csharp";
 import { pythonExercises } from "./exercises-python";
 
 export const exercises: Exercise[] = [
@@ -7,16 +7,10 @@ export const exercises: Exercise[] = [
   ...pythonExercises,
 ];
 
-export function getExerciseById(id: string): Exercise | undefined {
-  return exercises.find(e => e.id === id);
+export function validateCode(exerciseId: string, code: string): TestCase[] {
+  return csharpValidateCode(exerciseId, code);
 }
 
-export function validateCode(exerciseId: string, code: string): TestCase[] {
-  const exercise = getExerciseById(exerciseId);
-  if (!exercise) return [];
-  
-  return exercise.testCases.map(tc => ({
-    ...tc,
-    passed: tc.pattern ? new RegExp(tc.pattern).test(code) : false,
-  } as TestCase));
+export function getExerciseById(id: string): Exercise | undefined {
+  return exercises.find(e => e.id === id);
 }
