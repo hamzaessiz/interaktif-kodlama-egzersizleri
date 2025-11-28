@@ -367,7 +367,7 @@ export async function registerRoutes(
         instructions: JSON.stringify(ex.instructions),
         hints: JSON.stringify(ex.hints),
         starterCode: ex.starterCode,
-        solution: ex.solution,
+        solution: ex.solution || "",
         testCases: JSON.stringify(ex.testCases),
       });
 
