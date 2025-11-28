@@ -1804,7 +1804,7 @@ class Program
     status: "locked",
   },
 
-  // LOOPS - 10 KOLAY
+// LOOPS - 10 KOLAY
   {
     id: "loop-1",
     title: "For Döngüsü Temel",
@@ -1813,7 +1813,10 @@ class Program
     description: "for döngüsünün temelini öğrenin.",
     instructions: ["for (int i = 1; i <= 5; i++) ile 1'den 5'e kadar yazdırın"],
     hints: ["for (başlangıç; koşul; artış)"],
-    starterCode: `for (int i = 1; i <= 5; i++)\n{\n    Console.WriteLine(i);\n}`,
+    starterCode: `for (int i = 1; i <= 5; i++)
+{
+    Console.WriteLine(i);
+}`,
     testCases: [{ id: "t1", name: "for var mı?", description: "for döngüsü", expected: "for", pattern: "for\\s*\\(" }],
     status: "locked",
   },
@@ -1825,7 +1828,12 @@ class Program
     description: "while döngüsünün temelini öğrenin.",
     instructions: ["int i = 1; ile başla", "while (i <= 5) ile 1'den 5'e kadar yazdırın", "i++ ile arttır"],
     hints: ["while (koşul) { kod }"],
-    starterCode: `int i = 1;\nwhile (i <= 5)\n{\n    Console.WriteLine(i);\n    i++;\n}`,
+    starterCode: `int i = 1;
+while (i <= 5)
+{
+    Console.WriteLine(i);
+    i++;
+}`,
     testCases: [{ id: "t1", name: "while var mı?", description: "while döngüsü", expected: "while", pattern: "while\\s*\\(" }],
     status: "locked",
   },
@@ -1837,7 +1845,12 @@ class Program
     description: "do-while döngüsünü öğrenin.",
     instructions: ["do-while ile en az bir kez çalışan döngü yapın", "1'den 3'e kadar yazdırın"],
     hints: ["do { kod } while (koşul);"],
-    starterCode: `int i = 1;\ndo\n{\n    Console.WriteLine(i);\n    i++;\n} while (i <= 3);`,
+    starterCode: `int i = 1;
+do
+{
+    Console.WriteLine(i);
+    i++;
+} while (i <= 3);`,
     testCases: [{ id: "t1", name: "do-while var mı?", description: "do-while", expected: "do", pattern: "do\\s*\\{" }],
     status: "locked",
   },
@@ -1849,7 +1862,11 @@ class Program
     description: "Dizi elemanlarını for ile yazdırın.",
     instructions: ["int[] sayilar = {1, 2, 3} oluşturun", "for döngüsü ile tüm elemanları yazdırın"],
     hints: ["for (int i = 0; i < array.Length; i++)"],
-    starterCode: `int[] sayilar = {1, 2, 3};\nfor (int i = 0; i < sayilar.Length; i++)\n{\n    Console.WriteLine(sayilar[i]);\n}`,
+    starterCode: `int[] sayilar = {1, 2, 3};
+for (int i = 0; i < sayilar.Length; i++)
+{
+    Console.WriteLine(sayilar[i]);
+}`,
     testCases: [{ id: "t1", name: "Dizi var mı?", description: "array", expected: "[]", pattern: "\\[" }],
     status: "locked",
   },
@@ -1861,7 +1878,11 @@ class Program
     description: "foreach ile kolayca dizi yazdırın.",
     instructions: ["int[] sayilar = {10, 20, 30}", "foreach (int sayi in sayilar) ile yazdırın"],
     hints: ["foreach (type variable in collection)"],
-    starterCode: `int[] sayilar = {10, 20, 30};\nforeach (int sayi in sayilar)\n{\n    Console.WriteLine(sayi);\n}`,
+    starterCode: `int[] sayilar = {10, 20, 30};
+foreach (int sayi in sayilar)
+{
+    Console.WriteLine(sayi);
+}`,
     testCases: [{ id: "t1", name: "foreach var mı?", description: "foreach", expected: "foreach", pattern: "foreach\\s*\\(" }],
     status: "locked",
   },
@@ -1873,7 +1894,14 @@ class Program
     description: "İç içe döngülerle tabloyu yazdırın.",
     instructions: ["Dış döngü: 3 satır", "İç döngü: 3 sütun", "Toplam 9 yıldız yazdırın"],
     hints: ["İç içe döngü pattern"],
-    starterCode: `for (int i = 0; i < 3; i++)\n{\n    for (int j = 0; j < 3; j++)\n    {\n        Console.Write(\"* \");\n    }\n    Console.WriteLine();\n}`,
+    starterCode: `for (int i = 0; i < 3; i++)
+{
+    for (int j = 0; j < 3; j++)
+    {
+        Console.Write("* ");
+    }
+    Console.WriteLine();
+}`,
     testCases: [{ id: "t1", name: "İç for var mı?", description: "nested for", expected: "for", pattern: "for\\s*\\(" }],
     status: "locked",
   },
@@ -1885,7 +1913,12 @@ class Program
     description: "Döngü ile sayıları toplayın.",
     instructions: ["for (int i = 1; i <= 10; i++) ile 1'den 10'a kadar topla", "Sonucu yazdırın"],
     hints: ["sum += i"],
-    starterCode: `int sum = 0;\nfor (int i = 1; i <= 10; i++)\n{\n    sum += i;\n}\nConsole.WriteLine(sum);`,
+    starterCode: `int sum = 0;
+for (int i = 1; i <= 10; i++)
+{
+    sum += i;
+}
+Console.WriteLine(sum);`,
     testCases: [{ id: "t1", name: "sum var mı?", description: "toplam", expected: "sum", pattern: "sum\\s*=" }],
     status: "locked",
   },
@@ -1897,7 +1930,13 @@ class Program
     description: "Döngü ile eleman sayısını bulun.",
     instructions: ["int[] nums = {5, 10, 15, 20, 25}", "Eleman sayısını bulun ve yazdırın"],
     hints: ["array.Length"],
-    starterCode: `int[] nums = {5, 10, 15, 20, 25};\nint count = 0;\nfor (int i = 0; i < nums.Length; i++)\n{\n    count++;\n}\nConsole.WriteLine(count);`,
+    starterCode: `int[] nums = {5, 10, 15, 20, 25};
+int count = 0;
+for (int i = 0; i < nums.Length; i++)
+{
+    count++;
+}
+Console.WriteLine(count);`,
     testCases: [{ id: "t1", name: "count var mı?", description: "sayaç", expected: "count", pattern: "count" }],
     status: "locked",
   },
@@ -1909,7 +1948,13 @@ class Program
     description: "Döngü içinde if koşulu kullanın.",
     instructions: ["1'den 10'a kadar", "Çift sayıları yazdırın", "if (i % 2 == 0) kullanın"],
     hints: ["Döngü içine if koşulu yazılabilir"],
-    starterCode: `for (int i = 1; i <= 10; i++)\n{\n    if (i % 2 == 0)\n    {\n        Console.WriteLine(i);\n    }\n}`,
+    starterCode: `for (int i = 1; i <= 10; i++)
+{
+    if (i % 2 == 0)
+    {
+        Console.WriteLine(i);
+    }
+}`,
     testCases: [{ id: "t1", name: "if var mı?", description: "koşul", expected: "if", pattern: "if\\s*\\(" }],
     status: "locked",
   },
@@ -1921,7 +1966,11 @@ class Program
     description: "String karakterlerini döngüyle yazdırın.",
     instructions: ["string s = \"Merhaba\"", "foreach ile tüm karakterleri yazdırın"],
     hints: ["foreach (char c in string)"],
-    starterCode: `string s = "Merhaba";\nforeach (char c in s)\n{\n    Console.WriteLine(c);\n}`,
+    starterCode: `string s = "Merhaba";
+foreach (char c in s)
+{
+    Console.WriteLine(c);
+}`,
     testCases: [{ id: "t1", name: "char var mı?", description: "character", expected: "char", pattern: "char" }],
     status: "locked",
   },
@@ -1934,7 +1983,12 @@ class Program
     description: "break ile döngüden çıkın.",
     instructions: ["for (int i = 1; i <= 10; i++)", "i == 5 olunca break ile çıkın", "1'den 4'e kadar yazdırın"],
     hints: ["break; döngüyü sonlandırır"],
-    starterCode: `for (int i = 1; i <= 10; i++)\n{\n    if (i == 5)\n        break;\n    Console.WriteLine(i);\n}`,
+    starterCode: `for (int i = 1; i <= 10; i++)
+{
+    if (i == 5)
+        break;
+    Console.WriteLine(i);
+}`,
     testCases: [{ id: "t1", name: "break var mı?", description: "break", expected: "break", pattern: "break" }],
     status: "locked",
   },
@@ -1946,7 +2000,12 @@ class Program
     description: "continue ile iterasyonu atla.",
     instructions: ["1'den 10'a kadar", "Tek sayıları atla", "Sadece çift sayıları yazdırın"],
     hints: ["continue; sonraki iterasyona geç"],
-    starterCode: `for (int i = 1; i <= 10; i++)\n{\n    if (i % 2 == 1)\n        continue;\n    Console.WriteLine(i);\n}`,
+    starterCode: `for (int i = 1; i <= 10; i++)
+{
+    if (i % 2 == 1)
+        continue;
+    Console.WriteLine(i);
+}`,
     testCases: [{ id: "t1", name: "continue var mı?", description: "continue", expected: "continue", pattern: "continue" }],
     status: "locked",
   },
@@ -1958,7 +2017,15 @@ class Program
     description: "Döngüde belirli değeri bulun.",
     instructions: ["int[] sayilar = {3, 7, 12, 15, 20}", "20 değerini bulup indeksini yazdırın"],
     hints: ["if (sayilar[i] == 20) break;"],
-    starterCode: `int[] sayilar = {3, 7, 12, 15, 20};\nfor (int i = 0; i < sayilar.Length; i++)\n{\n    if (sayilar[i] == 20)\n    {\n        Console.WriteLine(i);\n        break;\n    }\n}`,
+    starterCode: `int[] sayilar = {3, 7, 12, 15, 20};
+for (int i = 0; i < sayilar.Length; i++)
+{
+    if (sayilar[i] == 20)
+    {
+        Console.WriteLine(i);
+        break;
+    }
+}`,
     testCases: [{ id: "t1", name: "break var mı?", description: "break", expected: "break", pattern: "break" }],
     status: "locked",
   },
@@ -1970,7 +2037,10 @@ class Program
     description: "Geriye doğru döngü yapın.",
     instructions: ["10'dan 1'e kadar ters sırada yazdırın", "for (int i = 10; i >= 1; i--)"],
     hints: ["Başlangıç değer büyük, koşul >=, artış negatif"],
-    starterCode: `for (int i = 10; i >= 1; i--)\n{\n    Console.WriteLine(i);\n}`,
+    starterCode: `for (int i = 10; i >= 1; i--)
+{
+    Console.WriteLine(i);
+}`,
     testCases: [{ id: "t1", name: "i-- var mı?", description: "decrement", expected: "--", pattern: "--" }],
     status: "locked",
   },
@@ -1982,7 +2052,12 @@ class Program
     description: "5! (5 faktöriyel) hesaplayın.",
     instructions: ["5! = 5 × 4 × 3 × 2 × 1", "Döngü ile hesaplayın", "Sonuç: 120"],
     hints: ["int fakt = 1; fakt *= i;"],
-    starterCode: `int fakt = 1;\nfor (int i = 5; i >= 1; i--)\n{\n    fakt *= i;\n}\nConsole.WriteLine(fakt);`,
+    starterCode: `int fakt = 1;
+for (int i = 5; i >= 1; i--)
+{
+    fakt *= i;
+}
+Console.WriteLine(fakt);`,
     testCases: [{ id: "t1", name: "fakt var mı?", description: "factorial", expected: "fakt", pattern: "fakt" }],
     status: "locked",
   },
@@ -1994,7 +2069,14 @@ class Program
     description: "Dizideki en büyük sayıyı bulun.",
     instructions: ["int[] sayilar = {15, 8, 23, 12, 19}", "Döngüyle max bulun"],
     hints: ["if (sayilar[i] > max) max = sayilar[i];"],
-    starterCode: `int[] sayilar = {15, 8, 23, 12, 19};\nint max = sayilar[0];\nfor (int i = 1; i < sayilar.Length; i++)\n{\n    if (sayilar[i] > max)\n        max = sayilar[i];\n}\nConsole.WriteLine(max);`,
+    starterCode: `int[] sayilar = {15, 8, 23, 12, 19};
+int max = sayilar[0];
+for (int i = 1; i < sayilar.Length; i++)
+{
+    if (sayilar[i] > max)
+        max = sayilar[i];
+}
+Console.WriteLine(max);`,
     testCases: [{ id: "t1", name: "max var mı?", description: "maximum", expected: "max", pattern: "max" }],
     status: "locked",
   },
@@ -2006,7 +2088,14 @@ class Program
     description: "Dizideki en küçük sayıyı bulun.",
     instructions: ["int[] sayilar = {15, 8, 23, 12, 19}", "Döngüyle min bulun"],
     hints: ["if (sayilar[i] < min) min = sayilar[i];"],
-    starterCode: `int[] sayilar = {15, 8, 23, 12, 19};\nint min = sayilar[0];\nfor (int i = 1; i < sayilar.Length; i++)\n{\n    if (sayilar[i] < min)\n        min = sayilar[i];\n}\nConsole.WriteLine(min);`,
+    starterCode: `int[] sayilar = {15, 8, 23, 12, 19};
+int min = sayilar[0];
+for (int i = 1; i < sayilar.Length; i++)
+{
+    if (sayilar[i] < min)
+        min = sayilar[i];
+}
+Console.WriteLine(min);`,
     testCases: [{ id: "t1", name: "min var mı?", description: "minimum", expected: "min", pattern: "min" }],
     status: "locked",
   },
@@ -2018,7 +2107,12 @@ class Program
     description: "Dizinin ortalamasını hesaplayın.",
     instructions: ["int[] sayilar = {10, 20, 30, 40, 50}", "Döngüyle toplamı bulun", "Ortalamayı hesaplayın"],
     hints: ["double ort = sum / sayilar.Length;"],
-    starterCode: `int[] sayilar = {10, 20, 30, 40, 50};\nint sum = 0;\nfor (int i = 0; i < sayilar.Length; i++)\n    sum += sayilar[i];\ndouble ort = (double)sum / sayilar.Length;\nConsole.WriteLine(ort);`,
+    starterCode: `int[] sayilar = {10, 20, 30, 40, 50};
+int sum = 0;
+for (int i = 0; i < sayilar.Length; i++)
+    sum += sayilar[i];
+double ort = (double)sum / sayilar.Length;
+Console.WriteLine(ort);`,
     testCases: [{ id: "t1", name: "sum var mı?", description: "toplam", expected: "sum", pattern: "sum" }],
     status: "locked",
   },
@@ -2029,8 +2123,16 @@ class Program
     difficulty: "Orta",
     description: "2D dizi (matris) yazdırın.",
     instructions: ["int[,] matrix = {{1,2,3}, {4,5,6}}", "İç içe döngü ile yazdırın"],
-    hints: ["for (int i = 0; i < 2; i++)\\n  for (int j = 0; j < 3; j++)"],
-    starterCode: `int[,] matrix = {{1,2,3}, {4,5,6}};\nfor (int i = 0; i < 2; i++)\n{\n    for (int j = 0; j < 3; j++)\n    {\n        Console.Write(matrix[i,j] + \" \");\n    }\n    Console.WriteLine();\n}`,
+    hints: ["for (int i = 0; i < 2; i++)", "for (int j = 0; j < 3; j++)"],
+    starterCode: `int[,] matrix = {{1,2,3}, {4,5,6}};
+for (int i = 0; i < 2; i++)
+{
+    for (int j = 0; j < 3; j++)
+    {
+        Console.Write(matrix[i,j] + " ");
+    }
+    Console.WriteLine();
+}`,
     testCases: [{ id: "t1", name: "matrix var mı?", description: "2D array", expected: "[,]", pattern: "\\[," }],
     status: "locked",
   },
@@ -2042,7 +2144,13 @@ class Program
     description: "While döngüsü ile 1-100 arası toplayin.",
     instructions: ["int i = 1, sum = 0", "while (i <= 100) ile toplayın", "Sonuç: 5050"],
     hints: ["while ile for yerine kullanılabilir"],
-    starterCode: `int i = 1, sum = 0;\nwhile (i <= 100)\n{\n    sum += i;\n    i++;\n}\nConsole.WriteLine(sum);`,
+    starterCode: `int i = 1, sum = 0;
+while (i <= 100)
+{
+    sum += i;
+    i++;
+}
+Console.WriteLine(sum);`,
     testCases: [{ id: "t1", name: "while var mı?", description: "while", expected: "while", pattern: "while" }],
     status: "locked",
   },
@@ -2055,7 +2163,12 @@ class Program
     description: "Tribonacci serisini (fib olan+3) döngü ile oluşturun.",
     instructions: ["Tribonacci: Her sayı önceki 3 sayının toplamı", "Ilk 10 terimi yazdırın"],
     hints: ["t[i] = t[i-1] + t[i-2] + t[i-3]"],
-    starterCode: `int[] trib = new int[10];\ntrib[0] = 0; trib[1] = 1; trib[2] = 1;\nfor (int i = 3; i < 10; i++)\n    trib[i] = trib[i-1] + trib[i-2] + trib[i-3];\nforeach (int num in trib)\n    Console.WriteLine(num);`,
+    starterCode: `int[] trib = new int[10];
+trib[0] = 0; trib[1] = 1; trib[2] = 1;
+for (int i = 3; i < 10; i++)
+    trib[i] = trib[i-1] + trib[i-2] + trib[i-3];
+foreach (int num in trib)
+    Console.WriteLine(num);`,
     testCases: [{ id: "t1", name: "Diziye erişim var mı?", description: "array access", expected: "[i]", pattern: "\\[i\\]" }],
     status: "locked",
   },
@@ -2067,7 +2180,17 @@ class Program
     description: "1-50 arası asal sayıları bulun.",
     instructions: ["Dış döngü: 2-50", "İç döngü: 2'den karekök(n)'ye kadar bölenle kontrol et"],
     hints: ["Asal sayı: 1 ve kendisine bölünür"],
-    starterCode: `for (int n = 2; n <= 50; n++)\n{\n    bool isPrime = true;\n    for (int i = 2; i * i <= n; i++)\n    {\n        if (n % i == 0)\n            isPrime = false;\n    }\n    if (isPrime)\n        Console.WriteLine(n);\n}`,
+    starterCode: `for (int n = 2; n <= 50; n++)
+{
+    bool isPrime = true;
+    for (int i = 2; i * i <= n; i++)
+    {
+        if (n % i == 0)
+            isPrime = false;
+    }
+    if (isPrime)
+        Console.WriteLine(n);
+}`,
     testCases: [{ id: "t1", name: "isPrime var mı?", description: "boolean", expected: "isPrime", pattern: "isPrime" }],
     status: "locked",
   },
@@ -2079,7 +2202,14 @@ class Program
     description: "Sayının rakamlarını tersine çevirin.",
     instructions: ["int n = 12345", "Rakamları tersine çevirerek 54321 yapın"],
     hints: ["n % 10 ile son rakamı al, n /= 10 ile bir rakam sil"],
-    starterCode: `int n = 12345;\nint reversed = 0;\nwhile (n > 0)\n{\n    reversed = reversed * 10 + n % 10;\n    n /= 10;\n}\nConsole.WriteLine(reversed);`,
+    starterCode: `int n = 12345;
+int reversed = 0;
+while (n > 0)
+{
+    reversed = reversed * 10 + n % 10;
+    n /= 10;
+}
+Console.WriteLine(reversed);`,
     testCases: [{ id: "t1", name: "reversed var mı?", description: "tersine", expected: "reversed", pattern: "reversed" }],
     status: "locked",
   },
@@ -2091,7 +2221,12 @@ class Program
     description: "Piramit şekli çizin.",
     instructions: ["5 satırlı piramit", "Her satırda artan sayıda yıldız (*)", "* 1, ** 2, *** 3 vs"],
     hints: ["Dış döngü: satır sayısı", "İç döngü: her satırda yıldız sayısı"],
-    starterCode: `for (int i = 1; i <= 5; i++)\n{\n    for (int j = 0; j < i; j++)\n        Console.Write(\"* \");\n    Console.WriteLine();\n}`,
+    starterCode: `for (int i = 1; i <= 5; i++)
+{
+    for (int j = 0; j < i; j++)
+        Console.Write("* ");
+    Console.WriteLine();
+}`,
     testCases: [{ id: "t1", name: "İç döngü var mı?", description: "nested", expected: "for", pattern: "for\\s*\\(" }],
     status: "locked",
   },
@@ -2103,7 +2238,13 @@ class Program
     description: "do-while ile girdi doğrulaması yapın.",
     instructions: ["Kullanıcıdan 1-10 arası sayı isteyin", "do-while ile yeniden sormaya devam edin"],
     hints: ["do { ... } while (sayı < 1 || sayı > 10);"],
-    starterCode: `int num = 0;\ndo\n{\n    Console.WriteLine("1-10 arasi sayi girin:");\n    num = int.Parse(Console.ReadLine());\n} while (num < 1 || num > 10);\nConsole.WriteLine("Gecerli sayi: " + num);`,
+    starterCode: `int num = 0;
+do
+{
+    Console.WriteLine("1-10 arasi sayi girin:");
+    num = int.Parse(Console.ReadLine());
+} while (num < 1 || num > 10);
+Console.WriteLine("Gecerli sayi: " + num);`,
     testCases: [{ id: "t1", name: "do-while var mı?", description: "do-while", expected: "do", pattern: "do\\s*\\{" }],
     status: "locked",
   },
