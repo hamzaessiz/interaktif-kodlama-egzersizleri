@@ -733,7 +733,7 @@ class Program
     category: "operators",
     difficulty: "Kolay",
     description: "Toplama (+) operatörünü kullanın.",
-    instructions: ["Değişkenler: a = 5, b = 3", "a + b sonucunu yazdırın"],
+    instructions: ["Değişkenler: a = 5, b = 3", "a + b sonucunu Console.WriteLine() ile yazdırın"],
     hints: ["+ operatörü toplama işlemi yapar"],
     starterCode: `using System;
 
@@ -743,7 +743,7 @@ class Program
     {
         int a = 5;
         int b = 3;
-        Console.WriteLine(a + b);
+        
     }
 }`,
     testCases: [{ id: "t1", name: "Toplama yapıldı mı?", description: "a + b", expected: "+", pattern: "a\\s*\\+\\s*b" }],
@@ -755,7 +755,7 @@ class Program
     category: "operators",
     difficulty: "Kolay",
     description: "Çıkarma (-) operatörünü kullanın.",
-    instructions: ["a = 10, b = 3", "a - b sonucunu yazdırın"],
+    instructions: ["Değişkenler: a = 10, b = 3", "a - b sonucunu yazdırın"],
     hints: ["- operatörü çıkarma işlemi yapar"],
     starterCode: `using System;
 
@@ -765,7 +765,7 @@ class Program
     {
         int a = 10;
         int b = 3;
-        Console.WriteLine(a - b);
+        
     }
 }`,
     testCases: [{ id: "t1", name: "Çıkarma yapıldı mı?", description: "a - b", expected: "-", pattern: "a\\s*-\\s*b" }],
@@ -777,7 +777,7 @@ class Program
     category: "operators",
     difficulty: "Kolay",
     description: "Çarpma (*) operatörünü kullanın.",
-    instructions: ["a = 4, b = 5", "a * b sonucunu yazdırın"],
+    instructions: ["Değişkenler: a = 4, b = 5", "a * b sonucunu yazdırın"],
     hints: ["* operatörü çarpma işlemi yapar"],
     starterCode: `using System;
 
@@ -787,7 +787,7 @@ class Program
     {
         int a = 4;
         int b = 5;
-        Console.WriteLine(a * b);
+        
     }
 }`,
     testCases: [{ id: "t1", name: "Çarpma yapıldı mı?", description: "a * b", expected: "*", pattern: "a\\s*\\*\\s*b" }],
@@ -799,7 +799,7 @@ class Program
     category: "operators",
     difficulty: "Kolay",
     description: "Bölme (/) operatörünü kullanın.",
-    instructions: ["a = 20, b = 4", "a / b sonucunu yazdırın"],
+    instructions: ["Değişkenler: a = 20, b = 4", "a / b sonucunu yazdırın"],
     hints: ["/ operatörü bölme işlemi yapar"],
     starterCode: `using System;
 
@@ -809,7 +809,7 @@ class Program
     {
         int a = 20;
         int b = 4;
-        Console.WriteLine(a / b);
+        
     }
 }`,
     testCases: [{ id: "t1", name: "Bölme yapıldı mı?", description: "a / b", expected: "/", pattern: "a\\s*/\\s*b" }],
@@ -821,7 +821,7 @@ class Program
     category: "operators",
     difficulty: "Kolay",
     description: "Mod (%) operatörü ile kalan bulun.",
-    instructions: ["a = 17, b = 5", "a % b sonucunu yazdırın"],
+    instructions: ["Değişkenler: a = 17, b = 5", "a % b sonucunu yazdırın"],
     hints: ["% operatörü mod işlemi yapar (kalan)"],
     starterCode: `using System;
 
@@ -831,7 +831,7 @@ class Program
     {
         int a = 17;
         int b = 5;
-        Console.WriteLine(a % b);
+        
     }
 }`,
     testCases: [{ id: "t1", name: "Mod yapıldı mı?", description: "a % b", expected: "%", pattern: "a\\s*%\\s*b" }],
@@ -843,7 +843,7 @@ class Program
     category: "operators",
     difficulty: "Kolay",
     description: "Eşitlik (==) operatörünü kullanın.",
-    instructions: ["a = 5, b = 5", "a == b sonucunu yazdırın"],
+    instructions: ["Değişkenler: a = 5, b = 5", "a == b sonucunu yazdırın"],
     hints: ["== operatörü eşitlik karşılaştırması yapar"],
     starterCode: `using System;
 
@@ -853,7 +853,7 @@ class Program
     {
         int a = 5;
         int b = 5;
-        Console.WriteLine(a == b);
+        
     }
 }`,
     testCases: [{ id: "t1", name: "Eşitlik yapıldı mı?", description: "a == b", expected: "==", pattern: "a\\s*==\\s*b" }],
@@ -865,7 +865,7 @@ class Program
     category: "operators",
     difficulty: "Kolay",
     description: "Eşit değil (!=) operatörünü kullanın.",
-    instructions: ["a = 5, b = 3", "a != b sonucunu yazdırın"],
+    instructions: ["Değişkenler: a = 5, b = 3", "a != b sonucunu yazdırın"],
     hints: ["!= operatörü eşit değil karşılaştırması yapar"],
     starterCode: `using System;
 
@@ -875,10 +875,10 @@ class Program
     {
         int a = 5;
         int b = 3;
-        Console.WriteLine(a != b);
+        
     }
 }`,
-    testCases: [{ id: "t1", name: "Eşit değil yapıldı mı?", description: "a != b", expected: "!=", pattern: "!=\\s*" }],
+    testCases: [{ id: "t1", name: "Eşit değil yapıldı mı?", description: "a != b", expected: "!=", pattern: "!=" }],
     status: "locked",
   },
   {
@@ -887,7 +887,7 @@ class Program
     category: "operators",
     difficulty: "Kolay",
     description: "Büyük mü (>) operatörünü kullanın.",
-    instructions: ["a = 10, b = 3", "a > b sonucunu yazdırın"],
+    instructions: ["Değişkenler: a = 10, b = 3", "a > b sonucunu yazdırın"],
     hints: ["> operatörü büyük mü karşılaştırması yapar"],
     starterCode: `using System;
 
@@ -897,7 +897,7 @@ class Program
     {
         int a = 10;
         int b = 3;
-        Console.WriteLine(a > b);
+        
     }
 }`,
     testCases: [{ id: "t1", name: "Büyük mü yapıldı mı?", description: "a > b", expected: ">", pattern: "a\\s*>\\s*b" }],
@@ -909,7 +909,7 @@ class Program
     category: "operators",
     difficulty: "Kolay",
     description: "Küçük mü (<) operatörünü kullanın.",
-    instructions: ["a = 3, b = 10", "a < b sonucunu yazdırın"],
+    instructions: ["Değişkenler: a = 3, b = 10", "a < b sonucunu yazdırın"],
     hints: ["< operatörü küçük mü karşılaştırması yapar"],
     starterCode: `using System;
 
@@ -919,7 +919,7 @@ class Program
     {
         int a = 3;
         int b = 10;
-        Console.WriteLine(a < b);
+        
     }
 }`,
     testCases: [{ id: "t1", name: "Küçük mü yapıldı mı?", description: "a < b", expected: "<", pattern: "a\\s*<\\s*b" }],
@@ -931,7 +931,7 @@ class Program
     category: "operators",
     difficulty: "Kolay",
     description: "Büyük eşit (>=) operatörünü kullanın.",
-    instructions: ["a = 10, b = 10", "a >= b sonucunu yazdırın"],
+    instructions: ["Değişkenler: a = 10, b = 10", "a >= b sonucunu yazdırın"],
     hints: [">= operatörü büyük eşit karşılaştırması yapar"],
     starterCode: `using System;
 
@@ -941,7 +941,7 @@ class Program
     {
         int a = 10;
         int b = 10;
-        Console.WriteLine(a >= b);
+        
     }
 }`,
     testCases: [{ id: "t1", name: "Büyük eşit yapıldı mı?", description: "a >= b", expected: ">=", pattern: "a\\s*>=\\s*b" }],
@@ -955,7 +955,7 @@ class Program
     category: "operators",
     difficulty: "Orta",
     description: "Küçük eşit (<=) operatörünü kullanın.",
-    instructions: ["a = 5, b = 10", "a <= b sonucunu yazdırın"],
+    instructions: ["Değişkenler: a = 5, b = 10", "a <= b sonucunu yazdırın"],
     hints: ["<= operatörü küçük eşit karşılaştırması yapar"],
     starterCode: `using System;
 
@@ -965,7 +965,7 @@ class Program
     {
         int a = 5;
         int b = 10;
-        Console.WriteLine(a <= b);
+        
     }
 }`,
     testCases: [{ id: "t1", name: "Küçük eşit yapıldı mı?", description: "a <= b", expected: "<=", pattern: "a\\s*<=\\s*b" }],
@@ -977,7 +977,7 @@ class Program
     category: "operators",
     difficulty: "Orta",
     description: "AND (&&) operatörünü kullanın.",
-    instructions: ["a = true, b = false", "a && b sonucunu yazdırın"],
+    instructions: ["Değişkenler: a = true, b = false", "a && b sonucunu yazdırın"],
     hints: ["&& operatörü mantıksal VE işlemi yapar"],
     starterCode: `using System;
 
@@ -987,7 +987,7 @@ class Program
     {
         bool a = true;
         bool b = false;
-        Console.WriteLine(a && b);
+        
     }
 }`,
     testCases: [{ id: "t1", name: "AND yapıldı mı?", description: "a && b", expected: "&&", pattern: "&&" }],
@@ -999,7 +999,7 @@ class Program
     category: "operators",
     difficulty: "Orta",
     description: "OR (||) operatörünü kullanın.",
-    instructions: ["a = true, b = false", "a || b sonucunu yazdırın"],
+    instructions: ["Değişkenler: a = true, b = false", "a || b sonucunu yazdırın"],
     hints: ["|| operatörü mantıksal VEYA işlemi yapar"],
     starterCode: `using System;
 
@@ -1009,7 +1009,7 @@ class Program
     {
         bool a = true;
         bool b = false;
-        Console.WriteLine(a || b);
+        
     }
 }`,
     testCases: [{ id: "t1", name: "OR yapıldı mı?", description: "a || b", expected: "||", pattern: "\\|\\|" }],
@@ -1021,7 +1021,7 @@ class Program
     category: "operators",
     difficulty: "Orta",
     description: "NOT (!) operatörünü kullanın.",
-    instructions: ["a = true", "!a sonucunu yazdırın"],
+    instructions: ["Değişken: a = true", "!a sonucunu yazdırın"],
     hints: ["! operatörü mantıksal DEĞİL işlemi yapar"],
     starterCode: `using System;
 
@@ -1030,6 +1030,248 @@ class Program
     static void Main()
     {
         bool a = true;
+        
+    }
+}`,
+    testCases: [{ id: "t1", name: "NOT yapıldı mı?", description: "!a", expected: "!", pattern: "!" }],
+    status: "locked",
+  },
+  {
+    id: "op-15",
+    title: "Increment Operatörü",
+    category: "operators",
+    difficulty: "Orta",
+    description: "Increment (++) operatörünü kullanın.",
+    instructions: ["Değişken: a = 5", "a++ ile 1 arttırın", "Sonucu yazdırın"],
+    hints: ["++ operatörü 1 arttırır"],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int a = 5;
+        
+    }
+}`,
+    testCases: [{ id: "t1", name: "Increment yapıldı mı?", description: "a++", expected: "++", pattern: "\\+\\+" }],
+    status: "locked",
+  },
+  {
+    id: "op-16",
+    title: "Decrement Operatörü",
+    category: "operators",
+    difficulty: "Orta",
+    description: "Decrement (--) operatörünü kullanın.",
+    instructions: ["Değişken: a = 5", "a-- ile 1 azaltın", "Sonucu yazdırın"],
+    hints: ["-- operatörü 1 azaltır"],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int a = 5;
+        
+    }
+}`,
+    testCases: [{ id: "t1", name: "Decrement yapıldı mı?", description: "a--", expected: "--", pattern: "--" }],
+    status: "locked",
+  },
+  {
+    id: "op-17",
+    title: "Atama Operatörü +=",
+    category: "operators",
+    difficulty: "Orta",
+    description: "+= operatörünü kullanın.",
+    instructions: ["Değişken: a = 5", "a += 3 ile a'ya 3 ekleyin", "Sonucu yazdırın"],
+    hints: ["a += b eşdeğer a = a + b"],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int a = 5;
+        
+    }
+}`,
+    testCases: [{ id: "t1", name: "+= yapıldı mı?", description: "a += 3", expected: "+=", pattern: "\\+=" }],
+    status: "locked",
+  },
+  {
+    id: "op-18",
+    title: "Atama Operatörü -=",
+    category: "operators",
+    difficulty: "Orta",
+    description: "-= operatörünü kullanın.",
+    instructions: ["Değişken: a = 10", "a -= 3 ile a'dan 3 çıkarın", "Sonucu yazdırın"],
+    hints: ["a -= b eşdeğer a = a - b"],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int a = 10;
+        
+    }
+}`,
+    testCases: [{ id: "t1", name: "-= yapıldı mı?", description: "a -= 3", expected: "-=", pattern: "-=" }],
+    status: "locked",
+  },
+  {
+    id: "op-19",
+    title: "Atama Operatörü *=",
+    category: "operators",
+    difficulty: "Orta",
+    description: "*= operatörünü kullanın.",
+    instructions: ["Değişken: a = 4", "a *= 5 ile a'yı 5 ile çarpın", "Sonucu yazdırın"],
+    hints: ["a *= b eşdeğer a = a * b"],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int a = 4;
+        
+    }
+}`,
+    testCases: [{ id: "t1", name: "*= yapıldı mı?", description: "a *= 5", expected: "*=", pattern: "\\*=" }],
+    status: "locked",
+  },
+  {
+    id: "op-20",
+    title: "Atama Operatörü /=",
+    category: "operators",
+    difficulty: "Orta",
+    description: "/= operatörünü kullanın.",
+    instructions: ["Değişken: a = 20", "a /= 4 ile a'yı 4 ile bölün", "Sonucu yazdırın"],
+    hints: ["a /= b eşdeğer a = a / b"],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int a = 20;
+        
+    }
+}`,
+    testCases: [{ id: "t1", name: "/= yapıldı mı?", description: "a /= 4", expected: "/=", pattern: "/=" }],
+    status: "locked",
+  },
+
+  // OPERATORS - 5 ZOR
+  {
+    id: "op-21",
+    title: "Bitwise VE Operatörü",
+    category: "operators",
+    difficulty: "Zor",
+    description: "Bitwise VE (&) operatörünü kullanın.",
+    instructions: ["Değişkenler: a = 12 (1100), b = 10 (1010)", "a & b sonucunu yazdırın"],
+    hints: ["& operatörü bit bit VE işlemi yapar"],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int a = 12;
+        int b = 10;
+        
+    }
+}`,
+    testCases: [{ id: "t1", name: "Bitwise VE var mı?", description: "&", expected: "&", pattern: "a\\s*&\\s*b" }],
+    status: "locked",
+  },
+  {
+    id: "op-22",
+    title: "Bitwise VEYA Operatörü",
+    category: "operators",
+    difficulty: "Zor",
+    description: "Bitwise VEYA (|) operatörünü kullanın.",
+    instructions: ["Değişkenler: a = 12 (1100), b = 10 (1010)", "a | b sonucunu yazdırın"],
+    hints: ["| operatörü bit bit VEYA işlemi yapar"],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int a = 12;
+        int b = 10;
+        
+    }
+}`,
+    testCases: [{ id: "t1", name: "Bitwise VEYA var mı?", description: "|", expected: "|", pattern: "a\\s*\\|\\s*b" }],
+    status: "locked",
+  },
+  {
+    id: "op-23",
+    title: "Bitwise XOR Operatörü",
+    category: "operators",
+    difficulty: "Zor",
+    description: "Bitwise XOR (^) operatörünü kullanın.",
+    instructions: ["Değişkenler: a = 12 (1100), b = 10 (1010)", "a ^ b sonucunu yazdırın"],
+    hints: ["^ operatörü bit bit XOR işlemi yapar"],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int a = 12;
+        int b = 10;
+        
+    }
+}`,
+    testCases: [{ id: "t1", name: "Bitwise XOR var mı?", description: "^", expected: "^", pattern: "\\^" }],
+    status: "locked",
+  },
+  {
+    id: "op-24",
+    title: "Bitwise Kaydırma Operatörü (Sol)",
+    category: "operators",
+    difficulty: "Zor",
+    description: "Bitwise kaydırma (<< sola) operatörünü kullanın.",
+    instructions: ["Değişken: a = 5", "a << 2 ile sola 2 kaydırın", "Sonucu yazdırın"],
+    hints: ["<< operatörü bitleri sola kaydırır"],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int a = 5;
+        
+    }
+}`,
+    testCases: [{ id: "t1", name: "Sol kaydırma var mı?", description: "<<", expected: "<<", pattern: "<<" }],
+    status: "locked",
+  },
+  {
+    id: "op-25",
+    title: "Bitwise Kaydırma Operatörü (Sağ)",
+    category: "operators",
+    difficulty: "Zor",
+    description: "Bitwise kaydırma (>> sağa) operatörünü kullanın.",
+    instructions: ["Değişken: a = 5", "a >> 1 ile sağa 1 kaydırın", "Sonucu yazdırın"],
+    hints: [">> operatörü bitleri sağa kaydırır"],
+    starterCode: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        int a = 5;
+        
+    }
+}`,
+    testCases: [{ id: "t1", name: "Sağ kaydırma var mı?", description: ">>", expected: ">>", pattern: ">>" }],
+    status: "locked",
+  },
         Console.WriteLine(!a);
     }
 }`,
