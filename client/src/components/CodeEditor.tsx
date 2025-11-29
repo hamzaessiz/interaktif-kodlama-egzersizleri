@@ -3,10 +3,10 @@ import { Button } from '@/components/ui/button';
 import { Play, RotateCcw, ZoomIn, ZoomOut, Maximize2, Minimize2 } from 'lucide-react';
 import { validateCSharpSyntax } from '@/lib/csharpValidator';
 import { validatePythonSyntax } from '@/lib/pythonValidator';
-import hljs from 'highlight.js';
+import hljs from 'highlight.js/lib/core';
 import python from 'highlight.js/lib/languages/python';
 import csharp from 'highlight.js/lib/languages/csharp';
-
+import 'highlight.js/styles/atom-one-light.css';
 
 // Register languages with highlight.js
 hljs.registerLanguage('python', python);
@@ -84,7 +84,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
       const codeEl = highlightRef.current.querySelector('code');
       if (codeEl) {
         codeEl.textContent = code;
-        codeEl.className = `hljs language-${language}`;
+        codeEl.className = `language-${language}`;
         try {
           hljs.highlightElement(codeEl);
         } catch (e) {
@@ -462,9 +462,9 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
             <pre
               ref={highlightRef}
               className="absolute inset-0 font-mono resize-none m-0 overflow-hidden pointer-events-none"
-              style={{ fontSize: `${fontSize}px`, lineHeight: 1.5, padding: '0.5rem', margin: 0, top: 0, left: 0, right: 0, bottom: 0, zIndex: 9, backgroundColor: 'transparent' }}
+              style={{ fontSize: `${fontSize}px`, lineHeight: 1.5, padding: '0.5rem', margin: 0, top: 0, left: 0, right: 0, bottom: 0, zIndex: 9, backgroundColor: 'transparent', color: '#333' }}
             >
-              <code className="hljs" style={{ backgroundColor: 'transparent' }}></code>
+              <code></code>
             </pre>
           </div>
         </div>
