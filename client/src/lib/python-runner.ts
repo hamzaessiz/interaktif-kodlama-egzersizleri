@@ -1,6 +1,9 @@
 import { loadPyodide } from 'pyodide';
 
 let pyodideReady: any = null;
+let inputCallback: ((value: string) => void) | null = null;
+let inputPromise: Promise<string> | null = null;
+let inputResolve: ((value: string) => void) | null = null;
 
 /**
  * Initialize Pyodide - run Python in the browser
@@ -20,6 +23,20 @@ async function initPyodide() {
 }
 
 /**
+ * Set callback for input handling
+ */
+export function setInputCallback(callback: (prompt: string) => Promise<string>) {
+  inputCallback = (prompt: string) => {
+    callback(prompt).then(value => {
+      if (inputResolve) {
+        inputResolve(value);
+        inputResolve = null;
+      }
+    });
+  };
+}
+
+/**
  * Run Python code and capture output
  */
 export async function runPythonCode(code: string): Promise<{
@@ -32,7 +49,7 @@ export async function runPythonCode(code: string): Promise<{
     // Capture print output
     let capturedOutput = '';
     
-    // Override print function
+    // Override print function and input function
     pyodide.runPython(`
 import sys
 from io import StringIO
@@ -44,6 +61,18 @@ def print(*args, **kwargs):
     sep = kwargs.get('sep', ' ')
     end = kwargs.get('end', '\\n')
     _output.write(sep.join(str(arg) for arg in args) + end)
+
+_input_value = None
+
+def input(prompt=''):
+    global _input_value
+    import js
+    # Store prompt in global for JS to access
+    js.window._python_input_prompt = prompt
+    js.window._python_needs_input = True
+    # In real execution, return empty string since we can't wait for user
+    # The frontend will handle this via onInput callback
+    return ''
 `);
     
     // Run user code
