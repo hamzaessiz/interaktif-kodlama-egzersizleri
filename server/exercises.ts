@@ -37,8 +37,8 @@ function validatePythonSyntax(code: string): string | null {
     // Reset expectIndent - will be set if this line ends with :
     expectIndent = 0;
     
-    // Track variable definitions
-    const assignMatch = trimmed.match(/^([a-zA-Z_][a-zA-Z0-9_]*)\s*=/);
+    // Track variable definitions (including Turkish characters)
+    const assignMatch = trimmed.match(/^([\w\u00C0-\u017F]+)\s*=/);
     if (assignMatch && !trimmed.includes(':')) {
       definedVars.add(assignMatch[1]);
     }
@@ -58,7 +58,7 @@ function validatePythonSyntax(code: string): string | null {
       // Remove string literals to avoid parsing their contents
       args = args.replace(/'[^']*'/g, '""').replace(/"[^"]*"/g, '""');
       
-      const varMatches = args.match(/\b([a-zA-Z_][a-zA-Z0-9_]*)\b/g) || [];
+      const varMatches = args.match(/[\w\u00C0-\u017F]+/g) || [];
       for (const varName of varMatches) {
         if (!pythonKeywords.has(varName) && !definedVars.has(varName)) {
           return `NameError: name '${varName}' is not defined`;
