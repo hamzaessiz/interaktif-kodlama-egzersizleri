@@ -1,9 +1,11 @@
 import type { Exercise } from "@shared/schema";
 import { csharpExercises } from "./exercises/csharp";
+import { pythonExercises } from "./exercises/python";
 
 // All exercises combined
 export const allExercises: Exercise[] = [
   ...csharpExercises,
+  ...pythonExercises,
 ];
 
 // For backward compatibility
@@ -21,4 +23,4 @@ export function getExerciseById(id: string): Exercise | undefined {
   return allExercises.find((ex) => ex.id === id);
 }
 
-export { csharpExercises };
+export { csharpExercises, pythonExercises };
