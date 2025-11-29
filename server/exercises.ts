@@ -14,10 +14,8 @@ export const exercises = allExercises;
 // Helper functions
 function validatePythonSyntax(code: string): string | null {
   const lines = code.split('\n');
-  
-  // Check for indentation errors and basic syntax
-  let previousIndent = 0;
-  let inBlock = false;
+  let definedVars = new Set<string>();
+  let indentStack: number[] = [0];
   
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
@@ -26,20 +24,35 @@ function validatePythonSyntax(code: string): string | null {
     // Skip empty lines and comments
     if (!trimmed || trimmed.startsWith('#')) continue;
     
-    // Check indentation (must be multiples of 4 spaces or tabs)
+    // Check indentation (must be multiples of 4 spaces)
     const indent = line.match(/^(\s*)/)?.[1]?.length || 0;
-    if (line.length > 0 && line[0] === ' ' && indent % 4 !== 0) {
-      return `Line ${i + 1}: Indentation must be multiple of 4 spaces`;
-    }
-    
-    // Check if line ends with colon - should have block next
-    if (trimmed.endsWith(':')) {
-      inBlock = true;
+    if (line.length > 0 && line[0] === ' ') {
+      if (indent % 4 !== 0) {
+        return `Line ${i + 1}: IndentationError: unexpected indent`;
+      }
     }
     
     // Check for missing colon on control structures
     if (/^(if|elif|else|for|while|def|class)\b/.test(trimmed) && !trimmed.endsWith(':')) {
-      return `Line ${i + 1}: Missing colon after ${trimmed.split(/\s+/)[0]}`;
+      return `Line ${i + 1}: SyntaxError: missing colon`;
+    }
+    
+    // Track variable definitions
+    const assignMatch = trimmed.match(/^([a-zA-Z_][a-zA-Z0-9_]*)\s*=/);
+    if (assignMatch) {
+      definedVars.add(assignMatch[1]);
+    }
+    
+    // Check for undefined variables (simple check)
+    const varUsageMatch = trimmed.match(/\b([a-zA-Z_][a-zA-Z0-9_]*)\b(?!\s*=)/g);
+    if (varUsageMatch) {
+      for (const varName of varUsageMatch) {
+        // Skip Python keywords and builtins
+        const pythonKeywords = new Set(['if', 'else', 'elif', 'for', 'while', 'def', 'class', 'return', 'import', 'from', 'as', 'in', 'is', 'not', 'and', 'or', 'True', 'False', 'None', 'break', 'continue', 'pass', 'print', 'len', 'range', 'int', 'str', 'list', 'dict', 'set', 'tuple', 'enumerate', 'zip', 'map', 'filter', 'sorted', 'reversed', 'sum', 'min', 'max', 'all', 'any', 'type', 'isinstance', 'input']);
+        if (!pythonKeywords.has(varName) && !definedVars.has(varName)) {
+          return `Line ${i + 1}: NameError: name '${varName}' is not defined`;
+        }
+      }
     }
   }
   
@@ -112,12 +125,13 @@ export function validateCode(exerciseId: string, code: string) {
     syntaxError = validateCSharpSyntax(code);
   }
   
-  // If there's a syntax error, all tests fail
+  // If there's a syntax error, all tests fail and show error
   if (syntaxError) {
+    console.error(`[${exercise.id}] ${syntaxError}`);
     return exercise.testCases.map((test) => ({
       ...test,
       passed: false,
-      errorMessage: `Syntax Error: ${syntaxError}`
+      errorMessage: syntaxError
     }));
   }
   
