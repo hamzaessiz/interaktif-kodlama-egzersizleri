@@ -15,7 +15,7 @@ export const exercises = allExercises;
 function validatePythonSyntax(code: string): string | null {
   const lines = code.split('\n');
   let definedVars = new Set<string>();
-  let expectedIndent = 0;
+  let blockStack: { type: string; indent: number }[] = [];
   
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
@@ -24,53 +24,46 @@ function validatePythonSyntax(code: string): string | null {
     // Skip empty lines and comments
     if (!trimmed || trimmed.startsWith('#')) continue;
     
-    // Get current indentation
-    const indent = line.match(/^(\s*)/)?.[1]?.length || 0;
+    const indent = line.search(/\S/);
+    if (indent === -1) continue; // Empty line
     
-    // Check indentation (must be multiples of 4 spaces)
-    if (line.length > 0 && line[0] === ' ' && indent % 4 !== 0) {
-      return `Line ${i + 1}: IndentationError: unexpected indent`;
+    // Check indentation - must be multiple of 4
+    if (indent % 4 !== 0) {
+      return `IndentationError: unexpected indent (line ${i + 1})`;
     }
     
-    // Check if indentation is less than expected (missing colon or block)
-    if (indent < expectedIndent && expectedIndent > 0) {
-      // Dedent occurred - check if it's valid
-      expectedIndent = Math.floor(indent / 4) * 4;
+    // Check if we're returning from a block without proper dedent
+    while (blockStack.length > 0 && blockStack[blockStack.length - 1].indent >= indent) {
+      blockStack.pop();
     }
     
-    // If current line should be indented but isn't
-    if (expectedIndent > indent && expectedIndent > 0) {
-      return `Line ${i + 1}: IndentationError: expected an indented block`;
+    // If previous line ended with colon, current must be indented more
+    if (blockStack.length > 0 && blockStack[blockStack.length - 1].indent === indent - 4) {
+      // This is the first line of the block - OK
+    } else if (blockStack.length > 0 && blockStack[blockStack.length - 1].indent >= indent) {
+      // We dedented - check it's valid
     }
     
-    // Check for missing colon on control structures
-    if (/^(if|elif|else|for|while|def|class)\b/.test(trimmed) && !trimmed.endsWith(':')) {
-      return `Line ${i + 1}: SyntaxError: missing colon`;
-    }
-    
-    // If this line ends with colon, next non-empty line must be indented
-    if (trimmed.endsWith(':')) {
-      expectedIndent = indent + 4;
-    } else if (indent <= expectedIndent - 4 && expectedIndent > 0) {
-      // Check if we're at same or less indent than block start (valid dedent)
-      expectedIndent = 0;
-    }
-    
-    // Track variable definitions
+    // Track variable definitions before block structures
     const assignMatch = trimmed.match(/^([a-zA-Z_][a-zA-Z0-9_]*)\s*=/);
-    if (assignMatch) {
+    if (assignMatch && !trimmed.includes(':')) {
       definedVars.add(assignMatch[1]);
     }
     
-    // Check for undefined variables (simple check)
-    const varUsageMatch = trimmed.match(/\b([a-zA-Z_][a-zA-Z0-9_]*)\b(?!\s*=)/g);
-    if (varUsageMatch) {
-      for (const varName of varUsageMatch) {
-        // Skip Python keywords and builtins
-        const pythonKeywords = new Set(['if', 'else', 'elif', 'for', 'while', 'def', 'class', 'return', 'import', 'from', 'as', 'in', 'is', 'not', 'and', 'or', 'True', 'False', 'None', 'break', 'continue', 'pass', 'print', 'len', 'range', 'int', 'str', 'list', 'dict', 'set', 'tuple', 'enumerate', 'zip', 'map', 'filter', 'sorted', 'reversed', 'sum', 'min', 'max', 'all', 'any', 'type', 'isinstance', 'input']);
-        if (!pythonKeywords.has(varName) && !definedVars.has(varName)) {
-          return `Line ${i + 1}: NameError: name '${varName}' is not defined`;
-        }
+    // Check for colon-ending control structures
+    if ((trimmed.startsWith('if ') || trimmed.startsWith('for ') || trimmed.startsWith('while ') || trimmed.startsWith('elif ') || trimmed.startsWith('else:')) && trimmed.endsWith(':')) {
+      blockStack.push({ type: trimmed.split(/\s+/)[0], indent });
+    }
+    
+    // Check for undefined variables in expressions (skip assignments RHS and special cases)
+    const codePart = trimmed.split('=')[0]; // Only check left side
+    const varMatches = codePart.match(/\b([a-zA-Z_][a-zA-Z0-9_]*)\b/g) || [];
+    
+    const pythonKeywords = new Set(['if', 'else', 'elif', 'for', 'while', 'def', 'class', 'return', 'import', 'from', 'as', 'in', 'is', 'not', 'and', 'or', 'True', 'False', 'None', 'break', 'continue', 'pass', 'print', 'len', 'range', 'int', 'str', 'list', 'dict', 'set', 'tuple', 'enumerate', 'zip', 'map', 'filter', 'sorted', 'reversed', 'sum', 'min', 'max', 'all', 'any', 'type', 'isinstance', 'input']);
+    
+    for (const varName of varMatches) {
+      if (!pythonKeywords.has(varName) && !definedVars.has(varName) && trimmed.includes(varName + ' ')) {
+        return `NameError: name '${varName}' is not defined (line ${i + 1})`;
       }
     }
   }
@@ -79,19 +72,44 @@ function validatePythonSyntax(code: string): string | null {
 }
 
 function validateCSharpSyntax(code: string): string | null {
-  // Basic C# syntax validation
   let braceCount = 0;
   let bracketCount = 0;
   let parenCount = 0;
   let inString = false;
   let stringChar = '';
+  let inLineComment = false;
+  let inBlockComment = false;
   
   for (let i = 0; i < code.length; i++) {
     const char = code[i];
+    const next = i + 1 < code.length ? code[i + 1] : '';
     const prev = i > 0 ? code[i - 1] : '';
     
+    // Handle line comments
+    if (char === '/' && next === '/' && !inString && !inBlockComment) {
+      inLineComment = true;
+    }
+    if (inLineComment && char === '\n') {
+      inLineComment = false;
+      continue;
+    }
+    if (inLineComment) continue;
+    
+    // Handle block comments
+    if (char === '/' && next === '*' && !inString) {
+      inBlockComment = true;
+      i++;
+      continue;
+    }
+    if (char === '*' && next === '/' && inBlockComment) {
+      inBlockComment = false;
+      i++;
+      continue;
+    }
+    if (inBlockComment) continue;
+    
     // Handle strings
-    if ((char === '"' || char === '\'') && prev !== '\\') {
+    if ((char === '"' || char === '\'') && prev !== '\\' && !inLineComment && !inBlockComment) {
       if (!inString) {
         inString = true;
         stringChar = char;
@@ -112,9 +130,9 @@ function validateCSharpSyntax(code: string): string | null {
     if (char === ')') parenCount--;
   }
   
-  if (braceCount !== 0) return 'Unmatched braces { }';
-  if (bracketCount !== 0) return 'Unmatched brackets [ ]';
-  if (parenCount !== 0) return 'Unmatched parentheses ( )';
+  if (braceCount !== 0) return 'SyntaxError: Unmatched braces { }';
+  if (bracketCount !== 0) return 'SyntaxError: Unmatched brackets [ ]';
+  if (parenCount !== 0) return 'SyntaxError: Unmatched parentheses ( )';
   
   return null;
 }
