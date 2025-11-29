@@ -1,8 +1,8 @@
-# C# Interactive Learning Platform
+# İnteraktif Eğitim Platformu - C# & Python Learning Platform
 
 ## Overview
 
-An interactive C# learning platform inspired by Rustlings, designed to teach programming fundamentals through hands-on exercises. The platform provides a split-screen interface with exercise instructions, a code editor, and real-time test feedback. Users progress through categorized exercises covering variables, conditionals, and loops, with their progress tracked locally via visitor ID.
+A comprehensive multi-language interactive learning platform inspired by Rustlings, designed to teach programming fundamentals through hands-on exercises in both C# and Python. The platform provides a flexible layout with exercise instructions, code editor with syntax highlighting, real-time test feedback, and resizable panels. Users progress through categorized exercises covering variables, conditionals, loops, functions, and data structures, with progress tracked via database persistence. Features include full-screen editing mode with bottom console panel, input dialogs for interactive code execution, and strict role-based access control.
 
 ## User Preferences
 
