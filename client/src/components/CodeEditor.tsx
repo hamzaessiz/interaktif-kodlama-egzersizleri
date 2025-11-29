@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Play, RotateCcw, ZoomIn, ZoomOut, Maximize2, Minimize2 } from 'lucide-react';
 import { validateCSharpSyntax } from '@/lib/csharpValidator';
 import { validatePythonSyntax } from '@/lib/pythonValidator';
+import hljs from 'highlight.js';
 
 
 const csharpSuggestions = [
@@ -62,6 +63,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
   const [syntaxErrors, setSyntaxErrors] = useState<Array<{ line: number; message: string; severity: string }>>([]);
   const [showConsole, setShowConsole] = useState(true);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const highlightRef = useRef<HTMLPreElement>(null);
 
   useEffect(() => {
     setLineCount(code.split('\n').length);
@@ -69,6 +71,12 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
       setSyntaxErrors(validatePythonSyntax(code));
     } else {
       setSyntaxErrors(validateCSharpSyntax(code));
+    }
+    
+    // Update syntax highlighting
+    if (highlightRef.current) {
+      highlightRef.current.textContent = code;
+      hljs.highlightElement(highlightRef.current);
     }
   }, [code, language]);
 
@@ -407,7 +415,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
       {/* Editor Container */}
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Editor Area */}
-        <div className="flex-1 flex overflow-hidden">
+        <div className="flex-1 flex overflow-hidden relative">
           {/* Line Numbers */}
           <div className="flex-shrink-0 select-none bg-sidebar/30 border-r border-card-border text-muted-foreground text-right font-mono overflow-hidden p-0"
             style={{ fontSize: `${fontSize}px`, lineHeight: 1.5, paddingLeft: '0.5rem', paddingRight: '0.75rem', paddingTop: '0.5rem', paddingBottom: '0.5rem', minWidth: `${Math.max(2.5, Math.ceil(Math.log10(lineCount)) * 0.6 + 1.5)}rem` }}>
@@ -416,15 +424,31 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
             ))}
           </div>
 
-          {/* Code Area */}
-          <div className="flex-1 overflow-hidden">
+          {/* Code Area with Syntax Highlighting */}
+          <div className="flex-1 overflow-hidden relative">
+            {/* Highlight Layer (behind) */}
+            <pre
+              ref={highlightRef}
+              className="absolute inset-0 font-mono resize-none p-0 m-0 overflow-hidden pointer-events-none"
+              style={{ fontSize: `${fontSize}px`, lineHeight: 1.5, padding: '0.5rem', margin: 0 }}
+            >
+              <code className={language === 'python' ? 'language-python' : 'language-csharp'}></code>
+            </pre>
+
+            {/* Textarea (on top, transparent) */}
             <textarea
               ref={textareaRef}
               value={code}
               onChange={handleInputChange}
               onKeyDown={handleKeyDown}
-              className="w-full h-full font-mono resize-none bg-background text-foreground outline-none"
-              style={{ fontSize: `${fontSize}px`, lineHeight: 1.5, padding: '0.5rem', margin: 0 }}
+              onScroll={(e) => {
+                if (highlightRef.current) {
+                  highlightRef.current.scrollTop = e.currentTarget.scrollTop;
+                  highlightRef.current.scrollLeft = e.currentTarget.scrollLeft;
+                }
+              }}
+              className="absolute inset-0 w-full h-full font-mono resize-none outline-none"
+              style={{ fontSize: `${fontSize}px`, lineHeight: 1.5, padding: '0.5rem', margin: 0, backgroundColor: 'transparent', color: 'inherit' }}
               spellCheck={false}
               data-testid="input-code-editor"
             />
