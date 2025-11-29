@@ -606,40 +606,46 @@ function LearningPlatform() {
 
                 {/* Right Panel - Tests and Instructions (Optional) */}
                 {(fullScreenShowTests || fullScreenShowInstructions) && (
-                  <div className="flex-shrink-0 w-96 h-full overflow-y-auto border border-card-border rounded-md bg-card flex flex-col">
+                  <div className="flex-shrink-0 w-80 sm:w-96 h-full overflow-y-auto border border-card-border rounded-md bg-card flex flex-col">
                     {fullScreenShowInstructions && (
-                      <div className="flex-1 overflow-y-auto border-b border-card-border p-4">
-                        <div className="flex items-center justify-between mb-3 pb-2">
+                      <div className="flex-1 overflow-y-auto border-b border-card-border">
+                        <div className="flex items-center justify-between gap-2 p-4 border-b border-border sticky top-0 bg-background z-10">
                           <h3 className="font-semibold text-sm">Görevler</h3>
                           <button
                             onClick={() => setFullScreenShowInstructions(false)}
-                            className="text-xs px-2 py-1 hover:bg-sidebar/50 rounded"
+                            className="flex-shrink-0 text-xs px-2 py-1 hover:bg-sidebar/50 rounded"
                             data-testid="button-close-instructions"
+                            title="Kapat"
                           >
                             ✕
                           </button>
                         </div>
-                        <InstructionCard exercise={currentExercise} />
+                        <div className="p-4">
+                          <InstructionCard exercise={currentExercise} />
+                        </div>
                       </div>
                     )}
                     
                     {fullScreenShowTests && (
-                      <div className="flex-1 overflow-y-auto p-4">
-                        <div className="flex items-center justify-between mb-3 pb-2">
+                      <div className="flex-1 overflow-y-auto">
+                        <div className="flex items-center justify-between gap-2 p-4 border-b border-border sticky top-0 bg-background z-10">
                           <h3 className="font-semibold text-sm">Testler</h3>
                           <button
                             onClick={() => setFullScreenShowTests(false)}
-                            className="text-xs px-2 py-1 hover:bg-sidebar/50 rounded"
+                            className="flex-shrink-0 text-xs px-2 py-1 hover:bg-sidebar/50 rounded"
                             data-testid="button-close-tests"
+                            title="Kapat"
                           >
                             ✕
                           </button>
                         </div>
-                        <TestResults
-                          testCases={testResults}
-                          isRunning={runTestsMutation.isPending}
-                          hasRun={hasRun}
-                        />
+                        <div className="p-4">
+                          <TestResults
+                            testCases={testResults}
+                            isRunning={runTestsMutation.isPending}
+                            hasRun={hasRun}
+                          />
+                        </div>
                       </div>
                     )}
                   </div>
@@ -771,41 +777,106 @@ function LearningPlatform() {
                 </PanelGroup>
               </main>
 
-              {/* Mobile Layout - Stacked vertically */}
+              {/* Mobile Layout - Tabbed interface */}
               <main className="md:hidden flex flex-col flex-1 overflow-hidden p-1 h-full gap-1">
-                <div className="flex-1 overflow-hidden border border-card-border rounded-md bg-card">
-                  <CodeEditor
-                    code={code}
-                    onChange={handleCodeChange}
-                    onRun={handleRunTests}
-                    onReset={handleResetCode}
-                    isRunning={runTestsMutation.isPending}
-                    exerciseTitle={currentExercise?.title}
-                    fullScreen={editorFullScreen}
-                    onFullScreenChange={setEditorFullScreen}
-                    variableNames={extractVariableNames(code)}
-                    showInstructions={fullScreenShowInstructions}
-                    onInstructionsToggle={setFullScreenShowInstructions}
-                    showTests={fullScreenShowTests}
-                    onTestsToggle={setFullScreenShowTests}
-                    language={currentExercise?.category?.startsWith('py_') ? 'python' : 'csharp'}
-                    consoleOutput={consoleOutput}
-                  />
+                {/* Tab Navigation */}
+                <div className="flex gap-1 bg-sidebar/50 p-1 rounded-md border border-card-border flex-shrink-0">
+                  <button
+                    onClick={() => setFullScreenShowInstructions(false)}
+                    className={`flex-1 px-2 py-2 text-xs font-medium rounded transition-colors ${
+                      !fullScreenShowInstructions && !fullScreenShowTests
+                        ? 'bg-primary text-primary-foreground'
+                        : 'text-foreground hover:bg-sidebar'
+                    }`}
+                    data-testid="button-mobile-tab-editor"
+                  >
+                    Kod
+                  </button>
+                  <button
+                    onClick={() => {
+                      setFullScreenShowInstructions(true);
+                      setFullScreenShowTests(false);
+                    }}
+                    className={`flex-1 px-2 py-2 text-xs font-medium rounded transition-colors ${
+                      fullScreenShowInstructions
+                        ? 'bg-primary text-primary-foreground'
+                        : 'text-foreground hover:bg-sidebar'
+                    }`}
+                    data-testid="button-mobile-tab-instructions"
+                  >
+                    Görevler
+                  </button>
+                  <button
+                    onClick={() => {
+                      setFullScreenShowInstructions(false);
+                      setFullScreenShowTests(true);
+                    }}
+                    className={`flex-1 px-2 py-2 text-xs font-medium rounded transition-colors ${
+                      fullScreenShowTests
+                        ? 'bg-primary text-primary-foreground'
+                        : 'text-foreground hover:bg-sidebar'
+                    }`}
+                    data-testid="button-mobile-tab-tests"
+                  >
+                    Testler
+                  </button>
                 </div>
-                <div className="flex-1 overflow-y-auto border border-card-border rounded-md bg-card">
-                  <div className="flex items-center gap-2 px-3 py-2 border-b border-border sticky top-0 bg-background z-10">
-                    <h3 className="font-semibold text-xs">Testler</h3>
-                  </div>
-                  <div className="p-3">
-                    <TestResults
-                      testCases={testResults}
-                      isRunning={runTestsMutation.isPending}
-                      hasRun={hasRun}
-                    />
-                  </div>
-                </div>
-                <div className="flex-shrink-0 h-24 border border-card-border rounded-md bg-card overflow-hidden">
-                  <ConsolePanel output={consoleOutput} isRunning={runTestsMutation.isPending} />
+
+                {/* Content Area */}
+                <div className="flex-1 overflow-hidden flex flex-col gap-1 min-h-0">
+                  {/* Editor/Instructions/Tests */}
+                  {!fullScreenShowInstructions && !fullScreenShowTests && (
+                    <>
+                      <div className="flex-1 overflow-hidden border border-card-border rounded-md bg-card">
+                        <CodeEditor
+                          code={code}
+                          onChange={handleCodeChange}
+                          onRun={handleRunTests}
+                          onReset={handleResetCode}
+                          isRunning={runTestsMutation.isPending}
+                          exerciseTitle={currentExercise?.title}
+                          fullScreen={editorFullScreen}
+                          onFullScreenChange={setEditorFullScreen}
+                          variableNames={extractVariableNames(code)}
+                          showInstructions={fullScreenShowInstructions}
+                          onInstructionsToggle={setFullScreenShowInstructions}
+                          showTests={fullScreenShowTests}
+                          onTestsToggle={setFullScreenShowTests}
+                          language={currentExercise?.category?.startsWith('py_') ? 'python' : 'csharp'}
+                          consoleOutput={consoleOutput}
+                        />
+                      </div>
+                      <div className="flex-shrink-0 h-20 border border-card-border rounded-md bg-card overflow-hidden">
+                        <ConsolePanel output={consoleOutput} isRunning={runTestsMutation.isPending} />
+                      </div>
+                    </>
+                  )}
+
+                  {fullScreenShowInstructions && (
+                    <div className="flex-1 overflow-y-auto border border-card-border rounded-md bg-card">
+                      <div className="flex items-center gap-2 px-3 py-2 border-b border-border sticky top-0 bg-background z-10">
+                        <h3 className="font-semibold text-xs">Görevler</h3>
+                      </div>
+                      <div className="p-3">
+                        <InstructionCard exercise={currentExercise} />
+                      </div>
+                    </div>
+                  )}
+
+                  {fullScreenShowTests && (
+                    <div className="flex-1 overflow-y-auto border border-card-border rounded-md bg-card">
+                      <div className="flex items-center gap-2 px-3 py-2 border-b border-border sticky top-0 bg-background z-10">
+                        <h3 className="font-semibold text-xs">Testler</h3>
+                      </div>
+                      <div className="p-3">
+                        <TestResults
+                          testCases={testResults}
+                          isRunning={runTestsMutation.isPending}
+                          hasRun={hasRun}
+                        />
+                      </div>
+                    </div>
+                  )}
                 </div>
               </main>
             </>
