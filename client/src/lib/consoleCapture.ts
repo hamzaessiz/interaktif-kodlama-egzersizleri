@@ -47,18 +47,25 @@ function extractVariableValues(code: string, language: 'python' | 'csharp'): Rec
   return variables;
 }
 
-function evaluateSimpleExpression(expr: string, language: 'python' | 'csharp'): string | null {
+function evaluateSimpleExpression(expr: string, variables: Record<string, string>, language: 'python' | 'csharp'): string | null {
   try {
+    // Replace variables with their values
+    let jsExpr = expr;
+    for (const [varName, value] of Object.entries(variables)) {
+      // Replace variable references (but not inside strings)
+      const varRegex = new RegExp(`\\b${varName}\\b`, 'g');
+      jsExpr = jsExpr.replace(varRegex, `"${value}"`);
+    }
+    
     // Convert Python/C# boolean to JavaScript
-    let jsExpr = expr
+    jsExpr = jsExpr
       .replace(/true/gi, 'true')
       .replace(/false/gi, 'false')
       .replace(/True/g, 'true')
       .replace(/False/g, 'false');
     
-    // Simple eval for basic expressions (arithmetic, comparisons)
-    // Only allow safe operations
-    if (/^[\d\s\(\)\+\-\*\/%<>=!&|.]+$/.test(jsExpr)) {
+    // Allow safe operations including string concatenation
+    if (/^[\d\s\(\)\+\-\*\/%<>=!&|."']+$/.test(jsExpr)) {
       const result = Function('"use strict"; return (' + jsExpr + ')')();
       if (typeof result === 'boolean') {
         // C# uses lowercase true/false, Python uses uppercase True/False
@@ -67,6 +74,8 @@ function evaluateSimpleExpression(expr: string, language: 'python' | 'csharp'): 
           : (result ? 'True' : 'False');
       } else if (typeof result === 'number') {
         return String(result);
+      } else if (typeof result === 'string') {
+        return result;
       }
     }
   } catch (e) {
@@ -100,8 +109,8 @@ function evaluateOutput(arg: string, variables: Record<string, string>, language
     return arg;
   }
 
-  // Try simple expression evaluation (3>5, 10+2, etc)
-  const exprResult = evaluateSimpleExpression(arg, language);
+  // Try simple expression evaluation (3>5, 10+2, x+5, etc)
+  const exprResult = evaluateSimpleExpression(arg, variables, language);
   if (exprResult !== null) {
     return exprResult;
   }
@@ -129,13 +138,13 @@ export function extractConsoleOutput(code: string, language: 'python' | 'csharp'
     const inputRegex = /(\w+)\s*=\s*input\s*\((.*?)\)/g;
     while ((match = inputRegex.exec(code)) !== null) {
       const prompt = match[2].trim();
-      if (prompt) {
-        const promptText = prompt.startsWith('"') || prompt.startsWith("'") 
-          ? prompt.slice(1, -1) 
-          : prompt;
-        lines.push(`${promptText}`);
-        lines.push('[Bekleniyor...]');
+      const promptText = prompt.startsWith('"') || prompt.startsWith("'") 
+        ? prompt.slice(1, -1) 
+        : prompt;
+      if (promptText) {
+        lines.push(promptText);
       }
+      lines.push('[INPUT_PLACEHOLDER]');
     }
   } else if (language === 'csharp') {
     // Extract Console.WriteLine() statements from C#
@@ -151,7 +160,7 @@ export function extractConsoleOutput(code: string, language: 'python' | 'csharp'
     // Extract Console.ReadLine() placeholders
     const readLineRegex = /(\w+)\s*=\s*Console\.ReadLine\s*\(\s*\)/g;
     while ((match = readLineRegex.exec(code)) !== null) {
-      lines.push('[Bekleniyor...]');
+      lines.push('[INPUT_PLACEHOLDER]');
     }
   }
 
