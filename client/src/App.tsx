@@ -668,8 +668,8 @@ function LearningPlatform() {
                   >
                     {/* Instructions Panel */}
                     <Panel 
-                      defaultSize={layoutConfig.panelSizes['instructions'] || 25} 
-                      minSize={10} 
+                      defaultSize={layoutConfig.panelSizes['instructions'] || 20} 
+                      minSize={15} 
                       collapsible
                     >
                       <div className="h-full overflow-y-auto border-b border-card-border">
@@ -681,8 +681,8 @@ function LearningPlatform() {
 
                     {/* Editor Panel */}
                     <Panel 
-                      defaultSize={layoutConfig.panelSizes['editor'] || 50} 
-                      minSize={15} 
+                      defaultSize={layoutConfig.panelSizes['editor'] || 45} 
+                      minSize={25} 
                       collapsible
                     >
                       <CodeEditor

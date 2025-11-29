@@ -409,10 +409,10 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
         {/* Editor Area */}
         <div className="flex-1 flex overflow-hidden">
           {/* Line Numbers */}
-          <div className="flex-shrink-0 select-none bg-sidebar/30 border-r border-card-border text-muted-foreground text-right text-xs sm:text-sm p-2 sm:p-3 font-mono overflow-hidden"
-            style={{ fontSize: `${fontSize}px`, lineHeight: '1.5', width: 'auto', minWidth: '2.5rem' }}>
+          <div className="flex-shrink-0 select-none bg-sidebar/30 border-r border-card-border text-muted-foreground text-right font-mono overflow-hidden"
+            style={{ fontSize: `${fontSize}px`, lineHeight: '1.5', paddingLeft: '0.5rem', paddingRight: '0.75rem', minWidth: `${Math.max(2.5, Math.ceil(Math.log10(lineCount)) * 0.6 + 1.5)}rem` }}>
             {Array.from({ length: lineCount }, (_, i) => (
-              <div key={i} className="h-6">{i + 1}</div>
+              <div key={i} style={{ height: `calc(${fontSize}px * 1.5)` }}>{i + 1}</div>
             ))}
           </div>
 
