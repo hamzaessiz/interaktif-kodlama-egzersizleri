@@ -654,7 +654,7 @@ function LearningPlatform() {
               >
                 {/* Left Panel Group - Vertical: Instructions, Editor, Console */}
                 <Panel 
-                  defaultSize={layoutConfig.panelSizes['left'] || 60} 
+                  defaultSize={layoutConfig.panelSizes['left'] || 70} 
                   minSize={20} 
                   collapsible 
                   className="overflow-hidden"
@@ -721,7 +721,7 @@ function LearningPlatform() {
 
                 {/* Right Panel - Tests */}
                 <Panel 
-                  defaultSize={layoutConfig.panelSizes['tests'] || 40} 
+                  defaultSize={layoutConfig.panelSizes['tests'] || 30} 
                   minSize={15} 
                   collapsible
                 >

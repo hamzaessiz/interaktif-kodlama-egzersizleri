@@ -118,6 +118,23 @@ export default function ExerciseSidebar({ exercises, currentExerciseId, onSelect
     }
   }, [expandCategory]);
 
+  // When tab changes, select first exercise of first category or keep current if still available
+  useEffect(() => {
+    if (categories.length > 0) {
+      const firstCategory = categories[0];
+      const categoryExercises = exercises.filter(e => e.category === firstCategory);
+      
+      if (categoryExercises.length > 0) {
+        // Check if current exercise is still in this language
+        const currentStillValid = exercises.some(e => e.id === currentExerciseId);
+        if (!currentStillValid) {
+          // Select first exercise of first category
+          onSelectExercise(categoryExercises[0].id);
+        }
+      }
+    }
+  }, [activeTab]);
+
   const difficultyOrder: Record<string, number> = { 'Kolay': 0, 'Orta': 1, 'Zor': 2 };
   
   const exercisesByCategory = (category: Category) => 
@@ -153,13 +170,11 @@ export default function ExerciseSidebar({ exercises, currentExerciseId, onSelect
           {selectedLanguages.includes('csharp') && (
             <button onClick={() => {
               setActiveTab('csharp');
-              onLanguageChange?.(['csharp']);
             }} className={`flex-1 py-1.5 text-xs font-medium rounded transition-colors ${activeTab === 'csharp' ? 'bg-sidebar-accent text-sidebar-accent-foreground' : 'text-muted-foreground hover:text-foreground'}`} data-testid="tab-csharp">C#</button>
           )}
           {selectedLanguages.includes('python') && (
             <button onClick={() => {
               setActiveTab('python');
-              onLanguageChange?.(['python']);
             }} className={`flex-1 py-1.5 text-xs font-medium rounded transition-colors ${activeTab === 'python' ? 'bg-sidebar-accent text-sidebar-accent-foreground' : 'text-muted-foreground hover:text-foreground'}`} data-testid="tab-python">Python</button>
           )}
         </div>
