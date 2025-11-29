@@ -127,7 +127,9 @@ export const pythonDictionariesExercises: Exercise[] = [
 # del kişi['yaş']
 # print(kişi)`,
     testCases: [
-      { id: "t1", name: "del kullanıldı mı?", description: "del ifadesi", expected: "del", pattern: "del\\s+" }
+      { id: "t1", name: "del kullanıldı mı?", description: "del ifadesi", expected: "del", pattern: "del\\s+" },
+      { id: "t2", name: "Silinecek anahtar var mı?", description: "Silinecek anahtar", expected: "yaş", pattern: "['\\\"]yaş['\\\"]" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -151,7 +153,9 @@ export const pythonDictionariesExercises: Exercise[] = [
 # yaş = kişi.pop('yaş')
 # print(yaş, kişi)`,
     testCases: [
-      { id: "t1", name: "pop kullanıldı mı?", description: "pop() metodu", expected: "pop(", pattern: "pop\\s*\\(" }
+      { id: "t1", name: "pop kullanıldı mı?", description: "pop() metodu", expected: "pop(", pattern: "pop\\s*\\(" },
+      { id: "t2", name: "Silinecek anahtar var mı?", description: "Silinecek anahtar", expected: "yaş", pattern: "['\\\"]yaş['\\\"]" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -175,7 +179,9 @@ export const pythonDictionariesExercises: Exercise[] = [
 # for anahtar in kişi.keys():
 #     print(anahtar)`,
     testCases: [
-      { id: "t1", name: "keys() kullanıldı mı?", description: "keys() metodu", expected: "keys(", pattern: "keys\\s*\\(" }
+      { id: "t1", name: "keys() kullanıldı mı?", description: "keys() metodu", expected: "keys(", pattern: "keys\\s*\\(" },
+      { id: "t2", name: "for döngüsü var mı?", description: "Anahtarları döngü", expected: "for", pattern: "for\\s+" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -199,7 +205,9 @@ export const pythonDictionariesExercises: Exercise[] = [
 # for değer in kişi.values():
 #     print(değer)`,
     testCases: [
-      { id: "t1", name: "values() kullanıldı mı?", description: "values() metodu", expected: "values(", pattern: "values\\s*\\(" }
+      { id: "t1", name: "values() kullanıldı mı?", description: "values() metodu", expected: "values(", pattern: "values\\s*\\(" },
+      { id: "t2", name: "for döngüsü var mı?", description: "Değerleri döngü", expected: "for", pattern: "for\\s+" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -223,7 +231,9 @@ export const pythonDictionariesExercises: Exercise[] = [
 # for anahtar, değer in kişi.items():
 #     print(f'{anahtar}: {değer}')`,
     testCases: [
-      { id: "t1", name: "items() kullanıldı mı?", description: "items() metodu", expected: "items(", pattern: "items\\s*\\(" }
+      { id: "t1", name: "items() kullanıldı mı?", description: "items() metodu", expected: "items(", pattern: "items\\s*\\(" },
+      { id: "t2", name: "for döngüsü var mı?", description: "Çiftleri döngü (k, v)", expected: "for", pattern: "for\\s+.*,\\s*" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -249,7 +259,9 @@ export const pythonDictionariesExercises: Exercise[] = [
 # d1.update(d2)
 # print(d1)`,
     testCases: [
-      { id: "t1", name: "update() kullanıldı mı?", description: "update() metodu", expected: "update(", pattern: "update\\s*\\(" }
+      { id: "t1", name: "update() kullanıldı mı?", description: "update() metodu", expected: "update(", pattern: "update\\s*\\(" },
+      { id: "t2", name: "İki sözlük var mı?", description: "d1 ve d2", expected: "d2", pattern: "d2\\s*=" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -275,7 +287,9 @@ export const pythonDictionariesExercises: Exercise[] = [
 # yaş = kişi.setdefault('yaş', 25)
 # print(yaş, kişi)`,
     testCases: [
-      { id: "t1", name: "setdefault() kullanıldı mı?", description: "setdefault() metodu", expected: "setdefault(", pattern: "setdefault\\s*\\(" }
+      { id: "t1", name: "setdefault() kullanıldı mı?", description: "setdefault() metodu", expected: "setdefault(", pattern: "setdefault\\s*\\(" },
+      { id: "t2", name: "Varsayılan değer var mı?", description: "Varsayılan değer", expected: "25", pattern: "25" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -301,7 +315,9 @@ export const pythonDictionariesExercises: Exercise[] = [
 # if 'Ali' in kişi.values():
 #     print('Ali değeri var')`,
     testCases: [
-      { id: "t1", name: "in kullanıldı mı?", description: "in operatörü", expected: "in", pattern: "in\\s+" }
+      { id: "t1", name: "in kullanıldı mı?", description: "in operatörü", expected: "in", pattern: "in\\s+" },
+      { id: "t2", name: "if koşulu var mı?", description: "Koşulu kontrol", expected: "if", pattern: "if\\s+" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -325,7 +341,9 @@ export const pythonDictionariesExercises: Exercise[] = [
 # kişi.clear()
 # print(kişi)`,
     testCases: [
-      { id: "t1", name: "clear() kullanıldı mı?", description: "clear() metodu", expected: "clear(", pattern: "clear\\s*\\(" }
+      { id: "t1", name: "clear() kullanıldı mı?", description: "clear() metodu", expected: "clear(", pattern: "clear\\s*\\(" },
+      { id: "t2", name: "Sözlük tanımlı mı?", description: "kişi sözlüğü", expected: "kişi", pattern: "kişi\\s*=" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -351,7 +369,9 @@ export const pythonDictionariesExercises: Exercise[] = [
 # d2['c'] = 3
 # print(d1, d2)`,
     testCases: [
-      { id: "t1", name: "copy() kullanıldı mı?", description: "copy() metodu", expected: "copy(", pattern: "copy\\s*\\(" }
+      { id: "t1", name: "copy() kullanıldı mı?", description: "copy() metodu", expected: "copy(", pattern: "copy\\s*\\(" },
+      { id: "t2", name: "İki sözlük var mı?", description: "d1 ve d2", expected: "d2", pattern: "d2\\s*=" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -376,7 +396,9 @@ export const pythonDictionariesExercises: Exercise[] = [
 # kareleri = {x: x**2 for x in sayılar}
 # print(kareleri)`,
     testCases: [
-      { id: "t1", name: "Dict comprehension var mı?", description: "Dict comprehension", expected: "{", pattern: "\\{.*:.*for" }
+      { id: "t1", name: "Dict comprehension var mı?", description: "Dict comprehension", expected: "{", pattern: "\\{.*:.*for" },
+      { id: "t2", name: "Dönüştürme var mı?", description: "Kareleme işlemi", expected: "**2", pattern: "\\*\\*2" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -401,7 +423,9 @@ export const pythonDictionariesExercises: Exercise[] = [
 # çift_kareler = {x: x**2 for x in sayılar if x % 2 == 0}
 # print(çift_kareler)`,
     testCases: [
-      { id: "t1", name: "if var mı?", description: "Koşul olmalı", expected: "if", pattern: "\\{.*if.*\\}" }
+      { id: "t1", name: "if var mı?", description: "Koşul olmalı", expected: "if", pattern: "\\{.*if.*\\}" },
+      { id: "t2", name: "Koşul doğru mu?", description: "% 2 == 0 çift sayısı", expected: "%", pattern: "%\\s*2\\s*==\\s*0" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -428,7 +452,9 @@ export const pythonDictionariesExercises: Exercise[] = [
 # }
 # print(öğrenciler['ali']['not'])`,
     testCases: [
-      { id: "t1", name: "İçiçe erişim var mı?", description: "Nested dict", expected: "['ali']['not']", pattern: "\\['\\w+'\\]\\['\\w+'\\]" }
+      { id: "t1", name: "İçiçe erişim var mı?", description: "Nested dict", expected: "['ali']['not']", pattern: "\\['\\w+'\\]\\['\\w+'\\]" },
+      { id: "t2", name: "Nested sözlük var mı?", description: "İçiçe yapı", expected: "{", pattern: "\\{.*\\{" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -453,7 +479,9 @@ export const pythonDictionariesExercises: Exercise[] = [
 # kişi = {'ad': 'Ali', 'yaş': 25, 'şehir': 'İstanbul'}
 # print(json.dumps(kişi, indent=2, ensure_ascii=False))`,
     testCases: [
-      { id: "t1", name: "json kullanıldı mı?", description: "json modülü", expected: "json", pattern: "import json|json\\.dumps" }
+      { id: "t1", name: "json kullanıldı mı?", description: "json modülü", expected: "json", pattern: "import json|json\\.dumps" },
+      { id: "t2", name: "indent var mı?", description: "Hizalama parametresi", expected: "indent", pattern: "indent\\s*=" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -480,7 +508,9 @@ export const pythonDictionariesExercises: Exercise[] = [
 # dd['a'].append(2)
 # print(dict(dd))`,
     testCases: [
-      { id: "t1", name: "defaultdict kullanıldı mı?", description: "defaultdict", expected: "defaultdict", pattern: "defaultdict" }
+      { id: "t1", name: "defaultdict kullanıldı mı?", description: "defaultdict", expected: "defaultdict", pattern: "defaultdict" },
+      { id: "t2", name: "import var mı?", description: "collections'dan import", expected: "from collections", pattern: "from\\s+collections" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -505,7 +535,9 @@ export const pythonDictionariesExercises: Exercise[] = [
 # print(sorted(d.items()))
 # print(sorted(d.items(), key=lambda x: x[1]))`,
     testCases: [
-      { id: "t1", name: "sorted kullanıldı mı?", description: "sorted() fonksiyonu", expected: "sorted(", pattern: "sorted\\s*\\(" }
+      { id: "t1", name: "sorted kullanıldı mı?", description: "sorted() fonksiyonu", expected: "sorted(", pattern: "sorted\\s*\\(" },
+      { id: "t2", name: "items() var mı?", description: "items() ile çiftler", expected: "items(", pattern: "items\\s*\\(" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -534,7 +566,9 @@ export const pythonDictionariesExercises: Exercise[] = [
 # print(sayaç)
 # print(sayaç.most_common(2))`,
     testCases: [
-      { id: "t1", name: "Counter kullanıldı mı?", description: "Counter sınıfı", expected: "Counter", pattern: "Counter" }
+      { id: "t1", name: "Counter kullanıldı mı?", description: "Counter sınıfı", expected: "Counter", pattern: "Counter" },
+      { id: "t2", name: "import var mı?", description: "collections'dan import", expected: "from collections", pattern: "from\\s+collections" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -559,7 +593,9 @@ export const pythonDictionariesExercises: Exercise[] = [
 # od = OrderedDict([('a', 1), ('b', 2), ('c', 3)])
 # print(od)`,
     testCases: [
-      { id: "t1", name: "OrderedDict kullanıldı mı?", description: "OrderedDict sınıfı", expected: "OrderedDict", pattern: "OrderedDict" }
+      { id: "t1", name: "OrderedDict kullanıldı mı?", description: "OrderedDict sınıfı", expected: "OrderedDict", pattern: "OrderedDict" },
+      { id: "t2", name: "import var mı?", description: "collections'dan import", expected: "from collections", pattern: "from\\s+collections" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -585,7 +621,9 @@ export const pythonDictionariesExercises: Exercise[] = [
 # d3 = {**d1, **d2}
 # print(d3)`,
     testCases: [
-      { id: "t1", name: "Unpacking var mı?", description: "Unpacking operatörü", expected: "**", pattern: "\\*\\*" }
+      { id: "t1", name: "Unpacking var mı?", description: "Unpacking operatörü", expected: "**", pattern: "\\*\\*" },
+      { id: "t2", name: "İki sözlük var mı?", description: "d1 ve d2", expected: "d2", pattern: "d2\\s*=" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -610,7 +648,9 @@ export const pythonDictionariesExercises: Exercise[] = [
 # d_yeni = {k: v * 2 for k, v in d.items()}
 # print(d_yeni)`,
     testCases: [
-      { id: "t1", name: "items() var mı?", description: "items() kullanılmalı", expected: "items(", pattern: "items\\s*\\(" }
+      { id: "t1", name: "items() var mı?", description: "items() kullanılmalı", expected: "items(", pattern: "items\\s*\\(" },
+      { id: "t2", name: "Dict comprehension var mı?", description: "Comprehension olmalı", expected: "{", pattern: "\\{.*for" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -635,7 +675,9 @@ export const pythonDictionariesExercises: Exercise[] = [
 # d_ters = {v: k for k, v in d.items()}
 # print(d_ters)`,
     testCases: [
-      { id: "t1", name: "Ters çevirme var mı?", description: "v: k sırası", expected: "v: k", pattern: "\\{.*v.*:.*k" }
+      { id: "t1", name: "Ters çevirme var mı?", description: "v: k sırası", expected: "v: k", pattern: "\\{.*v.*:.*k" },
+      { id: "t2", name: "Dict comprehension var mı?", description: "Comprehension olmalı", expected: "{", pattern: "\\{.*for" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   }

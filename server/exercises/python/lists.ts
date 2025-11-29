@@ -155,7 +155,9 @@ export const pythonListsExercises: Exercise[] = [
 # harfler.insert(2, 'c')
 # print(harfler)`,
     testCases: [
-      { id: "t1", name: "insert kullanıldı mı?", description: "insert() metodu", expected: "insert(", pattern: "insert\\s*\\(" }
+      { id: "t1", name: "insert kullanıldı mı?", description: "insert() metodu", expected: "insert(", pattern: "insert\\s*\\(" },
+      { id: "t2", name: "İndeks var mı?", description: "Pozisyon belirtilmeli", expected: "2", pattern: "insert\\s*\\(\\s*2\\s*," },
+      { id: "t3", name: "Eleman var mı?", description: "Eklenecek eleman", expected: "'c'", pattern: "['\\\"]c['\\\"]" }
     ],
     status: "locked"
   },
@@ -179,7 +181,9 @@ export const pythonListsExercises: Exercise[] = [
 # meyveler.remove('muz')
 # print(meyveler)`,
     testCases: [
-      { id: "t1", name: "remove kullanıldı mı?", description: "remove() metodu", expected: "remove(", pattern: "remove\\s*\\(" }
+      { id: "t1", name: "remove kullanıldı mı?", description: "remove() metodu", expected: "remove(", pattern: "remove\\s*\\(" },
+      { id: "t2", name: "Kaldırılacak eleman var mı?", description: "'muz' kaldırılmalı", expected: "'muz'", pattern: "['\\\"]muz['\\\"]" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -204,7 +208,9 @@ export const pythonListsExercises: Exercise[] = [
 # print(çıkarılan)
 # print(sayılar)`,
     testCases: [
-      { id: "t1", name: "pop kullanıldı mı?", description: "pop() metodu", expected: "pop(", pattern: "pop\\s*\\(" }
+      { id: "t1", name: "pop kullanıldı mı?", description: "pop() metodu", expected: "pop(", pattern: "pop\\s*\\(" },
+      { id: "t2", name: "İndeks var mı?", description: "Silinecek indeks", expected: "2", pattern: "pop\\s*\\(\\s*2\\s*\\)" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -228,7 +234,9 @@ export const pythonListsExercises: Exercise[] = [
 # indeks = renkler.index('yeşil')
 # print(indeks)`,
     testCases: [
-      { id: "t1", name: "index kullanıldı mı?", description: "index() metodu", expected: "index(", pattern: "index\\s*\\(" }
+      { id: "t1", name: "index kullanıldı mı?", description: "index() metodu", expected: "index(", pattern: "index\\s*\\(" },
+      { id: "t2", name: "Aranacak eleman var mı?", description: "'yeşil' aranmalı", expected: "'yeşil'", pattern: "['\\\"]yeşil['\\\"]" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -252,7 +260,9 @@ export const pythonListsExercises: Exercise[] = [
 # sayılar.sort()
 # print(sayılar)`,
     testCases: [
-      { id: "t1", name: "sort kullanıldı mı?", description: "sort() metodu", expected: "sort(", pattern: "sort\\s*\\(" }
+      { id: "t1", name: "sort kullanıldı mı?", description: "sort() metodu", expected: "sort(", pattern: "sort\\s*\\(" },
+      { id: "t2", name: "Liste tanımlı mı?", description: "sayılar listesi", expected: "sayılar", pattern: "sayılar\\s*=" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -278,7 +288,9 @@ export const pythonListsExercises: Exercise[] = [
 # sayılar.reverse()
 # print(sayılar)`,
     testCases: [
-      { id: "t1", name: "reverse kullanıldı mı?", description: "reverse() metodu", expected: "reverse(", pattern: "reverse\\s*\\(" }
+      { id: "t1", name: "reverse kullanıldı mı?", description: "reverse() metodu", expected: "reverse(", pattern: "reverse\\s*\\(" },
+      { id: "t2", name: "Liste tanımlı mı?", description: "sayılar listesi", expected: "sayılar", pattern: "sayılar\\s*=" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -302,7 +314,9 @@ export const pythonListsExercises: Exercise[] = [
 # tekrar = sayılar.count(2)
 # print(tekrar)`,
     testCases: [
-      { id: "t1", name: "count kullanıldı mı?", description: "count() metodu", expected: "count(", pattern: "count\\s*\\(" }
+      { id: "t1", name: "count kullanıldı mı?", description: "count() metodu", expected: "count(", pattern: "count\\s*\\(" },
+      { id: "t2", name: "Sayılan eleman var mı?", description: "2 sayılmalı", expected: "count(2)", pattern: "count\\s*\\(\\s*2\\s*\\)" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -326,7 +340,9 @@ export const pythonListsExercises: Exercise[] = [
 # sayılar.clear()
 # print(sayılar)`,
     testCases: [
-      { id: "t1", name: "clear kullanıldı mı?", description: "clear() metodu", expected: "clear(", pattern: "clear\\s*\\(" }
+      { id: "t1", name: "clear kullanıldı mı?", description: "clear() metodu", expected: "clear(", pattern: "clear\\s*\\(" },
+      { id: "t2", name: "Liste tanımlı mı?", description: "sayılar listesi", expected: "sayılar", pattern: "sayılar\\s*=" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -352,7 +368,9 @@ export const pythonListsExercises: Exercise[] = [
 # liste2.append(4)
 # print(liste1, liste2)`,
     testCases: [
-      { id: "t1", name: "copy kullanıldı mı?", description: "copy() metodu", expected: "copy(", pattern: "copy\\s*\\(" }
+      { id: "t1", name: "copy kullanıldı mı?", description: "copy() metodu", expected: "copy(", pattern: "copy\\s*\\(" },
+      { id: "t2", name: "İki liste var mı?", description: "liste1 ve liste2", expected: "liste2", pattern: "liste2\\s*=" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -377,7 +395,9 @@ export const pythonListsExercises: Exercise[] = [
 # kareler = [x**2 for x in sayılar]
 # print(kareler)`,
     testCases: [
-      { id: "t1", name: "List comprehension var mı?", description: "Comprehension olmalı", expected: "[", pattern: "\\[.*for.*\\]" }
+      { id: "t1", name: "List comprehension var mı?", description: "Comprehension olmalı", expected: "[", pattern: "\\[.*for.*\\]" },
+      { id: "t2", name: "Dönüştürme var mı?", description: "x**2 ile kare alma", expected: "**2", pattern: "\\*\\*2|\\^2" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -402,7 +422,9 @@ export const pythonListsExercises: Exercise[] = [
 # çiftler = [x for x in sayılar if x % 2 == 0]
 # print(çiftler)`,
     testCases: [
-      { id: "t1", name: "if var mı?", description: "Koşul olmalı", expected: "if", pattern: "\\[.*if.*\\]" }
+      { id: "t1", name: "if var mı?", description: "Koşul olmalı", expected: "if", pattern: "\\[.*if.*\\]" },
+      { id: "t2", name: "Koşul doğru mu?", description: "% 2 == 0 çift sayısı", expected: "%", pattern: "%\\s*2\\s*==\\s*0" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -428,7 +450,9 @@ export const pythonListsExercises: Exercise[] = [
 # çiftler = list(zip(adlar, yaşlar))
 # print(çiftler)`,
     testCases: [
-      { id: "t1", name: "zip kullanıldı mı?", description: "zip() fonksiyonu", expected: "zip(", pattern: "zip\\s*\\(" }
+      { id: "t1", name: "zip kullanıldı mı?", description: "zip() fonksiyonu", expected: "zip(", pattern: "zip\\s*\\(" },
+      { id: "t2", name: "İki liste var mı?", description: "adlar ve yaşlar", expected: "adlar", pattern: "adlar\\s*=" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -453,7 +477,9 @@ export const pythonListsExercises: Exercise[] = [
 # print(all(x % 2 == 0 for x in çiftler))
 # print(any(x % 2 == 1 for x in çiftler))`,
     testCases: [
-      { id: "t1", name: "all veya any kullanıldı mı?", description: "Kontrol fonksiyonu", expected: "all", pattern: "all\\s*\\(|any\\s*\\(" }
+      { id: "t1", name: "all veya any kullanıldı mı?", description: "Kontrol fonksiyonu", expected: "all", pattern: "all\\s*\\(|any\\s*\\(" },
+      { id: "t2", name: "Generator expression var mı?", description: "for x in liste", expected: "for", pattern: "for\\s+" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -479,7 +505,9 @@ export const pythonListsExercises: Exercise[] = [
 # print(min(sayılar))
 # print(max(sayılar))`,
     testCases: [
-      { id: "t1", name: "sum kullanıldı mı?", description: "sum() fonksiyonu", expected: "sum(", pattern: "sum\\s*\\(" }
+      { id: "t1", name: "sum kullanıldı mı?", description: "sum() fonksiyonu", expected: "sum(", pattern: "sum\\s*\\(" },
+      { id: "t2", name: "min() ve max() var mı?", description: "min() ve max() fonksiyonları", expected: "min", pattern: "min\\s*\\(|max\\s*\\(" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -506,7 +534,9 @@ export const pythonListsExercises: Exercise[] = [
 #     for hücre in satır:
 #         print(hücre, end=' ')`,
     testCases: [
-      { id: "t1", name: "Nested erişim var mı?", description: "İçiçe erişim", expected: "[[", pattern: "\\[\\d+\\]\\[\\d+\\]" }
+      { id: "t1", name: "Nested erişim var mı?", description: "İçiçe erişim", expected: "[[", pattern: "\\[\\d+\\]\\[\\d+\\]" },
+      { id: "t2", name: "İçiçe döngü var mı?", description: "for döngüsü", expected: "for", pattern: "for.*for" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -535,7 +565,9 @@ export const pythonListsExercises: Exercise[] = [
 # matrix_kopya[0][0] = 99
 # print(matrix, matrix_kopya)`,
     testCases: [
-      { id: "t1", name: "deepcopy kullanıldı mı?", description: "deepcopy() metodu", expected: "deepcopy", pattern: "deepcopy" }
+      { id: "t1", name: "deepcopy kullanıldı mı?", description: "deepcopy() metodu", expected: "deepcopy", pattern: "deepcopy" },
+      { id: "t2", name: "import var mı?", description: "copy modülü import", expected: "import copy", pattern: "import\\s+copy" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -561,7 +593,9 @@ export const pythonListsExercises: Exercise[] = [
 # print(liste[::-1])
 # print(liste[1:7:2])`,
     testCases: [
-      { id: "t1", name: "Adım var mı?", description: "Slice adımı olmalı", expected: ":", pattern: ":\\d+\\]|::-" }
+      { id: "t1", name: "Adım var mı?", description: "Slice adımı olmalı", expected: ":", pattern: ":\\d+\\]|::-" },
+      { id: "t2", name: "Negatif indeks var mı?", description: "[::-1] ters alma", expected: "::-1", pattern: "::-1" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -586,7 +620,9 @@ export const pythonListsExercises: Exercise[] = [
 # düz = [x for satır in matrix for x in satır]
 # print(düz)`,
     testCases: [
-      { id: "t1", name: "İçiçe for var mı?", description: "İçiçe comprehension", expected: "for", pattern: "for.*for" }
+      { id: "t1", name: "İçiçe for var mı?", description: "İçiçe comprehension", expected: "for", pattern: "for.*for" },
+      { id: "t2", name: "matrix var mı?", description: "İçiçe liste", expected: "matrix", pattern: "matrix\\s*=" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -611,7 +647,9 @@ export const pythonListsExercises: Exercise[] = [
 # sıralı = sorted(isimler, key=len)
 # print(sıralı)`,
     testCases: [
-      { id: "t1", name: "key kullanıldı mı?", description: "key parametresi", expected: "key", pattern: "key\\s*=" }
+      { id: "t1", name: "key kullanıldı mı?", description: "key parametresi", expected: "key", pattern: "key\\s*=" },
+      { id: "t2", name: "sorted() var mı?", description: "sorted() fonksiyonu", expected: "sorted(", pattern: "sorted\\s*\\(" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -636,7 +674,9 @@ export const pythonListsExercises: Exercise[] = [
 # büyükler = list(filter(lambda x: x > 4, veri))
 # print(büyükler)`,
     testCases: [
-      { id: "t1", name: "filter kullanıldı mı?", description: "filter() fonksiyonu", expected: "filter", pattern: "filter" }
+      { id: "t1", name: "filter kullanıldı mı?", description: "filter() fonksiyonu", expected: "filter", pattern: "filter" },
+      { id: "t2", name: "lambda var mı?", description: "lambda fonksiyonu", expected: "lambda", pattern: "lambda" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   }

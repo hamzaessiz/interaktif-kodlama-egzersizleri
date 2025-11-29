@@ -170,7 +170,9 @@ export const pythonFunctionsExercises: Exercise[] = [
 #
 # print(get_square(5))`,
     testCases: [
-      { id: "t1", name: "Fonksiyon çağırılıyor mu?", description: "Fonksiyon içinden çağrı", expected: "multiply(", pattern: "multiply\\s*\\(" }
+      { id: "t1", name: "Fonksiyon çağırılıyor mu?", description: "Fonksiyon içinden çağrı", expected: "multiply(", pattern: "multiply\\s*\\(" },
+      { id: "t2", name: "def multiply var mı?", description: "multiply fonksiyonu tanımlı", expected: "def multiply", pattern: "def\\s+multiply" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -196,7 +198,9 @@ export const pythonFunctionsExercises: Exercise[] = [
 #
 # print(topla_hepsi(1, 2, 3, 4, 5))`,
     testCases: [
-      { id: "t1", name: "*args kullanıldı mı?", description: "*args olmalı", expected: "*", pattern: "\\*args" }
+      { id: "t1", name: "*args kullanıldı mı?", description: "*args olmalı", expected: "*", pattern: "\\*args" },
+      { id: "t2", name: "sum() fonksiyonu var mı?", description: "sum ile toplama", expected: "sum(", pattern: "sum\\s*\\(" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -223,7 +227,9 @@ export const pythonFunctionsExercises: Exercise[] = [
 #
 # yazdir_bilgi(ad='Ali', yaş=25)`,
     testCases: [
-      { id: "t1", name: "**kwargs kullanıldı mı?", description: "**kwargs olmalı", expected: "**", pattern: "\\*\\*kwargs" }
+      { id: "t1", name: "**kwargs kullanıldı mı?", description: "**kwargs olmalı", expected: "**", pattern: "\\*\\*kwargs" },
+      { id: "t2", name: "for döngüsü var mı?", description: "kwargs.items() ile döngü", expected: "for", pattern: "for.*items" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Çıktı yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -250,7 +256,9 @@ export const pythonFunctionsExercises: Exercise[] = [
 #
 # help(bölme)`,
     testCases: [
-      { id: "t1", name: "Docstring var mı?", description: "Docstring olmalı", expected: "\"\"\"", pattern: "\"\"\"" }
+      { id: "t1", name: "Docstring var mı?", description: "Docstring olmalı", expected: "\"\"\"", pattern: "\"\"\"" },
+      { id: "t2", name: "return var mı?", description: "Sonuç döndürülmeli", expected: "return", pattern: "return" },
+      { id: "t3", name: "help() var mı?", description: "help() ile belgeler", expected: "help(", pattern: "help\\s*\\(" }
     ],
     status: "locked"
   },
@@ -274,7 +282,9 @@ export const pythonFunctionsExercises: Exercise[] = [
 # kare = lambda x: x ** 2
 # print(kare(5))`,
     testCases: [
-      { id: "t1", name: "lambda kullanıldı mı?", description: "lambda olmalı", expected: "lambda", pattern: "lambda" }
+      { id: "t1", name: "lambda kullanıldı mı?", description: "lambda olmalı", expected: "lambda", pattern: "lambda" },
+      { id: "t2", name: "Değişkene atanıyor mu?", description: "kare = lambda", expected: "=", pattern: "=\\s*lambda" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -305,7 +315,9 @@ export const pythonFunctionsExercises: Exercise[] = [
 #
 # print(faktöryel(5))`,
     testCases: [
-      { id: "t1", name: "Özyineleme var mı?", description: "Kendini çağırmalı", expected: "faktöryel(", pattern: "faktöryel\\s*\\(" }
+      { id: "t1", name: "Özyineleme var mı?", description: "Kendini çağırmalı", expected: "faktöryel(", pattern: "faktöryel\\s*\\(" },
+      { id: "t2", name: "if koşulu var mı?", description: "Base case (n == 1)", expected: "if", pattern: "if\\s+n\\s*==" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -340,7 +352,9 @@ export const pythonFunctionsExercises: Exercise[] = [
 #
 # merhaba()`,
     testCases: [
-      { id: "t1", name: "Decorator var mı?", description: "@ ile decorator", expected: "@", pattern: "@" }
+      { id: "t1", name: "Decorator var mı?", description: "@ ile decorator", expected: "@", pattern: "@" },
+      { id: "t2", name: "def wrapper var mı?", description: "Wrapper fonksiyonu", expected: "def wrapper", pattern: "def\\s+wrapper" },
+      { id: "t3", name: "return func var mı?", description: "wrapper döndürülmeli", expected: "return", pattern: "return" }
     ],
     status: "locked"
   },
@@ -370,7 +384,9 @@ export const pythonFunctionsExercises: Exercise[] = [
 # toplama_5 = dış(5)
 # print(toplama_5(3))`,
     testCases: [
-      { id: "t1", name: "İç fonksiyon var mı?", description: "Iç içe fonksiyon", expected: "def iç", pattern: "def\\s+\\w+.*def" }
+      { id: "t1", name: "İç fonksiyon var mı?", description: "Iç içe fonksiyon", expected: "def iç", pattern: "def\\s+\\w+.*def" },
+      { id: "t2", name: "dış fonksiyon parametresi kullanıyor mu?", description: "Closure mekanizması", expected: "return", pattern: "return" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -398,7 +414,9 @@ export const pythonFunctionsExercises: Exercise[] = [
 # for sayi in sayılar(5):
 #     print(sayi)`,
     testCases: [
-      { id: "t1", name: "yield var mı?", description: "yield ifadesi", expected: "yield", pattern: "yield" }
+      { id: "t1", name: "yield var mı?", description: "yield ifadesi", expected: "yield", pattern: "yield" },
+      { id: "t2", name: "for döngüsü var mı?", description: "Generator çağırma", expected: "for", pattern: "for\\s+\\w+\\s+in" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -423,7 +441,9 @@ export const pythonFunctionsExercises: Exercise[] = [
 # iki_katlar = list(map(lambda x: x * 2, liste))
 # print(iki_katlar)`,
     testCases: [
-      { id: "t1", name: "map kullanıldı mı?", description: "map() olmalı", expected: "map(", pattern: "map\\s*\\(" }
+      { id: "t1", name: "map kullanıldı mı?", description: "map() olmalı", expected: "map(", pattern: "map\\s*\\(" },
+      { id: "t2", name: "lambda var mı?", description: "Lambda fonksiyonu", expected: "lambda", pattern: "lambda" },
+      { id: "t3", name: "list() var mı?", description: "list'e çevirme", expected: "list(", pattern: "list\\s*\\(" }
     ],
     status: "locked"
   },
@@ -448,7 +468,9 @@ export const pythonFunctionsExercises: Exercise[] = [
 # çiftler = list(filter(lambda x: x % 2 == 0, liste))
 # print(çiftler)`,
     testCases: [
-      { id: "t1", name: "filter kullanıldı mı?", description: "filter() olmalı", expected: "filter(", pattern: "filter\\s*\\(" }
+      { id: "t1", name: "filter kullanıldı mı?", description: "filter() olmalı", expected: "filter(", pattern: "filter\\s*\\(" },
+      { id: "t2", name: "lambda var mı?", description: "Lambda fonksiyonu", expected: "lambda", pattern: "lambda" },
+      { id: "t3", name: "list() var mı?", description: "list'e çevirme", expected: "list(", pattern: "list\\s*\\(" }
     ],
     status: "locked"
   },
@@ -474,7 +496,9 @@ export const pythonFunctionsExercises: Exercise[] = [
 # toplam = reduce(lambda x, y: x + y, liste)
 # print(toplam)`,
     testCases: [
-      { id: "t1", name: "reduce kullanıldı mı?", description: "reduce() olmalı", expected: "reduce", pattern: "reduce" }
+      { id: "t1", name: "reduce kullanıldı mı?", description: "reduce() olmalı", expected: "reduce", pattern: "reduce" },
+      { id: "t2", name: "import var mı?", description: "functools'tan import", expected: "from functools", pattern: "from\\s+functools" },
+      { id: "t3", name: "lambda var mı?", description: "Lambda fonksiyonu", expected: "lambda", pattern: "lambda" }
     ],
     status: "locked"
   },
@@ -505,7 +529,9 @@ export const pythonFunctionsExercises: Exercise[] = [
 # artır()
 # artır()`,
     testCases: [
-      { id: "t1", name: "global kullanıldı mı?", description: "global ifadesi", expected: "global", pattern: "global" }
+      { id: "t1", name: "global kullanıldı mı?", description: "global ifadesi", expected: "global", pattern: "global" },
+      { id: "t2", name: "+= operatörü var mı?", description: "Değişkeni artırma", expected: "+=", pattern: "\\+=" },
+      { id: "t3", name: "Fonksiyon çağrılıyor mu?", description: "Fonksiyon çağrısı", expected: "(", pattern: "\\(\\s*\\)" }
     ],
     status: "locked"
   },
@@ -531,7 +557,9 @@ export const pythonFunctionsExercises: Exercise[] = [
 #
 # print(topla(5, 3))`,
     testCases: [
-      { id: "t1", name: "Type hint var mı?", description: "Type hint olmalı", expected: ":", pattern: ": int|: str" }
+      { id: "t1", name: "Type hint var mı?", description: "Type hint olmalı", expected: ":", pattern: ": int|: str" },
+      { id: "t2", name: "-> dönüş türü var mı?", description: "Return type hint", expected: "->", pattern: "->" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -557,7 +585,9 @@ export const pythonFunctionsExercises: Exercise[] = [
 #
 # print(kareleri_üret(5))`,
     testCases: [
-      { id: "t1", name: "List comprehension var mı?", description: "Comprehension olmalı", expected: "[", pattern: "\\[.*for.*\\]" }
+      { id: "t1", name: "List comprehension var mı?", description: "Comprehension olmalı", expected: "[", pattern: "\\[.*for.*\\]" },
+      { id: "t2", name: "return var mı?", description: "Sonuç döndürülmeli", expected: "return", pattern: "return" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -589,7 +619,9 @@ export const pythonFunctionsExercises: Exercise[] = [
 #     cache[n] = result
 #     return result`,
     testCases: [
-      { id: "t1", name: "Cache kullanıldı mı?", description: "Cache mekanizması", expected: "cache", pattern: "cache" }
+      { id: "t1", name: "Cache kullanıldı mı?", description: "Cache mekanizması", expected: "cache", pattern: "cache" },
+      { id: "t2", name: "if koşulu var mı?", description: "Cache kontrolü (if n in cache)", expected: "if", pattern: "if.*in.*cache" },
+      { id: "t3", name: "return var mı?", description: "Sonuç döndürülmeli", expected: "return", pattern: "return" }
     ],
     status: "locked"
   },
@@ -622,7 +654,9 @@ export const pythonFunctionsExercises: Exercise[] = [
 # with MyFile('test.txt') as f:
 #     pass`,
     testCases: [
-      { id: "t1", name: "__enter__ var mı?", description: "__enter__ metodu olmalı", expected: "__enter__", pattern: "__enter__" }
+      { id: "t1", name: "__enter__ var mı?", description: "__enter__ metodu olmalı", expected: "__enter__", pattern: "__enter__" },
+      { id: "t2", name: "__exit__ var mı?", description: "__exit__ metodu olmalı", expected: "__exit__", pattern: "__exit__" },
+      { id: "t3", name: "with kullanıldı mı?", description: "with ifadesi", expected: "with", pattern: "with\\s+" }
     ],
     status: "locked"
   },
@@ -650,7 +684,9 @@ export const pythonFunctionsExercises: Exercise[] = [
 #
 # flexible(1, 2, 3, 4, ad='Ali', yaş=25)`,
     testCases: [
-      { id: "t1", name: "*args ve **kwargs var mı?", description: "Varargs olmalı", expected: "*", pattern: "\\*args.*\\*\\*kwargs|\\*\\*kwargs.*\\*args" }
+      { id: "t1", name: "*args ve **kwargs var mı?", description: "Varargs olmalı", expected: "*", pattern: "\\*args.*\\*\\*kwargs|\\*\\*kwargs.*\\*args" },
+      { id: "t2", name: "for döngüsü var mı?", description: "Parametreleri işleme", expected: "for", pattern: "for\\s+" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -679,7 +715,9 @@ export const pythonFunctionsExercises: Exercise[] = [
 # çarpımı_iki = partial(çarp, 2)
 # print(çarpımı_iki(5))`,
     testCases: [
-      { id: "t1", name: "partial kullanıldı mı?", description: "partial olmalı", expected: "partial", pattern: "partial" }
+      { id: "t1", name: "partial kullanıldı mı?", description: "partial olmalı", expected: "partial", pattern: "partial" },
+      { id: "t2", name: "import var mı?", description: "functools'tan import", expected: "from functools", pattern: "from\\s+functools" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -709,7 +747,9 @@ export const pythonFunctionsExercises: Exercise[] = [
 # add_one_then_square = compose(square, add_one)
 # print(add_one_then_square(5))`,
     testCases: [
-      { id: "t1", name: "Lambda var mı?", description: "Lambda composing", expected: "lambda", pattern: "lambda.*lambda" }
+      { id: "t1", name: "Lambda var mı?", description: "Lambda composing", expected: "lambda", pattern: "lambda.*lambda" },
+      { id: "t2", name: "compose fonksiyonu var mı?", description: "Composition fonksiyonu", expected: "def compose", pattern: "def\\s+compose" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   }
