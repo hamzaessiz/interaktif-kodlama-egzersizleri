@@ -778,12 +778,15 @@ function LearningPlatform() {
               </main>
 
               {/* Mobile Layout - Tabbed interface */}
-              <main className="md:hidden flex flex-col flex-1 overflow-hidden p-1 h-full gap-1">
+              <main className="md:hidden flex flex-col flex-1 overflow-hidden h-full">
                 {/* Tab Navigation */}
-                <div className="flex gap-1 bg-sidebar/50 p-1 rounded-md border border-card-border flex-shrink-0">
+                <div className="flex gap-0 bg-sidebar/50 border-b border-card-border flex-shrink-0">
                   <button
-                    onClick={() => setFullScreenShowInstructions(false)}
-                    className={`flex-1 px-2 py-2 text-xs font-medium rounded transition-colors ${
+                    onClick={() => {
+                      setFullScreenShowInstructions(false);
+                      setFullScreenShowTests(false);
+                    }}
+                    className={`flex-1 px-2 py-2 text-xs font-medium transition-colors ${
                       !fullScreenShowInstructions && !fullScreenShowTests
                         ? 'bg-primary text-primary-foreground'
                         : 'text-foreground hover:bg-sidebar'
@@ -797,7 +800,7 @@ function LearningPlatform() {
                       setFullScreenShowInstructions(true);
                       setFullScreenShowTests(false);
                     }}
-                    className={`flex-1 px-2 py-2 text-xs font-medium rounded transition-colors ${
+                    className={`flex-1 px-2 py-2 text-xs font-medium transition-colors ${
                       fullScreenShowInstructions
                         ? 'bg-primary text-primary-foreground'
                         : 'text-foreground hover:bg-sidebar'
@@ -811,7 +814,7 @@ function LearningPlatform() {
                       setFullScreenShowInstructions(false);
                       setFullScreenShowTests(true);
                     }}
-                    className={`flex-1 px-2 py-2 text-xs font-medium rounded transition-colors ${
+                    className={`flex-1 px-2 py-2 text-xs font-medium transition-colors ${
                       fullScreenShowTests
                         ? 'bg-primary text-primary-foreground'
                         : 'text-foreground hover:bg-sidebar'
@@ -823,11 +826,11 @@ function LearningPlatform() {
                 </div>
 
                 {/* Content Area */}
-                <div className="flex-1 overflow-hidden flex flex-col gap-1 min-h-0">
-                  {/* Editor/Instructions/Tests */}
+                <div className="flex-1 overflow-hidden flex flex-col min-h-0">
+                  {/* Tab: Code + Console */}
                   {!fullScreenShowInstructions && !fullScreenShowTests && (
                     <>
-                      <div className="flex-1 overflow-hidden border border-card-border rounded-md bg-card">
+                      <div className="flex-1 overflow-hidden">
                         <CodeEditor
                           code={code}
                           onChange={handleCodeChange}
@@ -846,14 +849,15 @@ function LearningPlatform() {
                           consoleOutput={consoleOutput}
                         />
                       </div>
-                      <div className="flex-shrink-0 h-20 border border-card-border rounded-md bg-card overflow-hidden">
+                      <div className="flex-shrink-0 h-16 border-t border-card-border bg-card overflow-hidden">
                         <ConsolePanel output={consoleOutput} isRunning={runTestsMutation.isPending} />
                       </div>
                     </>
                   )}
 
+                  {/* Tab: Instructions */}
                   {fullScreenShowInstructions && (
-                    <div className="flex-1 overflow-y-auto border border-card-border rounded-md bg-card">
+                    <div className="flex-1 overflow-y-auto bg-card">
                       <div className="flex items-center gap-2 px-3 py-2 border-b border-border sticky top-0 bg-background z-10">
                         <h3 className="font-semibold text-xs">Görevler</h3>
                       </div>
@@ -863,8 +867,9 @@ function LearningPlatform() {
                     </div>
                   )}
 
+                  {/* Tab: Tests */}
                   {fullScreenShowTests && (
-                    <div className="flex-1 overflow-y-auto border border-card-border rounded-md bg-card">
+                    <div className="flex-1 overflow-y-auto bg-card">
                       <div className="flex items-center gap-2 px-3 py-2 border-b border-border sticky top-0 bg-background z-10">
                         <h3 className="font-semibold text-xs">Testler</h3>
                       </div>
