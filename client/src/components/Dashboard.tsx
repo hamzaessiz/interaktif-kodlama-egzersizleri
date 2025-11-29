@@ -11,7 +11,7 @@ interface DashboardProps {
   onClose: () => void;
   onContinue: (category: Category) => void;
   progressData?: ProgressData;
-  selectedLanguages?: ('csharp' | 'python')[];
+  currentLanguage?: 'csharp' | 'python';
 }
 
 const categoryNames: Record<Category, string> = {
@@ -62,7 +62,7 @@ const categoryColors: Record<Category, string> = {
   py_dictionaries: 'bg-chart-2/10 text-chart-2',
 };
 
-export default function Dashboard({ open, onClose, onContinue, progressData, selectedLanguages = ['csharp', 'python'] }: DashboardProps) {
+export default function Dashboard({ open, onClose, onContinue, progressData, currentLanguage = 'csharp' }: DashboardProps) {
   const completed = progressData?.completed ?? 0;
   const total = progressData?.total ?? 16;
   const progressPercent = total > 0 ? (completed / total) * 100 : 0;
@@ -70,14 +70,7 @@ export default function Dashboard({ open, onClose, onContinue, progressData, sel
   const csharpCategories: Category[] = ['variables', 'operators', 'conditionals', 'loops', 'functions', 'classes'];
   const pythonCategories: Category[] = ['py_variables', 'py_operators', 'py_conditionals', 'py_loops', 'py_functions', 'py_lists', 'py_dictionaries'];
   
-  let categories: Category[] = [];
-  if (selectedLanguages.includes('csharp') && !selectedLanguages.includes('python')) {
-    categories = csharpCategories;
-  } else if (selectedLanguages.includes('python') && !selectedLanguages.includes('csharp')) {
-    categories = pythonCategories;
-  } else {
-    categories = [...csharpCategories, ...pythonCategories];
-  }
+  const categories = currentLanguage === 'python' ? pythonCategories : csharpCategories;
 
   return (
     <Dialog open={open} onOpenChange={onClose}>

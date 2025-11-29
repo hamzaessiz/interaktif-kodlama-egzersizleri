@@ -736,7 +736,7 @@ function LearningPlatform() {
         onClose={() => setShowDashboard(false)}
         onContinue={handleContinueCategory}
         progressData={progressData}
-        selectedLanguages={selectedLanguages}
+        currentLanguage={language}
       />
 
       {showInputModal && inputPrompts.length > 0 && (
