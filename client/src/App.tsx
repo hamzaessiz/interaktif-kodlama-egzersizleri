@@ -24,6 +24,7 @@ import { extractConsoleOutput } from '@/lib/consoleCapture';
 import { runPythonCode, extractInputStatements, replaceInputStatements } from '@/lib/python-runner';
 import { extractCSharpInputStatements, replaceCSharpInputStatements } from '@/lib/csharp-runner';
 import { loadLayoutConfig, saveLayoutConfig, updatePanelSize, setSidebarPosition, type LayoutConfig } from '@/lib/layoutConfig';
+import { translateErrorToTurkish } from '@/lib/errorTranslator';
 import type { Exercise, TestCase, Category } from '@shared/schema';
 
 function LearningPlatform() {
@@ -230,13 +231,14 @@ function LearningPlatform() {
     try {
       const result = await runPythonCode(cleanCode);
       if (result.error) {
-        setConsoleOutput(`Hata: ${result.error}`);
+        const turkishError = translateErrorToTurkish(result.error);
+        setConsoleOutput(`❌ Hata:\n${turkishError}`);
         // Hata varsa testleri başarısız olarak işaretle
         if (currentExercise?.testCases) {
           const failedResults = currentExercise.testCases.map(test => ({
             ...test,
             passed: false,
-            errorMessage: result.error
+            errorMessage: turkishError
           }));
           setTestResults(failedResults);
           setHasRun(true);
@@ -250,13 +252,14 @@ function LearningPlatform() {
         });
       }
     } catch (error) {
-      setConsoleOutput('Python çalıştırma hatası');
+      const errorMsg = 'Python çalıştırma hatası';
+      setConsoleOutput(`❌ ${errorMsg}`);
       // Hata varsa testleri başarısız olarak işaretle
       if (currentExercise?.testCases) {
         const failedResults = currentExercise.testCases.map(test => ({
           ...test,
           passed: false,
-          errorMessage: 'Python çalıştırma hatası'
+          errorMessage: errorMsg
         }));
         setTestResults(failedResults);
         setHasRun(true);
@@ -268,13 +271,14 @@ function LearningPlatform() {
     try {
       const result = await runCSharpCode(cleanCode);
       if (result.error) {
-        setConsoleOutput(`Hata: ${result.error}`);
+        const turkishError = translateErrorToTurkish(result.error);
+        setConsoleOutput(`❌ Hata:\n${turkishError}`);
         // Hata varsa testleri başarısız olarak işaretle
         if (currentExercise?.testCases) {
           const failedResults = currentExercise.testCases.map(test => ({
             ...test,
             passed: false,
-            errorMessage: result.error
+            errorMessage: turkishError
           }));
           setTestResults(failedResults);
           setHasRun(true);
@@ -288,13 +292,14 @@ function LearningPlatform() {
         });
       }
     } catch (error) {
-      setConsoleOutput('C# çalıştırma hatası');
+      const errorMsg = 'C# çalıştırma hatası';
+      setConsoleOutput(`❌ ${errorMsg}`);
       // Hata varsa testleri başarısız olarak işaretle
       if (currentExercise?.testCases) {
         const failedResults = currentExercise.testCases.map(test => ({
           ...test,
           passed: false,
-          errorMessage: 'C# çalıştırma hatası'
+          errorMessage: errorMsg
         }));
         setTestResults(failedResults);
         setHasRun(true);
