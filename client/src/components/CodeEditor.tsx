@@ -69,7 +69,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
   const [syntaxErrors, setSyntaxErrors] = useState<Array<{ line: number; message: string; severity: string }>>([]);
   const [showConsole, setShowConsole] = useState(true);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
-  const highlightRef = useRef<HTMLPreElement>(null);
+  const highlightRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setLineCount(code.split('\n').length);
@@ -78,21 +78,11 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
     } else {
       setSyntaxErrors(validateCSharpSyntax(code));
     }
-    
-    // Update syntax highlighting
-    if (highlightRef.current) {
-      const codeEl = highlightRef.current.querySelector('code');
-      if (codeEl) {
-        codeEl.textContent = code;
-        codeEl.className = `language-${language}`;
-        try {
-          hljs.highlightElement(codeEl);
-        } catch (e) {
-          console.log('Highlight error:', e);
-        }
-      }
-    }
   }, [code, language]);
+
+  useEffect(() => {
+    highlightCode(code);
+  }, [code, highlightCode]);
 
   const getFilteredSuggestions = useCallback((word: string) => {
     if (word.length < 1) return [];
@@ -424,11 +414,11 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
 
           {/* Code Area with On-the-fly Syntax Highlighting */}
           <div className="flex-1 overflow-hidden relative">
-            {/* Highlight Layer (bottom) */}
-            <pre
+            {/* Highlight Layer (behind textarea) */}
+            <div
               ref={highlightRef}
-              className="absolute inset-0 font-mono resize-none m-0 overflow-hidden pointer-events-none"
-              style={{ fontSize: `${fontSize}px`, lineHeight: 1.5, padding: '0.5rem', margin: 0, top: 0, left: 0, right: 0, bottom: 0, zIndex: 0, backgroundColor: 'transparent', color: '#333' }}
+              className="absolute inset-0 font-mono m-0 overflow-hidden pointer-events-none"
+              style={{ fontSize: `${fontSize}px`, lineHeight: 1.5, padding: '0.5rem', margin: 0, top: 0, left: 0, right: 0, bottom: 0, zIndex: 0, backgroundColor: 'transparent', whiteSpace: 'pre', wordWrap: 'break-word' }}
             />
             
             {/* Textarea (top layer) */}
