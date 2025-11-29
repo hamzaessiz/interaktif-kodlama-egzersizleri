@@ -26,7 +26,8 @@ export const pythonOperatorsExercises: Exercise[] = [
 # print(toplam)`,
     testCases: [
       { id: "t1", name: "Toplama yapıldı mı?", description: "Toplama operatörü kullanılmalı", expected: "toplam = a + b", pattern: "toplam\\s*=.*a\\s*\\+\\s*b" },
-      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(toplam)", pattern: "print\\s*\\(\\s*toplam\\s*\\)" }
+      { id: "t2", name: "+ operatörü var mı?", description: "Toplama operatörü", expected: "+", pattern: "\\+" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(toplam)", pattern: "print\\s*\\(\\s*toplam\\s*\\)" }
     ],
     status: "locked"
   },
@@ -54,7 +55,8 @@ export const pythonOperatorsExercises: Exercise[] = [
 # print(fark)`,
     testCases: [
       { id: "t1", name: "Çıkarma yapıldı mı?", description: "Çıkarma operatörü kullanılmalı", expected: "fark = a - b", pattern: "fark\\s*=.*a\\s*-\\s*b" },
-      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(fark)", pattern: "print\\s*\\(\\s*fark\\s*\\)" }
+      { id: "t2", name: "- operatörü var mı?", description: "Çıkarma operatörü", expected: "-", pattern: "\\s-\\s" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(fark)", pattern: "print\\s*\\(\\s*fark\\s*\\)" }
     ],
     status: "locked"
   },
@@ -82,7 +84,8 @@ export const pythonOperatorsExercises: Exercise[] = [
 # print(carpim)`,
     testCases: [
       { id: "t1", name: "Çarpma yapıldı mı?", description: "Çarpma operatörü kullanılmalı", expected: "carpim = a * b", pattern: "carpim\\s*=.*a\\s*\\*\\s*b" },
-      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(carpim)", pattern: "print\\s*\\(\\s*carpim\\s*\\)" }
+      { id: "t2", name: "* operatörü var mı?", description: "Çarpma operatörü", expected: "*", pattern: "\\*" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(carpim)", pattern: "print\\s*\\(\\s*carpim\\s*\\)" }
     ],
     status: "locked"
   },
@@ -110,7 +113,8 @@ export const pythonOperatorsExercises: Exercise[] = [
 # print(bolum)`,
     testCases: [
       { id: "t1", name: "Bölme yapıldı mı?", description: "Bölme operatörü kullanılmalı", expected: "bolum = a / b", pattern: "bolum\\s*=.*a\\s*/\\s*b" },
-      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(bolum)", pattern: "print\\s*\\(\\s*bolum\\s*\\)" }
+      { id: "t2", name: "/ operatörü var mı?", description: "Bölme operatörü", expected: "/", pattern: "/" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(bolum)", pattern: "print\\s*\\(\\s*bolum\\s*\\)" }
     ],
     status: "locked"
   },
@@ -138,7 +142,8 @@ export const pythonOperatorsExercises: Exercise[] = [
 # print(tamBolum)`,
     testCases: [
       { id: "t1", name: "Tam bölme yapıldı mı?", description: "Tam bölme operatörü kullanılmalı", expected: "tamBolum = a // b", pattern: "tamBolum\\s*=.*a\\s*//\\s*b" },
-      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(tamBolum)", pattern: "print\\s*\\(\\s*tamBolum\\s*\\)" }
+      { id: "t2", name: "// operatörü var mı?", description: "Tam bölme operatörü", expected: "//", pattern: "//" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(tamBolum)", pattern: "print\\s*\\(\\s*tamBolum\\s*\\)" }
     ],
     status: "locked"
   },
@@ -166,7 +171,8 @@ export const pythonOperatorsExercises: Exercise[] = [
 # print(kalan)`,
     testCases: [
       { id: "t1", name: "Modulo yapıldı mı?", description: "Modulo operatörü kullanılmalı", expected: "kalan = a % b", pattern: "kalan\\s*=.*a\\s*%\\s*b" },
-      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(kalan)", pattern: "print\\s*\\(\\s*kalan\\s*\\)" }
+      { id: "t2", name: "% operatörü var mı?", description: "Modulo operatörü", expected: "%", pattern: "%" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(kalan)", pattern: "print\\s*\\(\\s*kalan\\s*\\)" }
     ],
     status: "locked"
   },
@@ -194,7 +200,8 @@ export const pythonOperatorsExercises: Exercise[] = [
 # print(us)`,
     testCases: [
       { id: "t1", name: "Üs alma yapıldı mı?", description: "Üs alma operatörü kullanılmalı", expected: "us = a ** b", pattern: "us\\s*=.*a\\s*\\*\\*\\s*b" },
-      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(us)", pattern: "print\\s*\\(\\s*us\\s*\\)" }
+      { id: "t2", name: "** operatörü var mı?", description: "Üs alma operatörü", expected: "**", pattern: "\\*\\*" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(us)", pattern: "print\\s*\\(\\s*us\\s*\\)" }
     ],
     status: "locked"
   },
@@ -222,7 +229,8 @@ export const pythonOperatorsExercises: Exercise[] = [
 # print(esitMi)`,
     testCases: [
       { id: "t1", name: "Eşitlik kontrol yapıldı mı?", description: "== operatörü kullanılmalı", expected: "esitMi = a == b", pattern: "esitMi\\s*=.*a\\s*==\\s*b" },
-      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(esitMi)", pattern: "print\\s*\\(\\s*esitMi\\s*\\)" }
+      { id: "t2", name: "== operatörü var mı?", description: "Eşitlik operatörü", expected: "==", pattern: "==" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(esitMi)", pattern: "print\\s*\\(\\s*esitMi\\s*\\)" }
     ],
     status: "locked"
   },
@@ -250,7 +258,8 @@ export const pythonOperatorsExercises: Exercise[] = [
 # print(farklıMı)`,
     testCases: [
       { id: "t1", name: "Eşit olmama kontrol yapıldı mı?", description: "!= operatörü kullanılmalı", expected: "farklıMı = a != b", pattern: "farklıMı\\s*=.*a\\s*!=\\s*b" },
-      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(farklıMı)", pattern: "print\\s*\\(\\s*farklıMı\\s*\\)" }
+      { id: "t2", name: "!= operatörü var mı?", description: "Eşit olmama operatörü", expected: "!=", pattern: "!=" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(farklıMı)", pattern: "print\\s*\\(\\s*farklıMı\\s*\\)" }
     ],
     status: "locked"
   },
@@ -278,7 +287,8 @@ export const pythonOperatorsExercises: Exercise[] = [
 # print(buyukMu)`,
     testCases: [
       { id: "t1", name: "Büyüktür kontrol yapıldı mı?", description: "> operatörü kullanılmalı", expected: "buyukMu = a > b", pattern: "buyukMu\\s*=.*a\\s*>\\s*b" },
-      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(buyukMu)", pattern: "print\\s*\\(\\s*buyukMu\\s*\\)" }
+      { id: "t2", name: "> operatörü var mı?", description: "Büyüktür operatörü", expected: ">", pattern: ">" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(buyukMu)", pattern: "print\\s*\\(\\s*buyukMu\\s*\\)" }
     ],
     status: "locked"
   },
@@ -308,7 +318,8 @@ export const pythonOperatorsExercises: Exercise[] = [
 # print(kucukMu)`,
     testCases: [
       { id: "t1", name: "Küçüktür kontrol yapıldı mı?", description: "< operatörü kullanılmalı", expected: "kucukMu = a < b", pattern: "kucukMu\\s*=.*a\\s*<\\s*b" },
-      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(kucukMu)", pattern: "print\\s*\\(\\s*kucukMu\\s*\\)" }
+      { id: "t2", name: "< operatörü var mı?", description: "Küçüktür operatörü", expected: "<", pattern: "<" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(kucukMu)", pattern: "print\\s*\\(\\s*kucukMu\\s*\\)" }
     ],
     status: "locked"
   },
@@ -336,7 +347,8 @@ export const pythonOperatorsExercises: Exercise[] = [
 # print(buyukEsitMi)`,
     testCases: [
       { id: "t1", name: "Büyük eşit kontrol yapıldı mı?", description: ">= operatörü kullanılmalı", expected: "buyukEsitMi = a >= b", pattern: "buyukEsitMi\\s*=.*a\\s*>=\\s*b" },
-      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(buyukEsitMi)", pattern: "print\\s*\\(\\s*buyukEsitMi\\s*\\)" }
+      { id: "t2", name: ">= operatörü var mı?", description: "Büyük eşit operatörü", expected: ">=", pattern: ">=" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(buyukEsitMi)", pattern: "print\\s*\\(\\s*buyukEsitMi\\s*\\)" }
     ],
     status: "locked"
   },
@@ -364,7 +376,8 @@ export const pythonOperatorsExercises: Exercise[] = [
 # print(kucukEsitMi)`,
     testCases: [
       { id: "t1", name: "Küçük eşit kontrol yapıldı mı?", description: "<= operatörü kullanılmalı", expected: "kucukEsitMi = a <= b", pattern: "kucukEsitMi\\s*=.*a\\s*<=\\s*b" },
-      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(kucukEsitMi)", pattern: "print\\s*\\(\\s*kucukEsitMi\\s*\\)" }
+      { id: "t2", name: "<= operatörü var mı?", description: "Küçük eşit operatörü", expected: "<=", pattern: "<=" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(kucukEsitMi)", pattern: "print\\s*\\(\\s*kucukEsitMi\\s*\\)" }
     ],
     status: "locked"
   },
@@ -392,7 +405,8 @@ export const pythonOperatorsExercises: Exercise[] = [
 # print(sonuc)`,
     testCases: [
       { id: "t1", name: "AND operatörü kullanıldı mı?", description: "and operatörü kullanılmalı", expected: "sonuc = a and b", pattern: "sonuc\\s*=.*a\\s+and\\s+b" },
-      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(sonuc)", pattern: "print\\s*\\(\\s*sonuc\\s*\\)" }
+      { id: "t2", name: "and anahtar sözcüğü var mı?", description: "and mantıksal operatörü", expected: "and", pattern: "\\band\\b" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(sonuc)", pattern: "print\\s*\\(\\s*sonuc\\s*\\)" }
     ],
     status: "locked"
   },
@@ -420,7 +434,8 @@ export const pythonOperatorsExercises: Exercise[] = [
 # print(sonuc)`,
     testCases: [
       { id: "t1", name: "OR operatörü kullanıldı mı?", description: "or operatörü kullanılmalı", expected: "sonuc = a or b", pattern: "sonuc\\s*=.*a\\s+or\\s+b" },
-      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(sonuc)", pattern: "print\\s*\\(\\s*sonuc\\s*\\)" }
+      { id: "t2", name: "or anahtar sözcüğü var mı?", description: "or mantıksal operatörü", expected: "or", pattern: "\\bor\\b" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(sonuc)", pattern: "print\\s*\\(\\s*sonuc\\s*\\)" }
     ],
     status: "locked"
   },
@@ -447,7 +462,8 @@ export const pythonOperatorsExercises: Exercise[] = [
 # print(tersine)`,
     testCases: [
       { id: "t1", name: "NOT operatörü kullanıldı mı?", description: "not operatörü kullanılmalı", expected: "tersine = not a", pattern: "tersine\\s*=.*not\\s+a" },
-      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(tersine)", pattern: "print\\s*\\(\\s*tersine\\s*\\)" }
+      { id: "t2", name: "not anahtar sözcüğü var mı?", description: "not mantıksal operatörü", expected: "not", pattern: "\\bnot\\b" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(tersine)", pattern: "print\\s*\\(\\s*tersine\\s*\\)" }
     ],
     status: "locked"
   },
@@ -475,7 +491,8 @@ export const pythonOperatorsExercises: Exercise[] = [
 # print(isim, yaş)`,
     testCases: [
       { id: "t1", name: "Atama yapıldı mı?", description: "Her iki değişken tanımlanmalı", expected: "isim = 'Ali' ve yaş = 25", pattern: "isim\\s*=.*['\\\"]Ali['\\\"].*yaş\\s*=\\s*25" },
-      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(isim, yaş)", pattern: "print\\s*\\(\\s*isim\\s*,\\s*yaş\\s*\\)" }
+      { id: "t2", name: "= operatörü var mı?", description: "Atama operatörü", expected: "=", pattern: "=" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(isim, yaş)", pattern: "print\\s*\\(\\s*isim\\s*,\\s*yaş\\s*\\)" }
     ],
     status: "locked"
   },
@@ -501,7 +518,8 @@ export const pythonOperatorsExercises: Exercise[] = [
 # print(sayac)`,
     testCases: [
       { id: "t1", name: "+= operatörü kullanıldı mı?", description: "+= operatörü kullanılmalı", expected: "sayac += 3", pattern: "sayac\\s*\\+\\=\\s*3" },
-      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(sayac)", pattern: "print\\s*\\(\\s*sayac\\s*\\)" }
+      { id: "t2", name: "Sayı eklendi mi?", description: "3 eklenmeli", expected: "3", pattern: "3" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(sayac)", pattern: "print\\s*\\(\\s*sayac\\s*\\)" }
     ],
     status: "locked"
   },
@@ -527,7 +545,8 @@ export const pythonOperatorsExercises: Exercise[] = [
 # print(deger)`,
     testCases: [
       { id: "t1", name: "-= operatörü kullanıldı mı?", description: "-= operatörü kullanılmalı", expected: "deger -= 8", pattern: "deger\\s*-\\=\\s*8" },
-      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(deger)", pattern: "print\\s*\\(\\s*deger\\s*\\)" }
+      { id: "t2", name: "Sayı çıkarıldı mı?", description: "8 çıkarılmalı", expected: "8", pattern: "8" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(deger)", pattern: "print\\s*\\(\\s*deger\\s*\\)" }
     ],
     status: "locked"
   },
@@ -553,7 +572,8 @@ export const pythonOperatorsExercises: Exercise[] = [
 # print(carpan)`,
     testCases: [
       { id: "t1", name: "*= operatörü kullanıldı mı?", description: "*= operatörü kullanılmalı", expected: "carpan *= 5", pattern: "carpan\\s*\\*\\=\\s*5" },
-      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(carpan)", pattern: "print\\s*\\(\\s*carpan\\s*\\)" }
+      { id: "t2", name: "Sayı çarpıldı mı?", description: "5 ile çarpılmalı", expected: "5", pattern: "5" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(carpan)", pattern: "print\\s*\\(\\s*carpan\\s*\\)" }
     ],
     status: "locked"
   },
@@ -583,7 +603,8 @@ export const pythonOperatorsExercises: Exercise[] = [
 # print(max_val)`,
     testCases: [
       { id: "t1", name: "if-else kullanıldı mı?", description: "if-else yazılmalı", expected: "max_val = a if a > b else b", pattern: "max_val\\s*=.*\\bif\\b.*\\belse\\b" },
-      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(max_val)", pattern: "print\\s*\\(\\s*max_val\\s*\\)" }
+      { id: "t2", name: "Karşılaştırma var mı?", description: "> operatörü olmalı", expected: ">", pattern: ">" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(max_val)", pattern: "print\\s*\\(\\s*max_val\\s*\\)" }
     ],
     status: "locked"
   },
@@ -610,7 +631,8 @@ export const pythonOperatorsExercises: Exercise[] = [
 # print(icerideMi)`,
     testCases: [
       { id: "t1", name: "in operatörü kullanıldı mı?", description: "in operatörü kullanılmalı", expected: "icerideMi = 3 in sayilar", pattern: "icerideMi\\s*=.*3\\s+in\\s+sayilar" },
-      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(icerideMi)", pattern: "print\\s*\\(\\s*icerideMi\\s*\\)" }
+      { id: "t2", name: "in anahtar sözcüğü var mı?", description: "in üyelik operatörü", expected: "in", pattern: "\\bin\\b" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(icerideMi)", pattern: "print\\s*\\(\\s*icerideMi\\s*\\)" }
     ],
     status: "locked"
   },
@@ -637,7 +659,8 @@ export const pythonOperatorsExercises: Exercise[] = [
 # print(yoMu)`,
     testCases: [
       { id: "t1", name: "not in operatörü kullanıldı mı?", description: "not in operatörü kullanılmalı", expected: "yoMu = 'portakal' not in meyveler", pattern: "yoMu\\s*=.*['\\\"]portakal['\\\"]\\s+not\\s+in\\s+meyveler" },
-      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(yoMu)", pattern: "print\\s*\\(\\s*yoMu\\s*\\)" }
+      { id: "t2", name: "not in var mı?", description: "not in üyelik operatörü", expected: "not in", pattern: "not\\s+in" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(yoMu)", pattern: "print\\s*\\(\\s*yoMu\\s*\\)" }
     ],
     status: "locked"
   },
@@ -666,7 +689,8 @@ export const pythonOperatorsExercises: Exercise[] = [
 # print(aynıMı)`,
     testCases: [
       { id: "t1", name: "is operatörü kullanıldı mı?", description: "is operatörü kullanılmalı", expected: "aynıMı = a is b", pattern: "aynıMı\\s*=.*a\\s+is\\s+b" },
-      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(aynıMı)", pattern: "print\\s*\\(\\s*aynıMı\\s*\\)" }
+      { id: "t2", name: "is anahtar sözcüğü var mı?", description: "is kimlik operatörü", expected: "is", pattern: "\\bis\\b" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(aynıMı)", pattern: "print\\s*\\(\\s*aynıMı\\s*\\)" }
     ],
     status: "locked"
   },
@@ -694,7 +718,8 @@ export const pythonOperatorsExercises: Exercise[] = [
 # print(sonuc)`,
     testCases: [
       { id: "t1", name: "Bitwise AND kullanıldı mı?", description: "Bitwise AND operatörü kullanılmalı", expected: "sonuc = a & b", pattern: "sonuc\\s*=.*a\\s*&\\s*b" },
-      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(sonuc)", pattern: "print\\s*\\(\\s*sonuc\\s*\\)" }
+      { id: "t2", name: "& operatörü var mı?", description: "Bitwise AND operatörü", expected: "&", pattern: "&" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(sonuc)", pattern: "print\\s*\\(\\s*sonuc\\s*\\)" }
     ],
     status: "locked"
   }
