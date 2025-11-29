@@ -217,8 +217,12 @@ export function validatePythonOutput(exerciseId: string, actualOutput: string): 
   const lines = actualOutput.trim().split('\n');
   
   return exercise.testCases.map((test, idx) => {
-    const expectedLine = test.expected?.trim() || '';
-    const actualLine = lines[idx]?.trim() || '';
+    let expectedLine = test.expected?.trim() || '';
+    let actualLine = lines[idx]?.trim() || '';
+    
+    // Normalize C# boolean output (True/False -> true/false)
+    actualLine = actualLine.replace(/\bTrue\b/g, 'true').replace(/\bFalse\b/g, 'false');
+    expectedLine = expectedLine.replace(/\bTrue\b/g, 'true').replace(/\bFalse\b/g, 'false');
     
     const passed = actualLine === expectedLine || 
                    (test.pattern ? new RegExp(test.pattern, "gi").test(actualLine) : false);
