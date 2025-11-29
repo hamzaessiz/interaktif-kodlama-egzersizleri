@@ -24,18 +24,13 @@ function validatePythonSyntax(code: string): string | null {
     // Skip empty lines and comments
     if (!trimmed || trimmed.startsWith('#')) continue;
     
-    // Normalize tabs to spaces (1 tab = 4 spaces)
+    // Get indentation level (any non-zero indent counts as indented)
+    const hasIndent = line[0] === ' ' || line[0] === '\t';
     const leadingWhitespace = line.match(/^(\s*)/)?.[1] || '';
-    const normalizedLeading = leadingWhitespace.replace(/\t/g, '    ');
-    const indent = normalizedLeading.length;
-    
-    // Check indentation - must be multiple of 4
-    if (indent % 4 !== 0) {
-      return `IndentationError: unexpected indent`;
-    }
+    const indent = leadingWhitespace.length > 0 ? 1 : 0; // 1 = indented, 0 = not indented
     
     // If we expected indent (because previous line ended with :), enforce it
-    if (expectIndent > indent) {
+    if (expectIndent > 0 && indent === 0) {
       return `IndentationError: expected an indented block`;
     }
     
