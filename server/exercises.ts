@@ -57,7 +57,10 @@ function validatePythonSyntax(code: string): string | null {
     // Look for variable usage (not in string literals)
     const printMatch = trimmed.match(/print\s*\(\s*([^)]+)\s*\)/);
     if (printMatch) {
-      const args = printMatch[1];
+      let args = printMatch[1];
+      // Remove string literals to avoid parsing their contents
+      args = args.replace(/'[^']*'/g, '""').replace(/"[^"]*"/g, '""');
+      
       const varMatches = args.match(/\b([a-zA-Z_][a-zA-Z0-9_]*)\b/g) || [];
       for (const varName of varMatches) {
         if (!pythonKeywords.has(varName) && !definedVars.has(varName)) {
