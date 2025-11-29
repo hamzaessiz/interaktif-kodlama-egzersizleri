@@ -231,11 +231,16 @@ function LearningPlatform() {
       const result = await runPythonCode(cleanCode);
       if (result.error) {
         setConsoleOutput(`Hata: ${result.error}`);
-        runTestsMutation.mutate({ 
-          exerciseId: currentExerciseId, 
-          code,
-          pythonOutput: ''
-        });
+        // Hata varsa testleri başarısız olarak işaretle
+        if (currentExercise?.testCases) {
+          const failedResults = currentExercise.testCases.map(test => ({
+            ...test,
+            passed: false,
+            errorMessage: result.error
+          }));
+          setTestResults(failedResults);
+          setHasRun(true);
+        }
       } else {
         setConsoleOutput(result.output);
         runTestsMutation.mutate({ 
@@ -246,6 +251,16 @@ function LearningPlatform() {
       }
     } catch (error) {
       setConsoleOutput('Python çalıştırma hatası');
+      // Hata varsa testleri başarısız olarak işaretle
+      if (currentExercise?.testCases) {
+        const failedResults = currentExercise.testCases.map(test => ({
+          ...test,
+          passed: false,
+          errorMessage: 'Python çalıştırma hatası'
+        }));
+        setTestResults(failedResults);
+        setHasRun(true);
+      }
     }
   };
 
@@ -254,19 +269,36 @@ function LearningPlatform() {
       const result = await runCSharpCode(cleanCode);
       if (result.error) {
         setConsoleOutput(`Hata: ${result.error}`);
-        runTestsMutation.mutate({ 
-          exerciseId: currentExerciseId, 
-          code
-        });
+        // Hata varsa testleri başarısız olarak işaretle
+        if (currentExercise?.testCases) {
+          const failedResults = currentExercise.testCases.map(test => ({
+            ...test,
+            passed: false,
+            errorMessage: result.error
+          }));
+          setTestResults(failedResults);
+          setHasRun(true);
+        }
       } else {
         setConsoleOutput(result.output);
         runTestsMutation.mutate({ 
           exerciseId: currentExerciseId, 
-          code
+          code,
+          csharpOutput: result.output
         });
       }
     } catch (error) {
       setConsoleOutput('C# çalıştırma hatası');
+      // Hata varsa testleri başarısız olarak işaretle
+      if (currentExercise?.testCases) {
+        const failedResults = currentExercise.testCases.map(test => ({
+          ...test,
+          passed: false,
+          errorMessage: 'C# çalıştırma hatası'
+        }));
+        setTestResults(failedResults);
+        setHasRun(true);
+      }
     }
   };
 
