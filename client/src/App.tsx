@@ -106,6 +106,12 @@ function LearningPlatform() {
     onSuccess: (data) => {
       setTestResults(data.results);
       setHasRun(true);
+      
+      // If any test has error message (syntax error), clear console output
+      const hasError = data.results.some((r: any) => r.errorMessage);
+      if (hasError) {
+        setConsoleOutput('');
+      }
 
       if (data.allPassed) {
         setShowSuccess(true);
