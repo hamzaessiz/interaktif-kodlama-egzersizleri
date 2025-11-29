@@ -357,12 +357,18 @@ function LearningPlatform() {
       try {
         const result = await runCSharpCode(code);
         if (result.error) {
-          setConsoleOutput(`Hata: ${result.error}`);
-          runTestsMutation.mutate({ 
-            exerciseId: currentExerciseId, 
-            code,
-            csharpOutput: ''
-          });
+          const turkishError = translateErrorToTurkish(result.error);
+          setConsoleOutput(`❌ Hata:\n${turkishError}`);
+          // Hata varsa testleri başarısız olarak işaretle
+          if (currentExercise?.testCases) {
+            const failedResults = currentExercise.testCases.map(test => ({
+              ...test,
+              passed: false,
+              errorMessage: turkishError
+            }));
+            setTestResults(failedResults);
+            setHasRun(true);
+          }
         } else {
           setConsoleOutput(result.output);
           runTestsMutation.mutate({ 
@@ -372,7 +378,18 @@ function LearningPlatform() {
           });
         }
       } catch (error) {
-        setConsoleOutput('C# çalıştırma hatası');
+        const errorMsg = 'C# çalıştırma hatası';
+        setConsoleOutput(`❌ ${errorMsg}`);
+        // Hata varsa testleri başarısız olarak işaretle
+        if (currentExercise?.testCases) {
+          const failedResults = currentExercise.testCases.map(test => ({
+            ...test,
+            passed: false,
+            errorMessage: errorMsg
+          }));
+          setTestResults(failedResults);
+          setHasRun(true);
+        }
       }
     }
   }, [currentExerciseId, code, currentExercise, runTestsMutation, toast]);
