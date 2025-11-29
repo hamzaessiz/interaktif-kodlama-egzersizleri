@@ -1,10 +1,84 @@
 /**
  * Extract console output from Python and C# code
- * This simulates what would be printed to stdout
+ * Evaluates variable values from assignments
  */
+
+function extractVariableValues(code: string, language: 'python' | 'csharp'): Record<string, string> {
+  const variables: Record<string, string> = {};
+
+  if (language === 'python') {
+    // Extract Python variable assignments: x = 5, name = "Ali", etc
+    const assignRegex = /(\w+)\s*=\s*(.+?)(?=\n|$)/g;
+    let match;
+    while ((match = assignRegex.exec(code)) !== null) {
+      const varName = match[1].trim();
+      const value = match[2].trim();
+      
+      // Extract string literals
+      if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+        variables[varName] = value.slice(1, -1);
+      } else if (value === 'True' || value === 'False' || value === 'None') {
+        variables[varName] = value;
+      } else if (!isNaN(Number(value))) {
+        variables[varName] = value;
+      }
+    }
+  } else if (language === 'csharp') {
+    // Extract C# variable assignments: int x = 5; string name = "Ali"; etc
+    const assignRegex = /(?:int|string|bool|double|float|char|var|long|decimal)\s+(\w+)\s*=\s*(.+?);/g;
+    let match;
+    while ((match = assignRegex.exec(code)) !== null) {
+      const varName = match[1].trim();
+      const value = match[2].trim();
+      
+      // Extract string literals
+      if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
+        variables[varName] = value.slice(1, -1);
+      } else if (value === 'true' || value === 'false' || value === 'null') {
+        if (value === 'true') variables[varName] = 'True';
+        else if (value === 'false') variables[varName] = 'False';
+        else variables[varName] = '';
+      } else if (!isNaN(Number(value))) {
+        variables[varName] = value;
+      }
+    }
+  }
+
+  return variables;
+}
+
+function evaluateOutput(arg: string, variables: Record<string, string>, language: 'python' | 'csharp'): string {
+  // Try variable lookup first
+  if (variables[arg]) {
+    return variables[arg];
+  }
+
+  // String literals
+  if ((arg.startsWith('"') && arg.endsWith('"')) || (arg.startsWith("'") && arg.endsWith("'"))) {
+    return arg.slice(1, -1);
+  }
+
+  // Booleans
+  if (language === 'python') {
+    if (arg === 'True' || arg === 'False' || arg === 'None') return arg;
+  } else if (language === 'csharp') {
+    if (arg === 'true') return 'True';
+    if (arg === 'false') return 'False';
+    if (arg === 'null') return '';
+  }
+
+  // Numbers
+  if (!isNaN(Number(arg))) {
+    return arg;
+  }
+
+  // Unknown - return as is
+  return arg;
+}
 
 export function extractConsoleOutput(code: string, language: 'python' | 'csharp'): string {
   const lines: string[] = [];
+  const variables = extractVariableValues(code, language);
 
   if (language === 'python') {
     // Extract print() statements from Python
@@ -13,27 +87,11 @@ export function extractConsoleOutput(code: string, language: 'python' | 'csharp'
     
     while ((match = printRegex.exec(code)) !== null) {
       const arg = match[1].trim();
-      
-      // Simple evaluation for string literals
-      if (arg.startsWith('"') && arg.endsWith('"')) {
-        lines.push(arg.slice(1, -1));
-      } else if (arg.startsWith("'") && arg.endsWith("'")) {
-        lines.push(arg.slice(1, -1));
-      } else if (arg === 'True') {
-        lines.push('True');
-      } else if (arg === 'False') {
-        lines.push('False');
-      } else if (arg === 'None') {
-        lines.push('None');
-      } else if (!isNaN(Number(arg))) {
-        lines.push(arg);
-      } else {
-        // For variables or expressions, show the code
-        lines.push(arg);
-      }
+      const output = evaluateOutput(arg, variables, language);
+      lines.push(output);
     }
     
-    // Extract input() placeholders (show expected input)
+    // Extract input() placeholders
     const inputRegex = /(\w+)\s*=\s*input\s*\((.*?)\)/g;
     while ((match = inputRegex.exec(code)) !== null) {
       const prompt = match[2].trim();
@@ -42,7 +100,7 @@ export function extractConsoleOutput(code: string, language: 'python' | 'csharp'
           ? prompt.slice(1, -1) 
           : prompt;
         lines.push(`${promptText}`);
-        lines.push('[Kullanıcı girişi beklenip...]');
+        lines.push('[Bekleniyor...]');
       }
     }
   } else if (language === 'csharp') {
@@ -52,28 +110,14 @@ export function extractConsoleOutput(code: string, language: 'python' | 'csharp'
     
     while ((match = writeLineRegex.exec(code)) !== null) {
       const arg = match[1].trim();
-      
-      if (arg.startsWith('"') && arg.endsWith('"')) {
-        lines.push(arg.slice(1, -1));
-      } else if (arg.startsWith("'") && arg.endsWith("'")) {
-        lines.push(arg.slice(1, -1));
-      } else if (arg === 'true') {
-        lines.push('True');
-      } else if (arg === 'false') {
-        lines.push('False');
-      } else if (arg === 'null') {
-        lines.push('');
-      } else if (!isNaN(Number(arg))) {
-        lines.push(arg);
-      } else {
-        lines.push(arg);
-      }
+      const output = evaluateOutput(arg, variables, language);
+      lines.push(output);
     }
     
     // Extract Console.ReadLine() placeholders
     const readLineRegex = /(\w+)\s*=\s*Console\.ReadLine\s*\(\s*\)/g;
     while ((match = readLineRegex.exec(code)) !== null) {
-      lines.push('[Kullanıcı girişi beklenip...]');
+      lines.push('[Bekleniyor...]');
     }
   }
 

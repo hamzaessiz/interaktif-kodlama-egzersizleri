@@ -192,21 +192,33 @@ function LearningPlatform() {
 
   const extractVariableNames = useCallback((codeStr: string): string[] => {
     const names: Set<string> = new Set();
-    // Extract variable names from declarations: int x, string name, var result, etc
-    const varPattern = /(?:int|string|bool|double|float|char|var|long|decimal)\s+(\w+)/g;
+    const keywords = ['if', 'for', 'while', 'switch', 'case', 'else', 'return', 'break', 'continue', 'class', 'public', 'private', 'protected', 'static', 'void', 'const', 'using', 'namespace', 'new', 'true', 'false', 'null', 'def', 'import', 'from', 'as', 'try', 'except', 'finally', 'raise', 'with', 'lambda', 'yield', 'pass', 'and', 'or', 'not', 'in', 'is', 'elif'];
+
+    // C# variable declarations: int x, string name, var result, etc
+    const csharpVarPattern = /(?:int|string|bool|double|float|char|var|long|decimal|List|Dictionary)\s+(\w+)\s*(?:=|;|\))/g;
     let match;
-    while ((match = varPattern.exec(codeStr)) !== null) {
+    while ((match = csharpVarPattern.exec(codeStr)) !== null) {
       names.add(match[1]);
     }
-    // Also extract from assignments: x = 5, name = "test", etc (but not in declarations)
-    const assignPattern = /^\s*(\w+)\s*=/gm;
-    while ((match = assignPattern.exec(codeStr)) !== null) {
+
+    // Python variable assignments: x = 5, name = "test"
+    const pythonVarPattern = /^\s*(\w+)\s*=(?!=)/gm;
+    while ((match = pythonVarPattern.exec(codeStr)) !== null) {
       const varName = match[1];
-      // Filter out keywords
-      if (!['if', 'for', 'while', 'switch', 'case', 'else', 'return', 'break', 'continue'].includes(varName)) {
+      if (!keywords.includes(varName)) {
         names.add(varName);
       }
     }
+
+    // Also catch inline assignments and declarations
+    const inlinePattern = /\b(\w+)\s*=\s*(?:"[^"]*"|'[^']*'|\d+|true|false|null|True|False|None|\w+\(.*?\))/g;
+    while ((match = inlinePattern.exec(codeStr)) !== null) {
+      const varName = match[1];
+      if (!keywords.includes(varName) && varName.length > 0) {
+        names.add(varName);
+      }
+    }
+
     return Array.from(names).sort();
   }, []);
 
