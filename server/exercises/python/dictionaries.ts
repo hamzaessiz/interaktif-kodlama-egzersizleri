@@ -21,7 +21,9 @@ export const pythonDictionariesExercises: Exercise[] = [
 # kişi = {'ad': 'Ali', 'yaş': 25, 'şehir': 'İstanbul'}
 # print(kişi)`,
     testCases: [
-      { id: "t1", name: "Sözlük oluşturuldu mu?", description: "Dict olmalı", expected: "{", pattern: "\\{.*:" }
+      { id: "t1", name: "Sözlük oluşturuldu mu?", description: "Anahtar-değer çiftleri olmalı", expected: "{", pattern: "\\{\\s*['\\\"]ad['\\\"]\\s*:\\s*['\\\"]Ali['\\\"]" },
+      { id: "t2", name: "Değişkene atandı mı?", description: "kişi değişkenine atanmalı", expected: "kişi =", pattern: "kişi\\s*=" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(kişi)", pattern: "print\\s*\\(\\s*kişi\\s*\\)" }
     ],
     status: "locked"
   },
@@ -45,7 +47,9 @@ export const pythonDictionariesExercises: Exercise[] = [
 # kişi = {'ad': 'Ali', 'yaş': 25}
 # print(kişi['ad'])`,
     testCases: [
-      { id: "t1", name: "Anahtara erişim var mı?", description: "Anahtar erişimi", expected: "['ad']", pattern: "\\['ad'\\]" }
+      { id: "t1", name: "Anahtara erişim var mı?", description: "['ad'] ile erişim", expected: "['ad']", pattern: "kişi\\s*\\[\\s*['\\\"]ad['\\\"]\\s*\\]" },
+      { id: "t2", name: "Sözlük tanımlı mı?", description: "kişi sözlüğü olmalı", expected: "kişi =", pattern: "kişi\\s*=" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -70,7 +74,9 @@ export const pythonDictionariesExercises: Exercise[] = [
 # telefon = kişi.get('telefon', 'Bilinmiyor')
 # print(telefon)`,
     testCases: [
-      { id: "t1", name: "get() kullanıldı mı?", description: "get() metodu", expected: "get(", pattern: "get\\s*\\(" }
+      { id: "t1", name: "get() metodu var mı?", description: "get() ile güvenli erişim", expected: "get('telefon', 'Bilinmiyor')", pattern: "get\\s*\\(\\s*['\\\"]telefon['\\\"]\\s*,\\s*['\\\"]Bilinmiyor['\\\"]\\s*\\)" },
+      { id: "t2", name: "Değişken atandı mı?", description: "telefon değişkenine atanmalı", expected: "telefon =", pattern: "telefon\\s*=" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(telefon)", pattern: "print\\s*\\(\\s*telefon\\s*\\)" }
     ],
     status: "locked"
   },
@@ -95,7 +101,9 @@ export const pythonDictionariesExercises: Exercise[] = [
 # kişi['yaş'] = 25
 # print(kişi)`,
     testCases: [
-      { id: "t1", name: "Atama var mı?", description: "Eleman ekleme", expected: "['yaş']", pattern: "\\['yaş'\\]" }
+      { id: "t1", name: "Eleman eklendi mi?", description: "kişi['yaş'] = 25 atanmalı", expected: "kişi['yaş'] = 25", pattern: "kişi\\s*\\[\\s*['\\\"]yaş['\\\"]\\s*\\]\\s*=\\s*25" },
+      { id: "t2", name: "Sözlük tanımlı mı?", description: "kişi sözlüğü olmalı", expected: "kişi =", pattern: "kişi\\s*=" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(kişi)", pattern: "print\\s*\\(\\s*kişi\\s*\\)" }
     ],
     status: "locked"
   },

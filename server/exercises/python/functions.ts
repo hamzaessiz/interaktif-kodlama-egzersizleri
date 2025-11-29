@@ -24,7 +24,9 @@ export const pythonFunctionsExercises: Exercise[] = [
 #
 # merhaba()`,
     testCases: [
-      { id: "t1", name: "def kullanıldı mı?", description: "def fonksiyon tanımlanmalı", expected: "def", pattern: "def\\s+merhaba" }
+      { id: "t1", name: "def tanımı var mı?", description: "def ile merhaba fonksiyonu tanımlanmalı", expected: "def merhaba", pattern: "def\\s+merhaba" },
+      { id: "t2", name: "Fonksiyon çağrılıyor mu?", description: "merhaba() ile çağırılmalı", expected: "merhaba()", pattern: "merhaba\\s*\\(\\s*\\)" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "print ile çıktı olmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -50,7 +52,9 @@ export const pythonFunctionsExercises: Exercise[] = [
 #
 # topla(5, 3)`,
     testCases: [
-      { id: "t1", name: "Parametre var mı?", description: "Parametre almalı", expected: "(", pattern: "def.*\\(" }
+      { id: "t1", name: "Parametre var mı?", description: "İki parametre (a, b) olmalı", expected: "def topla(a, b)", pattern: "def\\s+topla\\s*\\(\\s*a\\s*,\\s*b\\s*\\)" },
+      { id: "t2", name: "Fonksiyon çağrılıyor mu?", description: "topla() ile çağırılmalı", expected: "topla(", pattern: "topla\\s*\\(" },
+      { id: "t3", name: "Toplama işlemi var mı?", description: "a + b toplanmalı", expected: "+", pattern: "a\\s*\\+\\s*b" }
     ],
     status: "locked"
   },
@@ -77,7 +81,9 @@ export const pythonFunctionsExercises: Exercise[] = [
 # sonuc = çarp(4, 5)
 # print(sonuc)`,
     testCases: [
-      { id: "t1", name: "return var mı?", description: "return ifadesi kullanılmalı", expected: "return", pattern: "return" }
+      { id: "t1", name: "return var mı?", description: "return ile sonuç döndürülmeli", expected: "return", pattern: "return\\s+x\\s*\\*\\s*y" },
+      { id: "t2", name: "Fonksiyon çağrılıyor mu?", description: "çarp() çağrılmalı", expected: "çarp(", pattern: "çarp\\s*\\(" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -104,7 +110,9 @@ export const pythonFunctionsExercises: Exercise[] = [
 # selamla()
 # selamla('Ali')`,
     testCases: [
-      { id: "t1", name: "Varsayılan değer var mı?", description: "Varsayılan parametre", expected: "=", pattern: "=\\s*['\\\"Dünya]" }
+      { id: "t1", name: "Varsayılan değer var mı?", description: "Varsayılan parametre olmalı", expected: "isim='Dünya'", pattern: "isim\\s*=\\s*['\\\"]Dünya['\\\"]" },
+      { id: "t2", name: "Fonksiyon çağrılıyor mu?", description: "selamla() ve selamla('Ali') ile çağrılmalı", expected: "selamla(", pattern: "selamla\\s*\\(" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -131,7 +139,9 @@ export const pythonFunctionsExercises: Exercise[] = [
 # toplam, fark = topla_çıkar(10, 3)
 # print(toplam, fark)`,
     testCases: [
-      { id: "t1", name: "return kullanıldı mı?", description: "return ifadesi", expected: "return", pattern: "return.*,.*" }
+      { id: "t1", name: "return ile çoklu değer var mı?", description: "return a + b, a - b şeklinde olmalı", expected: "return", pattern: "return\\s+a\\s*\\+\\s*b\\s*,\\s*a\\s*-\\s*b" },
+      { id: "t2", name: "Tuple unpacking var mı?", description: "toplam, fark = ... şeklinde atama olmalı", expected: "toplam, fark =", pattern: "toplam\\s*,\\s*fark\\s*=" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },

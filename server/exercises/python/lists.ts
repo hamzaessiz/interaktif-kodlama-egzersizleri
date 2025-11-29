@@ -21,7 +21,9 @@ export const pythonListsExercises: Exercise[] = [
 # sayılar = [1, 2, 3, 4, 5]
 # print(sayılar)`,
     testCases: [
-      { id: "t1", name: "Liste oluşturuldu mu?", description: "Liste olmalı", expected: "[", pattern: "\\[.*\\]" }
+      { id: "t1", name: "Liste oluşturuldu mu?", description: "Liste olmalı", expected: "[1, 2, 3, 4, 5]", pattern: "\\[\\s*1\\s*,\\s*2\\s*,\\s*3\\s*,\\s*4\\s*,\\s*5\\s*\\]" },
+      { id: "t2", name: "Değişken atandı mı?", description: "sayılar değişkenine atanmalı", expected: "sayılar =", pattern: "sayılar\\s*=" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(sayılar)", pattern: "print\\s*\\(\\s*sayılar\\s*\\)" }
     ],
     status: "locked"
   },
@@ -46,7 +48,9 @@ export const pythonListsExercises: Exercise[] = [
 # print(meyveler[0])
 # print(meyveler[-1])`,
     testCases: [
-      { id: "t1", name: "İndeks kullanıldı mı?", description: "İndeks erişimi", expected: "[", pattern: "\\[\\d+\\]|\\[-\\d+\\]" }
+      { id: "t1", name: "İlk eleman erişim var mı?", description: "[0] ile ilk erişim", expected: "meyveler[0]", pattern: "meyveler\\s*\\[\\s*0\\s*\\]" },
+      { id: "t2", name: "Son eleman erişim var mı?", description: "[-1] ile son erişim", expected: "meyveler[-1]", pattern: "meyveler\\s*\\[\\s*-1\\s*\\]" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuçlar yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -70,7 +74,9 @@ export const pythonListsExercises: Exercise[] = [
 # parça = rakamlar[1:4]
 # print(parça)`,
     testCases: [
-      { id: "t1", name: "Slice kullanıldı mı?", description: "Slice operatörü", expected: "[:", pattern: "\\[.*:.*\\]" }
+      { id: "t1", name: "Slice operatörü var mı?", description: "[1:4] slicing olmalı", expected: "[1:4]", pattern: "\\[\\s*1\\s*:\\s*4\\s*\\]" },
+      { id: "t2", name: "Değişkene atandı mı?", description: "parça değişkenine atanmalı", expected: "parça =", pattern: "parça\\s*=" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(parça)", pattern: "print\\s*\\(\\s*parça\\s*\\)" }
     ],
     status: "locked"
   },
@@ -95,7 +101,9 @@ export const pythonListsExercises: Exercise[] = [
 # renkler.append('mavi')
 # print(renkler)`,
     testCases: [
-      { id: "t1", name: "append kullanıldı mı?", description: "append() metodu", expected: "append(", pattern: "append\\s*\\(" }
+      { id: "t1", name: "append metodu var mı?", description: "append() ile eleman eklenmeli", expected: "append('mavi')", pattern: "append\\s*\\(\\s*['\\\"]mavi['\\\"]\\s*\\)" },
+      { id: "t2", name: "Liste tanımlı mı?", description: "renkler listesi olmalı", expected: "renkler =", pattern: "renkler\\s*=" },
+      { id: "t3", name: "Sonuç yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(renkler)", pattern: "print\\s*\\(\\s*renkler\\s*\\)" }
     ],
     status: "locked"
   },
@@ -121,7 +129,9 @@ export const pythonListsExercises: Exercise[] = [
 # liste1.extend(liste2)
 # print(liste1)`,
     testCases: [
-      { id: "t1", name: "extend kullanıldı mı?", description: "extend() metodu", expected: "extend(", pattern: "extend\\s*\\(" }
+      { id: "t1", name: "extend metodu var mı?", description: "extend() ile liste birleştirilmeli", expected: "extend(liste2)", pattern: "extend\\s*\\(\\s*liste2\\s*\\)" },
+      { id: "t2", name: "İki liste tanımlı mı?", description: "liste1 ve liste2 olmalı", expected: "liste1 =", pattern: "liste1\\s*=.*liste2\\s*=" },
+      { id: "t3", name: "Sonuç yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(liste1)", pattern: "print\\s*\\(\\s*liste1\\s*\\)" }
     ],
     status: "locked"
   },
