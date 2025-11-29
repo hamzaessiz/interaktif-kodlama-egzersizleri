@@ -1,40 +1,40 @@
-import { loadPyodide } from 'pyodide';
+import type { PyodideInterface } from 'pyodide';
 
-let pyodideReady: any = null;
-let inputCallback: ((value: string) => void) | null = null;
-let inputPromise: Promise<string> | null = null;
-let inputResolve: ((value: string) => void) | null = null;
+let pyodideReady: PyodideInterface | null = null;
+let pyodidePromise: Promise<PyodideInterface | null> | null = null;
 
 /**
  * Initialize Pyodide - run Python in the browser
  */
-async function initPyodide() {
-  if (pyodideReady) return pyodideReady;
-  
-  try {
-    pyodideReady = await loadPyodide({
-      indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.29.0/full/'
-    });
+async function initPyodide(): Promise<PyodideInterface> {
+  if (pyodideReady) {
     return pyodideReady;
-  } catch (error) {
-    console.error('Failed to load Pyodide:', error);
-    throw error;
   }
+  
+  if (pyodidePromise) {
+    const result = await pyodidePromise;
+    if (result) return result;
+  }
+  
+  pyodidePromise = (async () => {
+    try {
+      const { loadPyodide } = await import('pyodide');
+      pyodideReady = await loadPyodide({
+        indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.29.0/full/',
+      });
+      return pyodideReady;
+    } catch (error) {
+      console.error('Failed to load Pyodide:', error);
+      pyodidePromise = null;
+      throw new Error(`Pyodide loading failed: ${error}`);
+    }
+  })();
+  
+  const result = await pyodidePromise;
+  if (!result) throw new Error('Pyodide loading failed');
+  return result;
 }
 
-/**
- * Set callback for input handling
- */
-export function setInputCallback(callback: (prompt: string) => Promise<string>) {
-  inputCallback = (prompt: string) => {
-    callback(prompt).then(value => {
-      if (inputResolve) {
-        inputResolve(value);
-        inputResolve = null;
-      }
-    });
-  };
-}
 
 /**
  * Run Python code and capture output
@@ -65,13 +65,10 @@ def print(*args, **kwargs):
 _input_value = None
 
 def input(prompt=''):
-    global _input_value
-    import js
-    # Store prompt in global for JS to access
-    js.window._python_input_prompt = prompt
-    js.window._python_needs_input = True
-    # In real execution, return empty string since we can't wait for user
-    # The frontend will handle this via onInput callback
+    # For now, return empty string
+    # In future, can be extended with UI interaction
+    if prompt:
+        print(prompt, end='')
     return ''
 `);
     
