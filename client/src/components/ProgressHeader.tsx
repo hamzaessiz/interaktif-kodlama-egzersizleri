@@ -65,8 +65,8 @@ export default function ProgressHeader({ isDarkMode, onToggleDarkMode, onShowDas
           </Button>
           {showLayoutModal && (
             <>
-              <div className="fixed inset-0 z-40" onClick={() => {}} />
-              <div className="absolute right-0 mt-1 w-48 bg-card border border-border rounded-md shadow-lg z-50">
+              <div className="fixed inset-0 z-40" onClick={() => onLayoutClick?.()} />
+              <div className="absolute right-0 mt-1 w-48 bg-card border border-border rounded-md shadow-lg z-50" onClick={(e) => e.stopPropagation()}>
                 <div className="p-3 border-b border-border">
                   <p className="text-xs font-semibold text-muted-foreground">Sidebar Konumu</p>
                 </div>

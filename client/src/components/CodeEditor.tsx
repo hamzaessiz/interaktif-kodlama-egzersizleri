@@ -404,7 +404,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
         </div>
       )}
 
-      {/* Editor and Console Container */}
+      {/* Editor Container */}
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Editor Area */}
         <div className="flex-1 flex overflow-hidden">
@@ -429,31 +429,6 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
               data-testid="input-code-editor"
             />
           </div>
-        </div>
-
-        {/* Console Panel */}
-        <div className="border-t border-card-border bg-sidebar/30 max-h-40 flex flex-col">
-          <div className="flex items-center justify-between px-3 py-2 border-b border-card-border bg-sidebar/50">
-            <span className="text-xs font-semibold text-foreground">Konsol Çıktısı</span>
-            <Button
-              size="sm"
-              variant="ghost"
-              onClick={() => setShowConsole(!showConsole)}
-              className="h-6 w-6 p-0"
-              data-testid="button-toggle-console"
-            >
-              {showConsole ? '▼' : '▶'}
-            </Button>
-          </div>
-          {showConsole && (
-            <div className="flex-1 overflow-y-auto p-2 font-mono text-xs text-foreground bg-background">
-              {consoleOutput ? (
-                <pre className="whitespace-pre-wrap break-words">{consoleOutput}</pre>
-              ) : (
-                <span className="text-muted-foreground">Çıktı burada görünecek...</span>
-              )}
-            </div>
-          )}
         </div>
       </div>
 

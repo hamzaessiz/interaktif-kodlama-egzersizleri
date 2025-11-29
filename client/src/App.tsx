@@ -525,7 +525,7 @@ function LearningPlatform() {
             progressData={progressData}
             username={username}
             onLogout={handleLogout}
-            onLayoutClick={() => setShowLayoutModal(true)}
+            onLayoutClick={() => setShowLayoutModal(!showLayoutModal)}
             sidebarPosition={layoutConfig.sidebarPosition}
             onSidebarPositionChange={(pos) => {
               setLayoutConfig(setSidebarPosition(layoutConfig, pos));
