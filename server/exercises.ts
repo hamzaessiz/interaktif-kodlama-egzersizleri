@@ -1,7 +1,7 @@
 import type { Exercise } from "@shared/schema";
 import { csharpExercises } from "./exercises/csharp";
 import { pythonExercises } from "./exercises/python";
-import { execSync } from "child_process";
+import { validatePythonCode } from "./python-validator";
 
 // All exercises combined
 export const allExercises: Exercise[] = [
@@ -154,30 +154,33 @@ export function validateCode(exerciseId: string, code: string) {
   const isPython = exercise.id?.includes('py-');
   
   if (isPython) {
-    // For Python: execute with subprocess
-    try {
-      const output = execSync(`python3 -c "${code.replace(/"/g, '\\"')}"`, {
-        encoding: 'utf-8',
-        timeout: 5000,
-        stdio: ['pipe', 'pipe', 'pipe']
-      });
-      
-      // Code executed successfully - run tests
-      return exercise.testCases.map((test) => ({
-        ...test,
-        passed: true  // If code runs without error, tests pass
-      }));
-    } catch (error: any) {
-      // Extract error message
-      const errorMsg = error.stderr || error.message || 'Unknown error';
-      const errorStr = errorMsg.toString();
-      
+    // For Python: validate syntax
+    const validation = validatePythonCode(code);
+    
+    if (!validation.valid) {
       return exercise.testCases.map((test) => ({
         ...test,
         passed: false,
-        errorMessage: errorStr.split('\n')[0]  // First line of error
+        errorMessage: validation.error
       }));
     }
+    
+    // Code is valid - check patterns
+    let codeWithoutComments = code
+      .split('\n')
+      .map(line => {
+        const commentIdx = line.indexOf('#');
+        if (commentIdx >= 0) {
+          return line.substring(0, commentIdx);
+        }
+        return line;
+      })
+      .join('\n');
+    
+    return exercise.testCases.map((test) => ({
+      ...test,
+      passed: test.pattern ? new RegExp(test.pattern, "gi").test(codeWithoutComments) : false
+    }));
   } else {
     // For C#: keep original validation
     let syntaxError: string | null = null;
