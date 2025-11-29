@@ -532,7 +532,9 @@ function LearningPlatform() {
             onLayoutClick={() => setShowLayoutModal(!showLayoutModal)}
             sidebarPosition={layoutConfig.sidebarPosition}
             onSidebarPositionChange={(pos) => {
-              setLayoutConfig(setSidebarPosition(layoutConfig, pos));
+              const newConfig = setSidebarPosition(layoutConfig, pos);
+              setLayoutConfig(newConfig);
+              saveLayoutConfig(newConfig);
               setShowLayoutModal(false);
             }}
             showLayoutModal={showLayoutModal}
