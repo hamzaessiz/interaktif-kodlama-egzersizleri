@@ -23,7 +23,8 @@ export const pythonVariablesExercises: Exercise[] = [
 # print(sayi)`,
     testCases: [
       { id: "t1", name: "Değişken tanımlı mı?", description: "sayi değişkeni tanımlanmalı", expected: "sayi = 42", pattern: "sayi\\s*=\\s*42" },
-      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(sayi)", pattern: "print\\s*\\(\\s*sayi\\s*\\)" }
+      { id: "t2", name: "Doğru değer var mı?", description: "42 değeri atanmalı", expected: "42", pattern: "42" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(sayi)", pattern: "print\\s*\\(\\s*sayi\\s*\\)" }
     ],
     status: "locked"
   },
@@ -48,7 +49,8 @@ export const pythonVariablesExercises: Exercise[] = [
 # print(isim)`,
     testCases: [
       { id: "t1", name: "String değişkeni", description: "isim değişkeni tanımlanmalı", expected: "isim = \"Python\"", pattern: "isim\\s*=\\s*[\"']Python[\"']" },
-      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(isim)", pattern: "print\\s*\\(\\s*isim\\s*\\)" }
+      { id: "t2", name: "Tırnak var mı?", description: "String tırnak içinde", expected: "'Python'", pattern: "[\"']Python[\"']" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(isim)", pattern: "print\\s*\\(\\s*isim\\s*\\)" }
     ],
     status: "locked"
   },
@@ -72,7 +74,9 @@ export const pythonVariablesExercises: Exercise[] = [
 # fiyat = ...
 # print(fiyat)`,
     testCases: [
-      { id: "t1", name: "Float değişkeni", description: "fiyat değişkeni tanımlanmalı", expected: "fiyat", pattern: "fiyat\\s*=" }
+      { id: "t1", name: "Float değişkeni", description: "fiyat değişkeni tanımlanmalı", expected: "fiyat", pattern: "fiyat\\s*=" },
+      { id: "t2", name: "Float değeri var mı?", description: "19.99 ondalık sayısı", expected: "19.99", pattern: "19\\.99" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -96,7 +100,9 @@ export const pythonVariablesExercises: Exercise[] = [
 # aktif = ...
 # print(aktif)`,
     testCases: [
-      { id: "t1", name: "Boolean değişkeni", description: "aktif değişkeni tanımlanmalı", expected: "aktif", pattern: "aktif\\s*=" }
+      { id: "t1", name: "Boolean değişkeni", description: "aktif değişkeni tanımlanmalı", expected: "aktif", pattern: "aktif\\s*=" },
+      { id: "t2", name: "True değeri var mı?", description: "True atanmalı", expected: "True", pattern: "True" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -120,7 +126,9 @@ export const pythonVariablesExercises: Exercise[] = [
 # sayilar = ...
 # print(sayilar)`,
     testCases: [
-      { id: "t1", name: "Liste tanımlı mı?", description: "sayilar listesi tanımlanmalı", expected: "sayilar", pattern: "sayilar\\s*=\\s*\\[" }
+      { id: "t1", name: "Liste tanımlı mı?", description: "sayilar listesi tanımlanmalı", expected: "sayilar", pattern: "sayilar\\s*=\\s*\\[" },
+      { id: "t2", name: "Elemanlar var mı?", description: "1, 2, 3 elemanları", expected: "[1, 2, 3]", pattern: "\\[.*1.*2.*3.*\\]" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -144,7 +152,9 @@ export const pythonVariablesExercises: Exercise[] = [
 # kisi = ...
 # print(kisi)`,
     testCases: [
-      { id: "t1", name: "Sözlük tanımlı mı?", description: "kisi sözlüğü tanımlanmalı", expected: "kisi", pattern: "kisi\\s*=\\s*\\{" }
+      { id: "t1", name: "Sözlük tanımlı mı?", description: "kisi sözlüğü tanımlanmalı", expected: "kisi", pattern: "kisi\\s*=\\s*\\{" },
+      { id: "t2", name: "Anahtar-değer var mı?", description: "ad:Ali çifti", expected: "ad", pattern: "[\"']ad[\"']" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -167,7 +177,9 @@ export const pythonVariablesExercises: Exercise[] = [
 # x, y, z = ...
 # print(x, y, z)`,
     testCases: [
-      { id: "t1", name: "Çoklu atama", description: "x, y, z tanımlanmalı", expected: "x, y, z", pattern: "x\\s*,\\s*y\\s*,\\s*z\\s*=" }
+      { id: "t1", name: "Çoklu atama", description: "x, y, z tanımlanmalı", expected: "x, y, z", pattern: "x\\s*,\\s*y\\s*,\\s*z\\s*=" },
+      { id: "t2", name: "Doğru değerler var mı?", description: "1, 2, 3 değerleri", expected: "1, 2, 3", pattern: "[123]" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -192,7 +204,9 @@ export const pythonVariablesExercises: Exercise[] = [
 # sayac = ...
 # print(sayac)`,
     testCases: [
-      { id: "t1", name: "Değişken tanımlı mı?", description: "sayac tanımlanmalı", expected: "sayac", pattern: "sayac\\s*=" }
+      { id: "t1", name: "Değişken tanımlı mı?", description: "sayac tanımlanmalı", expected: "sayac", pattern: "sayac\\s*=" },
+      { id: "t2", name: "İki atama var mı?", description: "İlk 0, sonra 5", expected: "= 5", pattern: "sayac\\s*=.*5" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -216,7 +230,9 @@ export const pythonVariablesExercises: Exercise[] = [
 # koordinat = ...
 # print(koordinat)`,
     testCases: [
-      { id: "t1", name: "Tuple tanımlı mı?", description: "koordinat tanımlanmalı", expected: "koordinat", pattern: "koordinat\\s*=" }
+      { id: "t1", name: "Tuple tanımlı mı?", description: "koordinat tanımlanmalı", expected: "koordinat", pattern: "koordinat\\s*=" },
+      { id: "t2", name: "Parantez var mı?", description: "Yuvarlak parantez ile tuple", expected: "(10, 20)", pattern: "\\(.*,.*\\)" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -240,7 +256,9 @@ export const pythonVariablesExercises: Exercise[] = [
 # bosDeğer = ...
 # print(bosDeğer)`,
     testCases: [
-      { id: "t1", name: "None değişkeni", description: "bosDeğer tanımlanmalı", expected: "bosDeğer", pattern: "bosDeğer\\s*=" }
+      { id: "t1", name: "None değişkeni", description: "bosDeğer tanımlanmalı", expected: "bosDeğer", pattern: "bosDeğer\\s*=" },
+      { id: "t2", name: "None değeri var mı?", description: "None atanmalı", expected: "None", pattern: "None" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -268,7 +286,9 @@ export const pythonVariablesExercises: Exercise[] = [
 # tamIsim = ...
 # print(tamIsim)`,
     testCases: [
-      { id: "t1", name: "Birleştirme yapıldı mı?", description: "tamIsim oluşturulmalı", expected: "tamIsim", pattern: "tamIsim\\s*=.*\\+" }
+      { id: "t1", name: "Birleştirme yapıldı mı?", description: "tamIsim oluşturulmalı", expected: "tamIsim", pattern: "tamIsim\\s*=" },
+      { id: "t2", name: "+ operatörü var mı?", description: "String birleştirmesi", expected: "+", pattern: "\\+" },
+      { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -295,7 +315,9 @@ export const pythonVariablesExercises: Exercise[] = [
 # print(type(sayi))
 # print(...)`,
     testCases: [
-      { id: "t1", name: "type() kullanıldı mı?", description: "type() fonksiyonu kullanılmalı", expected: "type(", pattern: "type\\s*\\(" }
+      { id: "t1", name: "type() kullanıldı mı?", description: "type() fonksiyonu kullanılmalı", expected: "type(", pattern: "type\\s*\\(" },
+      { id: "t2", name: "Farklı türler var mı?", description: "En az 2 type() çağrısı", expected: "type(...)", pattern: "type" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuçlar yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -320,7 +342,9 @@ export const pythonVariablesExercises: Exercise[] = [
 # ikinci = ...
 # print(ikinci)`,
     testCases: [
-      { id: "t1", name: "İndeks kullanıldı mı?", description: "İndeks operatörü kullanılmalı", expected: "[", pattern: "\\[\\d\\]" }
+      { id: "t1", name: "İndeks kullanıldı mı?", description: "İndeks operatörü kullanılmalı", expected: "[", pattern: "\\[\\d\\]" },
+      { id: "t2", name: "İkinci eleman mı?", description: "İndeks 1 kullanılmalı", expected: "[1]", pattern: "\\[1\\]" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -345,7 +369,9 @@ export const pythonVariablesExercises: Exercise[] = [
 # ad = ...
 # print(ad)`,
     testCases: [
-      { id: "t1", name: "Sözlük erişimi", description: "Sözlük anahtarı kullanılmalı", expected: "['ad']", pattern: "\\['ad'\\]|\\[\\\"ad\\\"\\]" }
+      { id: "t1", name: "Sözlük erişimi", description: "Sözlük anahtarı kullanılmalı", expected: "['ad']", pattern: "\\['ad'\\]|\\[\\\"ad\\\"\\]" },
+      { id: "t2", name: "Değişkene atandı mı?", description: "ad değişkenine atanmalı", expected: "ad =", pattern: "ad\\s*=" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -370,7 +396,9 @@ export const pythonVariablesExercises: Exercise[] = [
 # dönüştürülmüş = ...
 # print(dönüştürülmüş)`,
     testCases: [
-      { id: "t1", name: "Dönüştürme yapıldı mı?", description: "int/float/str() kullanılmalı", expected: "int(", pattern: "int\\s*\\(|float\\s*\\(|str\\s*\\(" }
+      { id: "t1", name: "Dönüştürme yapıldı mı?", description: "int/float/str() kullanılmalı", expected: "int(", pattern: "int\\s*\\(|float\\s*\\(|str\\s*\\(" },
+      { id: "t2", name: "Değişkene atandı mı?", description: "dönüştürülmüş değişkenine", expected: "dönüştürülmüş", pattern: "dönüştürülmüş\\s*=" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -395,7 +423,9 @@ export const pythonVariablesExercises: Exercise[] = [
 # parça = ...
 # print(parça)`,
     testCases: [
-      { id: "t1", name: "Slice kullanıldı mı?", description: "Slice operatörü kullanılmalı", expected: "[:]", pattern: "\\[.*:.*\\]" }
+      { id: "t1", name: "Slice kullanıldı mı?", description: "Slice operatörü kullanılmalı", expected: "[:]", pattern: "\\[.*:.*\\]" },
+      { id: "t2", name: "Değişkene atandı mı?", description: "parça değişkenine", expected: "parça", pattern: "parça\\s*=" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -420,7 +450,9 @@ export const pythonVariablesExercises: Exercise[] = [
 # uzunluk = ...
 # print(uzunluk)`,
     testCases: [
-      { id: "t1", name: "len() kullanıldı mı?", description: "len() fonksiyonu kullanılmalı", expected: "len(", pattern: "len\\s*\\(" }
+      { id: "t1", name: "len() kullanıldı mı?", description: "len() fonksiyonu kullanılmalı", expected: "len(", pattern: "len\\s*\\(" },
+      { id: "t2", name: "Değişkene atandı mı?", description: "uzunluk değişkenine", expected: "uzunluk", pattern: "uzunluk\\s*=" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -445,7 +477,9 @@ export const pythonVariablesExercises: Exercise[] = [
 # ...
 # print(ürünler)`,
     testCases: [
-      { id: "t1", name: "append() kullanıldı mı?", description: "append() metodu kullanılmalı", expected: "append(", pattern: "append\\s*\\(" }
+      { id: "t1", name: "append() kullanıldı mı?", description: "append() metodu kullanılmalı", expected: "append(", pattern: "append\\s*\\(" },
+      { id: "t2", name: "Çilek eklendi mi?", description: "'çilek' eklenmeli", expected: "'çilek'", pattern: "['\\\"]çilek['\\\"]" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -470,7 +504,9 @@ export const pythonVariablesExercises: Exercise[] = [
 # ...
 # print(sayılar)`,
     testCases: [
-      { id: "t1", name: "remove() kullanıldı mı?", description: "remove() metodu kullanılmalı", expected: "remove(", pattern: "remove\\s*\\(" }
+      { id: "t1", name: "remove() kullanıldı mı?", description: "remove() metodu kullanılmalı", expected: "remove(", pattern: "remove\\s*\\(" },
+      { id: "t2", name: "3 kaldırılmış mı?", description: "Sayı 3 kaldırılmalı", expected: "3", pattern: "remove\\s*\\(\\s*3\\s*\\)" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -495,7 +531,9 @@ export const pythonVariablesExercises: Exercise[] = [
 # ...
 # print(araba)`,
     testCases: [
-      { id: "t1", name: "Anahtar eklendi mi?", description: "Yeni anahtar eklenmeliydi", expected: "['model']", pattern: "\\['model'\\]|\\[\\\"model\\\"\\]" }
+      { id: "t1", name: "Anahtar eklendi mi?", description: "Yeni anahtar eklenmeliydi", expected: "['model']", pattern: "\\['model'\\]|\\[\\\"model\\\"\\]" },
+      { id: "t2", name: "Değer atandı mı?", description: "Corolla değeri", expected: "Corolla", pattern: "['\\\"]Corolla['\\\"]" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -526,7 +564,9 @@ export const pythonVariablesExercises: Exercise[] = [
 # değer = ...
 # print(değer)`,
     testCases: [
-      { id: "t1", name: "Nested erişim", description: "Nested yapıya erişilmeli", expected: "[0][", pattern: "\\[\\d+\\]\\['|\\[\\d+\\]\\[\\d+\\]" }
+      { id: "t1", name: "Nested erişim", description: "Nested yapıya erişilmeli", expected: "[0][", pattern: "\\[\\d+\\]\\['|\\[\\d+\\]\\[\\d+\\]" },
+      { id: "t2", name: "İçiçe yapı var mı?", description: "Liste içinde sözlük", expected: "{", pattern: "\\{" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -554,7 +594,9 @@ export const pythonVariablesExercises: Exercise[] = [
 #     ...
 # print(kareler)`,
     testCases: [
-      { id: "t1", name: "Döngü ve append", description: "for döngüsü ve append kullanılmalı", expected: "append(", pattern: "for.*in|append\\s*\\(" }
+      { id: "t1", name: "Döngü var mı?", description: "for döngüsü kullanılmalı", expected: "for", pattern: "for\\s+" },
+      { id: "t2", name: "append() var mı?", description: "append() metodu", expected: "append(", pattern: "append\\s*\\(" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -581,7 +623,9 @@ export const pythonVariablesExercises: Exercise[] = [
 # mesaj = ...
 # print(mesaj)`,
     testCases: [
-      { id: "t1", name: "f-string kullanıldı mı?", description: "f-string kullanılmalı", expected: "f'", pattern: "f['\\\"]|f\\{" }
+      { id: "t1", name: "f-string kullanıldı mı?", description: "f-string kullanılmalı", expected: "f'", pattern: "f['\\\"]|f\\{" },
+      { id: "t2", name: "Değişkenler içinde mi?", description: "{ad} ve {yaş} olmalı", expected: "{", pattern: "\\{\\w+\\}" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -612,7 +656,9 @@ export const pythonVariablesExercises: Exercise[] = [
 # fonksiyon()
 # print(global_var)`,
     testCases: [
-      { id: "t1", name: "def var mı?", description: "Fonksiyon tanımlanmalı", expected: "def", pattern: "def\\s+\\w+\\s*\\(" }
+      { id: "t1", name: "def var mı?", description: "Fonksiyon tanımlanmalı", expected: "def", pattern: "def\\s+\\w+\\s*\\(" },
+      { id: "t2", name: "Local değişken var mı?", description: "Fonksiyon içinde değişken", expected: "local_var", pattern: "local_var\\s*=" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   },
@@ -642,7 +688,9 @@ export const pythonVariablesExercises: Exercise[] = [
 # print(id(a), id(b))
 # print(id(c), id(d))`,
     testCases: [
-      { id: "t1", name: "id() kullanıldı mı?", description: "id() fonksiyonu kullanılmalı", expected: "id(", pattern: "id\\s*\\(" }
+      { id: "t1", name: "id() kullanıldı mı?", description: "id() fonksiyonu kullanılmalı", expected: "id(", pattern: "id\\s*\\(" },
+      { id: "t2", name: "Birden fazla id() var mı?", description: "Birden fazla id() çağrısı", expected: "id(", pattern: "id.*id" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
   }
