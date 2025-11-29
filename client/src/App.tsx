@@ -699,7 +699,13 @@ function LearningPlatform() {
                       />
                     </Panel>
 
-                    <PanelResizeHandle className="h-1 bg-border hover:bg-primary/50 transition-colors cursor-row-resize" />
+                    <div 
+                      onDoubleClick={() => {
+                        setLayoutConfig({ ...layoutConfig, panelSizes: { ...layoutConfig.panelSizes, editor: 50, console: 50 } });
+                      }}
+                    >
+                      <PanelResizeHandle className="h-1 bg-border hover:bg-primary/50 transition-colors cursor-row-resize" />
+                    </div>
 
                     {/* Console Panel */}
                     <Panel 
@@ -712,7 +718,13 @@ function LearningPlatform() {
                   </PanelGroup>
                 </Panel>
 
-                <PanelResizeHandle className="w-1 bg-border hover:bg-primary/50 transition-colors cursor-col-resize" />
+                <div 
+                  onDoubleClick={() => {
+                    setLayoutConfig({ ...layoutConfig, panelSizes: { ...layoutConfig.panelSizes, left: 50, tests: 50 } });
+                  }}
+                >
+                  <PanelResizeHandle className="w-1 bg-border hover:bg-primary/50 transition-colors cursor-col-resize" />
+                </div>
 
                 {/* Right Panel Group - Vertical: Instructions, Tests */}
                 <Panel 
@@ -743,7 +755,13 @@ function LearningPlatform() {
                       </div>
                     </Panel>
 
-                    <PanelResizeHandle className="h-1 bg-border hover:bg-primary/50 transition-colors cursor-row-resize" />
+                    <div 
+                      onDoubleClick={() => {
+                        setLayoutConfig({ ...layoutConfig, panelSizes: { ...layoutConfig.panelSizes, instructions: 50, tests: 50 } });
+                      }}
+                    >
+                      <PanelResizeHandle className="h-1 bg-border hover:bg-primary/50 transition-colors cursor-row-resize" />
+                    </div>
 
                     {/* Tests Panel */}
                     <Panel 
