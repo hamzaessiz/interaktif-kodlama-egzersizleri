@@ -218,14 +218,24 @@ export async function registerRoutes(
   app.get("/api/progress/:visitorId", async (req, res) => {
     try {
       const { visitorId } = req.params;
+      const language = (req.query.language as string) || 'csharp';
       const progress = await storage.getProgress(visitorId);
       
-      const completed = progress.filter(p => p.completed).length;
-      const total = exercises.length;
+      // Filter exercises by language
+      const languageExercises = exercises.filter(ex => {
+        const isPython = ex.category.startsWith('py_');
+        return language === 'python' ? isPython : !isPython;
+      });
+      
+      const completed = progress.filter(p => {
+        const ex = languageExercises.find(e => e.id === p.exerciseId);
+        return p.completed && ex;
+      }).length;
+      const total = languageExercises.length;
       
       const categoryProgress: Record<string, { completed: number; total: number }> = {};
 
-      exercises.forEach(exercise => {
+      languageExercises.forEach(exercise => {
         const category = exercise.category;
         if (!categoryProgress[category]) {
           categoryProgress[category] = { completed: 0, total: 0 };

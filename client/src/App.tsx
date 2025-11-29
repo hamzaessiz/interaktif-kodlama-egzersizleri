@@ -93,9 +93,11 @@ function LearningPlatform() {
       return aDiff - bDiff;
     });
 
+  const language = selectedLanguages.includes('python') && selectedLanguages.length === 1 ? 'python' : 'csharp';
+  
   const { data: progressData } = useQuery<ProgressData>({
-    queryKey: ['/api/progress'],
-    queryFn: fetchProgress,
+    queryKey: ['/api/progress', language],
+    queryFn: () => fetchProgress(language),
   });
 
   const runTestsMutation = useMutation({

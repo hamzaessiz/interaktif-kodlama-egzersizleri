@@ -63,9 +63,9 @@ export interface ProgressData {
   };
 }
 
-export async function fetchProgress(): Promise<ProgressData> {
+export async function fetchProgress(language: 'csharp' | 'python' = 'csharp'): Promise<ProgressData> {
   const visitorId = getVisitorId();
-  const response = await fetch(`/api/progress/${visitorId}`);
+  const response = await fetch(`/api/progress/${visitorId}?language=${language}`);
   if (!response.ok) {
     throw new Error('Failed to fetch progress');
   }
