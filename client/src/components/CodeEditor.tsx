@@ -4,8 +4,13 @@ import { Play, RotateCcw, ZoomIn, ZoomOut, Maximize2, Minimize2 } from 'lucide-r
 import { validateCSharpSyntax } from '@/lib/csharpValidator';
 import { validatePythonSyntax } from '@/lib/pythonValidator';
 import hljs from 'highlight.js';
-import 'highlight.js/styles/atom-one-light.css';
+import python from 'highlight.js/lib/languages/python';
+import csharp from 'highlight.js/lib/languages/csharp';
 
+
+// Register languages with highlight.js
+hljs.registerLanguage('python', python);
+hljs.registerLanguage('csharp', csharp);
 
 const csharpSuggestions = [
   'using', 'namespace', 'class', 'public', 'private', 'protected', 'static',
@@ -432,10 +437,10 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
             {/* Highlight Layer (behind) */}
             <pre
               ref={highlightRef}
-              className="absolute inset-0 font-mono resize-none m-0 overflow-hidden pointer-events-none bg-background text-foreground"
+              className="absolute inset-0 font-mono resize-none m-0 overflow-hidden pointer-events-none bg-background"
               style={{ fontSize: `${fontSize}px`, lineHeight: 1.5, padding: '0.5rem', margin: 0, top: 0, left: 0, right: 0, bottom: 0, zIndex: 0 }}
             >
-              <code className="hljs"></code>
+              <code className="hljs" style={{ color: 'inherit' }}></code>
             </pre>
 
             {/* Textarea (on top, transparent) */}

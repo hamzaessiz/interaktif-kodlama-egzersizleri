@@ -5,8 +5,12 @@
 /* Highlight.js theme customization */
 .hljs {
   background: transparent !important;
-  color: inherit !important;
   padding: 0 !important;
+  color: #333 !important;
+}
+
+.dark .hljs {
+  color: #e0e0e0 !important;
 }
 
 /* Light mode */
