@@ -6,6 +6,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { SidebarProvider } from '@/components/ui/sidebar';
 import { useToast } from '@/hooks/use-toast';
+import { PanelGroup, Panel, PanelResizeHandle } from 'react-resizable-panels';
 
 import ExerciseSidebar from '@/components/ExerciseSidebar';
 import ProgressHeader from '@/components/ProgressHeader';
@@ -585,41 +586,47 @@ function LearningPlatform() {
               )}
             </main>
           ) : (
-            <main className="flex-1 overflow-hidden p-2 sm:p-4">
-              <div className="h-full flex flex-col lg:grid lg:grid-cols-5 gap-3 sm:gap-4">
-                <div className="lg:col-span-3 flex flex-col gap-3 sm:gap-4 overflow-hidden min-h-0">
-                  <div className="flex-shrink-0 min-h-0 overflow-y-auto">
-                    <InstructionCard exercise={currentExercise} />
+            <main className="flex-1 overflow-hidden p-2 sm:p-4 h-full">
+              <PanelGroup direction="horizontal" className="h-full rounded-md border border-card-border">
+                <Panel defaultSize={60} minSize={20} collapsible className="overflow-hidden">
+                  <div className="h-full flex flex-col gap-3 sm:gap-4 overflow-hidden">
+                    <div className="flex-shrink-0 min-h-0 overflow-y-auto border-b border-card-border pb-3">
+                      <InstructionCard exercise={currentExercise} />
+                    </div>
+                    <div className="flex-1 min-h-0">
+                      <CodeEditor
+                        code={code}
+                        onChange={handleCodeChange}
+                        onRun={handleRunTests}
+                        onReset={handleResetCode}
+                        isRunning={runTestsMutation.isPending}
+                        exerciseTitle={currentExercise?.title}
+                        fullScreen={editorFullScreen}
+                        onFullScreenChange={setEditorFullScreen}
+                        variableNames={extractVariableNames(code)}
+                        showInstructions={fullScreenShowInstructions}
+                        onInstructionsToggle={setFullScreenShowInstructions}
+                        showTests={fullScreenShowTests}
+                        onTestsToggle={setFullScreenShowTests}
+                        language={currentExercise?.category?.startsWith('py_') ? 'python' : 'csharp'}
+                        consoleOutput={consoleOutput}
+                      />
+                    </div>
                   </div>
-                  <div className="flex-1 min-h-0">
-                    <CodeEditor
-                      code={code}
-                      onChange={handleCodeChange}
-                      onRun={handleRunTests}
-                      onReset={handleResetCode}
+                </Panel>
+
+                <PanelResizeHandle className="w-1 bg-border hover:bg-primary/50 transition-colors" />
+
+                <Panel defaultSize={40} minSize={15} collapsible className="overflow-hidden">
+                  <div className="h-full overflow-y-auto p-4">
+                    <TestResults
+                      testCases={testResults}
                       isRunning={runTestsMutation.isPending}
-                      exerciseTitle={currentExercise?.title}
-                      fullScreen={editorFullScreen}
-                      onFullScreenChange={setEditorFullScreen}
-                      variableNames={extractVariableNames(code)}
-                      showInstructions={fullScreenShowInstructions}
-                      onInstructionsToggle={setFullScreenShowInstructions}
-                      showTests={fullScreenShowTests}
-                      onTestsToggle={setFullScreenShowTests}
-                      language={currentExercise?.category?.startsWith('py_') ? 'python' : 'csharp'}
-                      consoleOutput={consoleOutput}
+                      hasRun={hasRun}
                     />
                   </div>
-                </div>
-
-                <div className="lg:col-span-2 overflow-hidden min-h-0">
-                  <TestResults
-                    testCases={testResults}
-                    isRunning={runTestsMutation.isPending}
-                    hasRun={hasRun}
-                  />
-                </div>
-              </div>
+                </Panel>
+              </PanelGroup>
             </main>
           )}
         </div>
