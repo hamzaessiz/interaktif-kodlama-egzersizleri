@@ -22,7 +22,8 @@ export const pythonVariablesExercises: Exercise[] = [
 # sayi = ...
 # print(sayi)`,
     testCases: [
-      { id: "t1", name: "Değişken tanımlı mı?", description: "sayi değişkeni tanımlanmalı", expected: "sayi", pattern: "sayi\\s*=" }
+      { id: "t1", name: "Değişken tanımlı mı?", description: "sayi değişkeni tanımlanmalı", expected: "sayi = 42", pattern: "sayi\\s*=\\s*42" },
+      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(sayi)", pattern: "print\\s*\\(\\s*sayi\\s*\\)" }
     ],
     status: "locked"
   },
@@ -46,7 +47,8 @@ export const pythonVariablesExercises: Exercise[] = [
 # isim = ...
 # print(isim)`,
     testCases: [
-      { id: "t1", name: "String değişkeni", description: "isim değişkeni tanımlanmalı", expected: "isim", pattern: "isim\\s*=" }
+      { id: "t1", name: "String değişkeni", description: "isim değişkeni tanımlanmalı", expected: "isim = \"Python\"", pattern: "isim\\s*=\\s*[\"']Python[\"']" },
+      { id: "t2", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print(isim)", pattern: "print\\s*\\(\\s*isim\\s*\\)" }
     ],
     status: "locked"
   },
