@@ -55,6 +55,11 @@ export function validateCSharpSyntax(code: string): SyntaxError[] {
 
     const trimmed = line.trim();
     
+    // Skip incomplete lines (being typed)
+    if (trimmed.endsWith('.') || trimmed.endsWith(',') || trimmed.endsWith('(')) {
+      continue;
+    }
+    
     // Check if statement has proper syntax
     if (trimmed.startsWith('if') && !trimmed.includes('(')) {
       errors.push({
@@ -64,7 +69,7 @@ export function validateCSharpSyntax(code: string): SyntaxError[] {
       });
     }
 
-    // Check for missing semicolon
+    // Check for missing semicolon (but not for incomplete lines)
     if (trimmed.length > 0 && 
         !trimmed.endsWith('{') && 
         !trimmed.endsWith('}') && 
@@ -111,14 +116,6 @@ export function validateCSharpSyntax(code: string): SyntaxError[] {
     errors.push({
       line: lines.length,
       message: `Dengeli olmayan { ve }`,
-      severity: 'error'
-    });
-  }
-
-  if (!code.includes('static void Main') && !code.includes('static async Task Main')) {
-    errors.push({
-      line: 1,
-      message: "Program 'static void Main()' metodunu içermelidir",
       severity: 'error'
     });
   }

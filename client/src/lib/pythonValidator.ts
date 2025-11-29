@@ -16,6 +16,11 @@ export function validatePythonSyntax(code: string): SyntaxError[] {
 
     // Skip empty lines and comments
     if (!trimmed || trimmed.startsWith('#')) continue;
+    
+    // Skip incomplete lines (being typed)
+    if (trimmed.endsWith('.') || trimmed.endsWith(',') || trimmed.endsWith('(')) {
+      continue;
+    }
 
     // Check for multiline strings
     const tripleQuotes = (line.match(/"""/g) || []).length;

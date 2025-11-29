@@ -10,11 +10,11 @@ const csharpSuggestions = [
   'void', 'int', 'string', 'bool', 'double', 'float', 'char', 'var', 'const',
   'if', 'else', 'switch', 'case', 'default', 'break', 'continue', 'return',
   'for', 'foreach', 'while', 'do', 'in', 'new', 'true', 'false', 'null',
-  'Console.WriteLine', 'Console.Write', 'Console.ReadLine',
+  'Console.WriteLine', 'Console.Write', 'Console.ReadLine', 'Console.Read',
   'int.Parse', 'Convert.ToInt32', 'Convert.ToDouble',
-  'Console', 'WriteLine', 'Write', 'ReadLine',
+  'Console', 'WriteLine', 'Write', 'ReadLine', 'Read',
   'Parse', 'ToString', 'Convert', 'System', 'Math',
-  'Array', 'List', 'String', 'Random',
+  'Array', 'List', 'String', 'Random', 'Length',
 ];
 
 const pythonSuggestions = [
@@ -77,13 +77,23 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
     const lower = word.toLowerCase();
     const suggestionList = language === 'python' ? pythonSuggestions : csharpSuggestions;
     const allSuggestions = [...suggestionList, ...variableNames];
+    
+    // Filter: match anywhere in the word or starts with
     return allSuggestions
-      .filter(s => s.toLowerCase().startsWith(lower))
+      .filter(s => s.toLowerCase().includes(lower) || s.toLowerCase().startsWith(lower))
       .sort((a, b) => {
-        if (a.toLowerCase() === lower) return -1;
-        if (b.toLowerCase() === lower) return 1;
-        if (a.includes('.') && !b.includes('.')) return -1;
-        if (!a.includes('.') && b.includes('.')) return 1;
+        const aLower = a.toLowerCase();
+        const bLower = b.toLowerCase();
+        
+        // Exact match first
+        if (aLower === lower) return -1;
+        if (bLower === lower) return 1;
+        
+        // Starts with match second
+        if (aLower.startsWith(lower) && !bLower.startsWith(lower)) return -1;
+        if (!aLower.startsWith(lower) && bLower.startsWith(lower)) return 1;
+        
+        // Then prioritize shorter (more specific) matches
         return a.length - b.length;
       });
   }, [variableNames, language]);
@@ -296,17 +306,25 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
     const pos = textarea.selectionStart;
     let start = pos;
     
+    // Extract word including dots (for Console.WriteLine, etc)
     while (start > 0 && /[a-zA-Z0-9_.]/.test(text[start - 1])) {
       start--;
     }
     
-    const word = text.substring(start, pos);
-    const filtered = getFilteredSuggestions(word);
+    const word = text.substring(start, pos).trim();
     
-    if (filtered.length > 0) {
-      setSuggestions(filtered);
-      setSelectedSuggestionIndex(0);
-      setSuggestionPosition(calculateSuggestionPosition());
+    // Only show suggestions if word has at least 1 char (show all suggestions for just entered ".")
+    if (word.length > 0) {
+      const filtered = getFilteredSuggestions(word);
+      
+      if (filtered.length > 0) {
+        setSuggestions(filtered);
+        setSelectedSuggestionIndex(0);
+        setSuggestionPosition(calculateSuggestionPosition());
+      } else {
+        setSuggestions([]);
+        setSelectedSuggestionIndex(-1);
+      }
     } else {
       setSuggestions([]);
       setSelectedSuggestionIndex(-1);
