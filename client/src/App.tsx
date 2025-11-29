@@ -706,54 +706,51 @@ function LearningPlatform() {
           )}
         </div>
       </div>
-    </SidebarProvider>
 
-        <SuccessModal
-          open={showSuccess}
-          onClose={() => setShowSuccess(false)}
-          onNextExercise={handleNextExercise}
-          onReview={() => setShowSuccess(false)}
-          exerciseTitle={currentExercise.title}
-          hasNextExercise={!!getNextExerciseId()}
-        />
+      <SuccessModal
+        open={showSuccess}
+        onClose={() => setShowSuccess(false)}
+        onNextExercise={handleNextExercise}
+        onReview={() => setShowSuccess(false)}
+        exerciseTitle={currentExercise.title}
+        hasNextExercise={!!getNextExerciseId()}
+      />
 
-        <Dashboard
-          open={showDashboard}
-          onClose={() => setShowDashboard(false)}
-          onContinue={handleContinueCategory}
-          progressData={progressData}
-        />
+      <Dashboard
+        open={showDashboard}
+        onClose={() => setShowDashboard(false)}
+        onContinue={handleContinueCategory}
+        progressData={progressData}
+      />
 
-        {showInputModal && inputPrompts.length > 0 && (
-          <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
-            <div className="bg-card border border-border rounded-lg p-6 shadow-lg max-w-sm mx-4">
-              <p className="text-xs text-muted-foreground mb-2">Input {currentInputIndex + 1}/{inputPrompts.length}</p>
-              <p className="text-sm font-medium mb-3">{inputPrompts[currentInputIndex]?.prompt || 'Değer girin:'}</p>
-              <input
-                type="text"
-                value={inputPrompts[currentInputIndex]?.value || ''}
-                onChange={(e) => {
-                  const updated = [...inputPrompts];
-                  updated[currentInputIndex].value = e.target.value;
-                  setInputPrompts(updated);
-                }}
-                onKeyDown={(e) => e.key === 'Enter' && handleSubmitInput()}
-                autoFocus
-                className="w-full px-3 py-2 border border-border rounded-md bg-background text-sm mb-4 focus:outline-none focus:ring-2 focus:ring-primary"
-                data-testid="input-console-value"
-              />
-              <button
-                onClick={handleSubmitInput}
-                className="w-full px-3 py-2 bg-primary text-primary-foreground rounded-md text-sm font-medium hover:opacity-90"
-                data-testid="button-submit-input"
-              >
-                {currentInputIndex + 1 >= inputPrompts.length ? 'Çalıştır' : 'Sonraki'}
-              </button>
-            </div>
+      {showInputModal && inputPrompts.length > 0 && (
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+          <div className="bg-card border border-border rounded-lg p-6 shadow-lg max-w-sm mx-4">
+            <p className="text-xs text-muted-foreground mb-2">Input {currentInputIndex + 1}/{inputPrompts.length}</p>
+            <p className="text-sm font-medium mb-3">{inputPrompts[currentInputIndex]?.prompt || 'Değer girin:'}</p>
+            <input
+              type="text"
+              value={inputPrompts[currentInputIndex]?.value || ''}
+              onChange={(e) => {
+                const updated = [...inputPrompts];
+                updated[currentInputIndex].value = e.target.value;
+                setInputPrompts(updated);
+              }}
+              onKeyDown={(e) => e.key === 'Enter' && handleSubmitInput()}
+              autoFocus
+              className="w-full px-3 py-2 border border-border rounded-md bg-background text-sm mb-4 focus:outline-none focus:ring-2 focus:ring-primary"
+              data-testid="input-console-value"
+            />
+            <button
+              onClick={handleSubmitInput}
+              className="w-full px-3 py-2 bg-primary text-primary-foreground rounded-md text-sm font-medium hover:opacity-90"
+              data-testid="button-submit-input"
+            >
+              {currentInputIndex + 1 >= inputPrompts.length ? 'Çalıştır' : 'Sonraki'}
+            </button>
           </div>
-        )}
-
-      </div>
+        </div>
+      )}
     </SidebarProvider>
   );
 }
