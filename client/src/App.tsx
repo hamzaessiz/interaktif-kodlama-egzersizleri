@@ -580,85 +580,76 @@ function LearningPlatform() {
           />
 
           {editorFullScreen ? (
-            <main className="flex-1 overflow-hidden flex gap-3 h-full">
-              {/* Editor - Full size or with right panel */}
-              <div className="flex-1 h-full flex flex-col min-w-0">
-                <CodeEditor
-                  code={code}
-                  onChange={handleCodeChange}
-                  onRun={handleRunTests}
-                  onReset={handleResetCode}
-                  isRunning={runTestsMutation.isPending}
-                  exerciseTitle={currentExercise?.title}
-                  fullScreen={true}
-                  onFullScreenChange={setEditorFullScreen}
-                  variableNames={extractVariableNames(code)}
-                  showInstructions={fullScreenShowInstructions}
-                  onInstructionsToggle={setFullScreenShowInstructions}
-                  showTests={fullScreenShowTests}
-                  onTestsToggle={setFullScreenShowTests}
-                  language={currentExercise?.category?.startsWith('py_') ? 'python' : 'csharp'}
-                  consoleOutput={consoleOutput}
-                />
+            <main className="flex-1 overflow-hidden flex flex-col gap-3 h-full">
+              {/* Top: Editor and optional right panel */}
+              <div className="flex-1 overflow-hidden flex gap-3 min-h-0">
+                {/* Editor */}
+                <div className="flex-1 h-full flex flex-col min-w-0">
+                  <CodeEditor
+                    code={code}
+                    onChange={handleCodeChange}
+                    onRun={handleRunTests}
+                    onReset={handleResetCode}
+                    isRunning={runTestsMutation.isPending}
+                    exerciseTitle={currentExercise?.title}
+                    fullScreen={true}
+                    onFullScreenChange={setEditorFullScreen}
+                    variableNames={extractVariableNames(code)}
+                    showInstructions={fullScreenShowInstructions}
+                    onInstructionsToggle={setFullScreenShowInstructions}
+                    showTests={fullScreenShowTests}
+                    onTestsToggle={setFullScreenShowTests}
+                    language={currentExercise?.category?.startsWith('py_') ? 'python' : 'csharp'}
+                    consoleOutput={consoleOutput}
+                  />
+                </div>
+
+                {/* Right Panel - Tests and Instructions (Optional) */}
+                {(fullScreenShowTests || fullScreenShowInstructions) && (
+                  <div className="flex-shrink-0 w-96 h-full overflow-y-auto border border-card-border rounded-md bg-card flex flex-col">
+                    {fullScreenShowInstructions && (
+                      <div className="flex-1 overflow-y-auto border-b border-card-border p-4">
+                        <div className="flex items-center justify-between mb-3 pb-2">
+                          <h3 className="font-semibold text-sm">Görevler</h3>
+                          <button
+                            onClick={() => setFullScreenShowInstructions(false)}
+                            className="text-xs px-2 py-1 hover:bg-sidebar/50 rounded"
+                            data-testid="button-close-instructions"
+                          >
+                            ✕
+                          </button>
+                        </div>
+                        <InstructionCard exercise={currentExercise} />
+                      </div>
+                    )}
+                    
+                    {fullScreenShowTests && (
+                      <div className="flex-1 overflow-y-auto p-4">
+                        <div className="flex items-center justify-between mb-3 pb-2">
+                          <h3 className="font-semibold text-sm">Testler</h3>
+                          <button
+                            onClick={() => setFullScreenShowTests(false)}
+                            className="text-xs px-2 py-1 hover:bg-sidebar/50 rounded"
+                            data-testid="button-close-tests"
+                          >
+                            ✕
+                          </button>
+                        </div>
+                        <TestResults
+                          testCases={testResults}
+                          isRunning={runTestsMutation.isPending}
+                          hasRun={hasRun}
+                        />
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
 
-              {/* Right Panel - Tests, Instructions, and Console */}
-              {(fullScreenShowTests || fullScreenShowInstructions || true) && (
-                <PanelGroup direction="vertical" className="flex-shrink-0 w-96 h-full border border-card-border rounded-md bg-card overflow-hidden">
-                  {fullScreenShowInstructions && (
-                    <>
-                      <Panel defaultSize={50} minSize={20} collapsible>
-                        <div className="h-full flex flex-col overflow-hidden">
-                          <div className="flex items-center justify-between mb-3 pb-2 px-4 pt-4 flex-shrink-0">
-                            <h3 className="font-semibold text-sm">Görevler</h3>
-                            <button
-                              onClick={() => setFullScreenShowInstructions(false)}
-                              className="text-xs px-2 py-1 hover:bg-sidebar/50 rounded"
-                              data-testid="button-close-instructions"
-                            >
-                              ✕
-                            </button>
-                          </div>
-                          <div className="flex-1 overflow-y-auto px-4">
-                            <InstructionCard exercise={currentExercise} />
-                          </div>
-                        </div>
-                      </Panel>
-                      {fullScreenShowTests && <PanelResizeHandle className="h-1 bg-border hover:bg-primary/50 transition-colors" />}
-                    </>
-                  )}
-                  
-                  {fullScreenShowTests && (
-                    <>
-                      <Panel defaultSize={50} minSize={20} collapsible>
-                        <div className="h-full flex flex-col overflow-hidden">
-                          <div className="flex items-center justify-between mb-3 pb-2 px-4 pt-4 flex-shrink-0">
-                            <h3 className="font-semibold text-sm">Testler</h3>
-                            <button
-                              onClick={() => setFullScreenShowTests(false)}
-                              className="text-xs px-2 py-1 hover:bg-sidebar/50 rounded"
-                              data-testid="button-close-tests"
-                            >
-                              ✕
-                            </button>
-                          </div>
-                          <div className="flex-1 overflow-y-auto px-4">
-                            <TestResults
-                              testCases={testResults}
-                              isRunning={runTestsMutation.isPending}
-                              hasRun={hasRun}
-                            />
-                          </div>
-                        </div>
-                      </Panel>
-                    </>
-                  )}
-
-                  <Panel defaultSize={25} minSize={15} collapsible>
-                    <ConsolePanel output={consoleOutput} isRunning={runTestsMutation.isPending} />
-                  </Panel>
-                </PanelGroup>
-              )}
+              {/* Bottom: Console Panel */}
+              <div className="flex-shrink-0 h-32 border-t border-card-border rounded-md bg-card overflow-hidden">
+                <ConsolePanel output={consoleOutput} isRunning={runTestsMutation.isPending} />
+              </div>
             </main>
           ) : (
             <main className="flex-1 overflow-hidden p-2 sm:p-4 h-full">
