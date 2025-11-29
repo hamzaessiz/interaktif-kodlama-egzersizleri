@@ -61,7 +61,10 @@ function evaluateSimpleExpression(expr: string, language: 'python' | 'csharp'): 
     if (/^[\d\s\(\)\+\-\*\/%<>=!&|.]+$/.test(jsExpr)) {
       const result = Function('"use strict"; return (' + jsExpr + ')')();
       if (typeof result === 'boolean') {
-        return result ? 'True' : 'False';
+        // C# uses lowercase true/false, Python uses uppercase True/False
+        return language === 'csharp' 
+          ? (result ? 'true' : 'false')
+          : (result ? 'True' : 'False');
       } else if (typeof result === 'number') {
         return String(result);
       }
