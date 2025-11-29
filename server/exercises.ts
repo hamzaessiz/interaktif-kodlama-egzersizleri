@@ -15,7 +15,7 @@ export const exercises = allExercises;
 function validatePythonSyntax(code: string): string | null {
   const lines = code.split('\n');
   let definedVars = new Set<string>();
-  let indentStack: number[] = [0];
+  let expectedIndent = 0;
   
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
@@ -24,17 +24,36 @@ function validatePythonSyntax(code: string): string | null {
     // Skip empty lines and comments
     if (!trimmed || trimmed.startsWith('#')) continue;
     
-    // Check indentation (must be multiples of 4 spaces)
+    // Get current indentation
     const indent = line.match(/^(\s*)/)?.[1]?.length || 0;
-    if (line.length > 0 && line[0] === ' ') {
-      if (indent % 4 !== 0) {
-        return `Line ${i + 1}: IndentationError: unexpected indent`;
-      }
+    
+    // Check indentation (must be multiples of 4 spaces)
+    if (line.length > 0 && line[0] === ' ' && indent % 4 !== 0) {
+      return `Line ${i + 1}: IndentationError: unexpected indent`;
+    }
+    
+    // Check if indentation is less than expected (missing colon or block)
+    if (indent < expectedIndent && expectedIndent > 0) {
+      // Dedent occurred - check if it's valid
+      expectedIndent = Math.floor(indent / 4) * 4;
+    }
+    
+    // If current line should be indented but isn't
+    if (expectedIndent > indent && expectedIndent > 0) {
+      return `Line ${i + 1}: IndentationError: expected an indented block`;
     }
     
     // Check for missing colon on control structures
     if (/^(if|elif|else|for|while|def|class)\b/.test(trimmed) && !trimmed.endsWith(':')) {
       return `Line ${i + 1}: SyntaxError: missing colon`;
+    }
+    
+    // If this line ends with colon, next non-empty line must be indented
+    if (trimmed.endsWith(':')) {
+      expectedIndent = indent + 4;
+    } else if (indent <= expectedIndent - 4 && expectedIndent > 0) {
+      // Check if we're at same or less indent than block start (valid dedent)
+      expectedIndent = 0;
     }
     
     // Track variable definitions
