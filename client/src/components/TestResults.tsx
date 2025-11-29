@@ -21,6 +21,12 @@ function TestCaseItem({ testCase, hasRun }: { testCase: TestCase; hasRun: boolea
     return <X className="w-4 h-4 text-destructive" />;
   };
 
+  const getTestStatusColor = () => {
+    if (!hasRun) return 'border-border bg-card';
+    if (testCase.passed) return 'border-chart-2/30 bg-chart-2/5';
+    return 'border-destructive/30 bg-destructive/5';
+  };
+
   const getStatusBadge = () => {
     if (!hasRun) {
       return <Badge variant="secondary" className="text-xs">Bekliyor</Badge>;
@@ -33,13 +39,7 @@ function TestCaseItem({ testCase, hasRun }: { testCase: TestCase; hasRun: boolea
 
   return (
     <div 
-      className={`p-2 sm:p-4 rounded-md border text-xs sm:text-sm ${
-        !hasRun 
-          ? 'border-border bg-card' 
-          : testCase.passed 
-            ? 'border-chart-2/30 bg-chart-2/5' 
-            : 'border-destructive/30 bg-destructive/5'
-      }`}
+      className={`p-2 sm:p-4 rounded-md border text-xs sm:text-sm ${getTestStatusColor()}`}
       data-testid={`test-result-${testCase.id}`}
     >
       <div className="flex items-start justify-between gap-2">
@@ -55,13 +55,9 @@ function TestCaseItem({ testCase, hasRun }: { testCase: TestCase; hasRun: boolea
 
       {hasRun && !testCase.passed && (
         <div className="mt-2 ml-6 sm:ml-7 space-y-2">
-          <div className="p-2 bg-background rounded border border-border text-xs overflow-x-auto">
-            <p className="text-muted-foreground mb-1">Beklenen:</p>
-            <code className="text-xs font-mono text-chart-2 break-words">{testCase.expected}</code>
-          </div>
           {testCase.actual && (
             <div className="p-2 bg-background rounded border border-border text-xs overflow-x-auto">
-              <p className="text-muted-foreground mb-1">Sonuç:</p>
+              <p className="text-muted-foreground mb-1">Hata Detayları:</p>
               <code className="text-xs font-mono text-destructive break-words">{testCase.actual}</code>
             </div>
           )}
