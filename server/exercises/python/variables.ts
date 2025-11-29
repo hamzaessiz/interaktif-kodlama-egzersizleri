@@ -423,9 +423,9 @@ export const pythonVariablesExercises: Exercise[] = [
 # parça = ...
 # print(parça)`,
     testCases: [
-      { id: "t1", name: "Slice kullanıldı mı?", description: "Slice operatörü kullanılmalı", expected: "[:]", pattern: "\\[.*?:\\d*.*?\\]" },
-      { id: "t2", name: "Atama yapıldı mı?", description: "Slice sonucu atanmalı", expected: "=", pattern: "\\s*=\\s*rakamlar\\s*\\[" },
-      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
+      { id: "t1", name: "Slice kullanıldı mı?", description: "Slice operatörü kullanılmalı", expected: "[:]", pattern: "\\[.*:.*\\]" },
+      { id: "t2", name: "Atama yapıldı mı?", description: "Slice sonucu atanmalı", expected: "=", pattern: "= *rakamlar *\\[" },
+      { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print *\\(" }
     ],
     status: "locked"
   },
