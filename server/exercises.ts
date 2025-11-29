@@ -12,11 +12,14 @@ export const allExercises: Exercise[] = [
 export const exercises = allExercises;
 
 // Helper functions
-export function validateCode(code: string, testCases: any[]): boolean {
-  return testCases.every((test) => {
-    const pattern = new RegExp(test.pattern, "gi");
-    return pattern.test(code);
-  });
+export function validateCode(exerciseId: string, code: string) {
+  const exercise = getExerciseById(exerciseId);
+  if (!exercise) return [];
+  
+  return exercise.testCases.map((test) => ({
+    ...test,
+    passed: new RegExp(test.pattern, "gi").test(code)
+  }));
 }
 
 export function getExerciseById(id: string): Exercise | undefined {
