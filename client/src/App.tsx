@@ -511,15 +511,17 @@ function LearningPlatform() {
 
   return (
     <SidebarProvider style={sidebarStyle}>
-      <div className={`flex h-screen w-full bg-background ${layoutConfig.sidebarPosition === 'right' ? 'flex-row-reverse' : ''}`}>
-        <ExerciseSidebar
-          exercises={exercises}
-          currentExerciseId={currentExerciseId || ''}
-          onSelectExercise={handleSelectExercise}
-          username={username}
-          onLogout={handleLogout}
-          selectedLanguages={selectedLanguages}
-        />
+      <div className="flex h-screen w-full bg-background">
+        {layoutConfig.sidebarPosition === 'left' && (
+          <ExerciseSidebar
+            exercises={exercises}
+            currentExerciseId={currentExerciseId || ''}
+            onSelectExercise={handleSelectExercise}
+            username={username}
+            onLogout={handleLogout}
+            selectedLanguages={selectedLanguages}
+          />
+        )}
 
         <div className="flex flex-col flex-1 overflow-hidden w-full">
           <ProgressHeader
@@ -703,6 +705,17 @@ function LearningPlatform() {
             </main>
           )}
         </div>
+
+        {layoutConfig.sidebarPosition === 'right' && (
+          <ExerciseSidebar
+            exercises={exercises}
+            currentExerciseId={currentExerciseId || ''}
+            onSelectExercise={handleSelectExercise}
+            username={username}
+            onLogout={handleLogout}
+            selectedLanguages={selectedLanguages}
+          />
+        )}
       </div>
 
       <SuccessModal
