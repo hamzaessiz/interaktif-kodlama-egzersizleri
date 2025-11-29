@@ -699,13 +699,7 @@ function LearningPlatform() {
                       />
                     </Panel>
 
-                    <div 
-                      onDoubleClick={() => {
-                        setLayoutConfig({ ...layoutConfig, panelSizes: { ...layoutConfig.panelSizes, editor: 50, console: 50 } });
-                      }}
-                    >
-                      <PanelResizeHandle className="h-1 bg-border hover:bg-primary/50 transition-colors cursor-row-resize" />
-                    </div>
+                    <PanelResizeHandle className="h-1 bg-border hover:bg-primary/50 transition-colors cursor-row-resize" />
 
                     {/* Console Panel */}
                     <Panel 
@@ -718,13 +712,7 @@ function LearningPlatform() {
                   </PanelGroup>
                 </Panel>
 
-                <div 
-                  onDoubleClick={() => {
-                    setLayoutConfig({ ...layoutConfig, panelSizes: { ...layoutConfig.panelSizes, left: 50, tests: 50 } });
-                  }}
-                >
-                  <PanelResizeHandle className="w-1 bg-border hover:bg-primary/50 transition-colors cursor-col-resize" />
-                </div>
+                <PanelResizeHandle className="w-1 bg-border hover:bg-primary/50 transition-colors cursor-col-resize" />
 
                 {/* Right Panel Group - Vertical: Instructions, Tests */}
                 <Panel 
@@ -755,13 +743,7 @@ function LearningPlatform() {
                       </div>
                     </Panel>
 
-                    <div 
-                      onDoubleClick={() => {
-                        setLayoutConfig({ ...layoutConfig, panelSizes: { ...layoutConfig.panelSizes, instructions: 50, tests: 50 } });
-                      }}
-                    >
-                      <PanelResizeHandle className="h-1 bg-border hover:bg-primary/50 transition-colors cursor-row-resize" />
-                    </div>
+                    <PanelResizeHandle className="h-1 bg-border hover:bg-primary/50 transition-colors cursor-row-resize" />
 
                     {/* Tests Panel */}
                     <Panel 
