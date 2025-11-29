@@ -71,6 +71,18 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const highlightRef = useRef<HTMLDivElement>(null);
 
+  const highlightCode = useCallback((code: string) => {
+    if (!highlightRef.current) return;
+    
+    try {
+      const result = hljs.highlight(code, { language: language || 'csharp', ignoreIllegals: true });
+      highlightRef.current.innerHTML = result.value;
+    } catch (err) {
+      console.error('Highlight error:', err);
+      highlightRef.current.textContent = code;
+    }
+  }, [language]);
+
   useEffect(() => {
     setLineCount(code.split('\n').length);
     if (language === 'python') {
@@ -78,11 +90,8 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
     } else {
       setSyntaxErrors(validateCSharpSyntax(code));
     }
-  }, [code, language]);
-
-  useEffect(() => {
     highlightCode(code);
-  }, [code, highlightCode]);
+  }, [code, language, highlightCode]);
 
   const getFilteredSuggestions = useCallback((word: string) => {
     if (word.length < 1) return [];
@@ -308,18 +317,6 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
       }
     }, 0);
   }, [onChange]);
-
-  const highlightCode = useCallback((code: string) => {
-    if (!highlightRef.current) return;
-    
-    try {
-      const result = hljs.highlight(code, { language: language || 'csharp', ignoreIllegals: true });
-      highlightRef.current.innerHTML = result.value;
-    } catch (err) {
-      console.error('Highlight error:', err);
-      highlightRef.current.textContent = code;
-    }
-  }, [language]);
 
   const handleInputChange = useCallback((e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const newCode = e.currentTarget.value;
