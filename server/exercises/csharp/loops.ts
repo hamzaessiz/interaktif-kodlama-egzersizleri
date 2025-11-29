@@ -27,7 +27,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "for var mı?", description: "for", expected: "for", pattern: "for\\s*\\(" }
+      { id: "t1", name: "for döngüsü var mı?", description: "for (int i = 1; i <= 5; i++)", expected: "for", pattern: "for\\s*\\(.*i.*=.*1.*;" },
+      { id: "t2", name: "Döngü şartı var mı?", description: "i <= 5 koşulu", expected: "<=", pattern: "i\\s*<=\\s*5" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile yazdırma", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -56,7 +58,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "i-- var mı?", description: "i--", expected: "--", pattern: "--" }
+      { id: "t1", name: "i-- operatörü var mı?", description: "for (int i = 5; i >= 1; i--)", expected: "--", pattern: "i--" },
+      { id: "t2", name: "Döngü şartı var mı?", description: "i >= 1 koşulu", expected: ">=", pattern: "i\\s*>=\\s*1" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile yazdırma", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -85,7 +89,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "while var mı?", description: "while", expected: "while", pattern: "while\\s*\\(" }
+      { id: "t1", name: "while döngüsü var mı?", description: "while (i <= 5)", expected: "while", pattern: "while\\s*\\(" },
+      { id: "t2", name: "Sayaç güncelleniyor mu?", description: "i++ veya i = i + 1", expected: "++", pattern: "i\\+\\+|i\\s*=\\s*i\\s*\\+\\s*1" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile yazdırma", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -114,7 +120,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "do var mı?", description: "do", expected: "do", pattern: "do\\s*\\{" }
+      { id: "t1", name: "do-while var mı?", description: "do { } while", expected: "do", pattern: "do\\s*\\{" },
+      { id: "t2", name: "while koşulu var mı?", description: "while (koşul)", expected: "while", pattern: "while\\s*\\(" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile yazdırma", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },

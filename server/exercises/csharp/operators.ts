@@ -30,7 +30,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "+operatörü var mı?", description: "a + b", expected: "+", pattern: "a\\s*\\+\\s*b" }
+      { id: "t1", name: "+ operatörü var mı?", description: "a + b ile toplama", expected: "+", pattern: "a\\s*\\+\\s*b" },
+      { id: "t2", name: "Değişkenlere değer atandı mı?", description: "a ve b tanımlandı", expected: "int a = 5", pattern: "int\\s+a\\s*=\\s*5.*int\\s+b\\s*=\\s*3" },
+      { id: "t3", name: "Sonuç yazdırılıyor mu?", description: "Console.WriteLine ile sonuç", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -62,7 +64,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "- operatörü var mı?", description: "a - b", expected: "-", pattern: "a\\s*-\\s*b" }
+      { id: "t1", name: "- operatörü var mı?", description: "a - b ile çıkarma", expected: "-", pattern: "a\\s*-\\s*b" },
+      { id: "t2", name: "Değişkenlere değer atandı mı?", description: "a ve b tanımlandı", expected: "int a = 10", pattern: "int\\s+a\\s*=\\s*10.*int\\s+b\\s*=\\s*3" },
+      { id: "t3", name: "Sonuç yazdırılıyor mu?", description: "Console.WriteLine ile sonuç", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -94,7 +98,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "* operatörü var mı?", description: "a * b", expected: "*", pattern: "a\\s*\\*\\s*b" }
+      { id: "t1", name: "* operatörü var mı?", description: "a * b ile çarpma", expected: "*", pattern: "a\\s*\\*\\s*b" },
+      { id: "t2", name: "Değişkenlere değer atandı mı?", description: "a ve b tanımlandı", expected: "int a = 4", pattern: "int\\s+a\\s*=\\s*4.*int\\s+b\\s*=\\s*5" },
+      { id: "t3", name: "Sonuç yazdırılıyor mu?", description: "Console.WriteLine ile sonuç", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -126,7 +132,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "/ operatörü var mı?", description: "a / b", expected: "/", pattern: "a\\s*/\\s*b" }
+      { id: "t1", name: "/ operatörü var mı?", description: "a / b ile bölme", expected: "/", pattern: "a\\s*/\\s*b" },
+      { id: "t2", name: "Değişkenlere değer atandı mı?", description: "a ve b tanımlandı", expected: "int a = 20", pattern: "int\\s+a\\s*=\\s*20.*int\\s+b\\s*=\\s*4" },
+      { id: "t3", name: "Sonuç yazdırılıyor mu?", description: "Console.WriteLine ile sonuç", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -158,7 +166,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "% operatörü var mı?", description: "a % b", expected: "%", pattern: "a\\s*%\\s*b" }
+      { id: "t1", name: "% operatörü var mı?", description: "a % b ile mod işlemi", expected: "%", pattern: "a\\s*%\\s*b" },
+      { id: "t2", name: "Değişkenlere değer atandı mı?", description: "a ve b tanımlandı", expected: "int a = 17", pattern: "int\\s+a\\s*=\\s*17.*int\\s+b\\s*=\\s*5" },
+      { id: "t3", name: "Sonuç yazdırılıyor mu?", description: "Console.WriteLine ile sonuç", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },

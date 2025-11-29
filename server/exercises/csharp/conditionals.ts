@@ -27,7 +27,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "if var mı?", description: "if", expected: "if", pattern: "if\\s*\\(" }
+      { id: "t1", name: "if koşulu var mı?", description: "if (sayi > 5)", expected: "if", pattern: "if\\s*\\(\\s*sayi\\s*>\\s*5\\s*\\)" },
+      { id: "t2", name: "Değişken tanımlı mı?", description: "int sayi = 10", expected: "int sayi = 10", pattern: "int\\s+sayi\\s*=\\s*10" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile mesaj", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -56,8 +58,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "if var mı?", description: "if", expected: "if", pattern: "if\\s*\\(" },
-      { id: "t2", name: "else var mı?", description: "else", expected: "else", pattern: "\\}\\s*else" }
+      { id: "t1", name: "if koşulu var mı?", description: "if (sayi > 5)", expected: "if", pattern: "if\\s*\\(\\s*sayi\\s*>\\s*5\\s*\\)" },
+      { id: "t2", name: "else bloğu var mı?", description: "else bloğu", expected: "else", pattern: "\\}\\s*else\\s*\\{" },
+      { id: "t3", name: "Mesajlar yazdırılıyor mu?", description: "Console.WriteLine kullanımı", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -86,7 +89,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "== var mı?", description: "sayi == 0", expected: "==", pattern: "sayi\\s*==\\s*0" }
+      { id: "t1", name: "== operatörü var mı?", description: "sayi == 0", expected: "==", pattern: "sayi\\s*==\\s*0" },
+      { id: "t2", name: "Değişken tanımlı mı?", description: "int sayi = 0", expected: "int sayi = 0", pattern: "int\\s+sayi\\s*=\\s*0" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile mesaj", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -115,7 +120,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "koşul var mı?", description: "if", expected: "if", pattern: "if\\s*\\(" }
+      { id: "t1", name: "if-else koşulu var mı?", description: "if (sayi > 0) ... else", expected: "if", pattern: "if\\s*\\(\\s*sayi\\s*>\\s*0\\s*\\)" },
+      { id: "t2", name: "else bloğu var mı?", description: "else bloğu", expected: "else", pattern: "\\}\\s*else" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine kullanımı", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -144,7 +151,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: ">= var mı?", description: "yas >= 18", expected: ">=", pattern: "yas\\s*>=\\s*18" }
+      { id: "t1", name: ">= operatörü var mı?", description: "yas >= 18", expected: ">=", pattern: "yas\\s*>=\\s*18" },
+      { id: "t2", name: "Değişken tanımlı mı?", description: "int yas = 18", expected: "int yas = 18", pattern: "int\\s+yas\\s*=\\s*18" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile mesaj", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
