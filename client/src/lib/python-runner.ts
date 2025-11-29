@@ -2,18 +2,49 @@ import type { PyodideInterface } from 'pyodide';
 
 let pyodideReady: PyodideInterface | null = null;
 let pyodidePromise: Promise<PyodideInterface | null> | null = null;
-let inputQueue: { prompt: string; resolve: (value: string) => void }[] = [];
-let inputCallback: ((prompt: string) => Promise<string>) | null = null;
 
-export function setInputCallback(callback: (prompt: string) => Promise<string>) {
-  inputCallback = callback;
+/**
+ * Extract all input() calls from Python code
+ * Returns array of { prompt, index }
+ */
+export function extractInputStatements(code: string): Array<{ prompt: string; originalMatch: string; index: number }> {
+  const inputs: Array<{ prompt: string; originalMatch: string; index: number }> = [];
+  
+  // Match input() calls: input("prompt"), input('prompt'), input(), etc.
+  const inputRegex = /input\s*\(\s*(['"']?)([^'"]*?)\1\s*\)/g;
+  let match;
+  
+  while ((match = inputRegex.exec(code)) !== null) {
+    const prompt = match[2] || '';
+    inputs.push({
+      prompt: prompt,
+      originalMatch: match[0],
+      index: match.index
+    });
+  }
+  
+  return inputs;
 }
 
-export async function provideInput(value: string) {
-  if (inputQueue.length > 0) {
-    const { resolve } = inputQueue.shift()!;
-    resolve(value);
-  }
+/**
+ * Replace input() calls with provided values
+ */
+export function replaceInputStatements(code: string, values: string[]): string {
+  let result = code;
+  const inputRegex = /input\s*\(\s*(['"']?)([^'"]*?)\1\s*\)/g;
+  let valueIndex = 0;
+  
+  result = result.replace(inputRegex, () => {
+    if (valueIndex < values.length) {
+      const value = values[valueIndex++];
+      // Escape quotes in value if needed
+      const escaped = value.replace(/'/g, "\\'");
+      return `'${escaped}'`;
+    }
+    return "''";
+  });
+  
+  return result;
 }
 
 /**
@@ -50,7 +81,8 @@ async function initPyodide(): Promise<PyodideInterface> {
 
 
 /**
- * Run Python code and capture output with async input support
+ * Run Python code and capture output
+ * Note: input() calls must be replaced BEFORE sending to this function
  */
 export async function runPythonCode(code: string): Promise<{
   output: string;
@@ -62,11 +94,10 @@ export async function runPythonCode(code: string): Promise<{
     // Capture print output
     let capturedOutput = '';
     
-    // Create async-friendly input handler that works with Pyodide + JS interop
+    // Setup Python environment with print override
     pyodide.runPython(`
 import sys
 from io import StringIO
-import js
 
 _output = StringIO()
 sys.stdout = _output
@@ -75,32 +106,9 @@ def print(*args, **kwargs):
     sep = kwargs.get('sep', ' ')
     end = kwargs.get('end', '\\n')
     _output.write(sep.join(str(arg) for arg in args) + end)
-
-async def input(prompt=''):
-    # Show prompt in output  
-    if prompt:
-        print(prompt, end='')
-    
-    # Call JS function to handle input via modal
-    if hasattr(js, '_inputFunction'):
-        result = await js._inputFunction(prompt)
-        return result
-    
-    return ''
 `);
     
-    // Set the input function that will be called from Python
-    (window as any)._inputFunction = async (prompt: string) => {
-      return new Promise<string>((resolve) => {
-        inputQueue.push({ prompt, resolve });
-        // Trigger callback so React can show modal
-        if (inputCallback) {
-          inputCallback(prompt).then(resolve);
-        }
-      });
-    };
-    
-    // Run user code
+    // Run user code (with input() replaced by string values)
     await pyodide.runPythonAsync(code);
     
     // Get captured output

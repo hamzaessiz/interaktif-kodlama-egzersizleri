@@ -19,7 +19,7 @@ import AdminPanel from '@/pages/AdminPanel';
 
 import { fetchExercises, runTests, fetchProgress, saveCode, type ProgressData } from '@/lib/api';
 import { extractConsoleOutput } from '@/lib/consoleCapture';
-import { runPythonCode, setInputCallback, provideInput } from '@/lib/python-runner';
+import { runPythonCode, extractInputStatements, replaceInputStatements } from '@/lib/python-runner';
 import type { Exercise, TestCase, Category } from '@shared/schema';
 
 function LearningPlatform() {
@@ -72,9 +72,10 @@ function LearningPlatform() {
   const [fullScreenShowInstructions, setFullScreenShowInstructions] = useState(false);
   const [fullScreenShowTests, setFullScreenShowTests] = useState(false);
   const [consoleOutput, setConsoleOutput] = useState('');
-  const [inputPrompt, setInputPrompt] = useState('');
+  const [inputPrompts, setInputPrompts] = useState<Array<{ prompt: string; value: string }>>([]);
   const [showInputModal, setShowInputModal] = useState(false);
-  const [inputValue, setInputValue] = useState('');
+  const [currentInputIndex, setCurrentInputIndex] = useState(0);
+  const [pendingCode, setPendingCode] = useState<string | null>(null);
 
   const { data: exercises = [], isLoading: exercisesLoading, refetch: refetchExercises } = useQuery<Exercise[]>({
     queryKey: ['/api/exercises'],
@@ -187,27 +188,48 @@ function LearningPlatform() {
     }
   }, [currentExercise]);
 
-  // Setup input callback for Python input() support
-  useEffect(() => {
-    setInputCallback(async (prompt: string) => {
-      return new Promise<string>((resolve) => {
-        setInputPrompt(prompt);
-        setShowInputModal(true);
-        setInputValue('');
-        (window as any)._resolveInput = (value: string) => {
-          setShowInputModal(false);
-          resolve(value);
-        };
-      });
-    });
-  }, []);
-
   const handleSubmitInput = useCallback(() => {
-    if ((window as any)._resolveInput) {
-      (window as any)._resolveInput(inputValue);
-      setInputValue('');
+    if (currentInputIndex < inputPrompts.length) {
+      const updated = [...inputPrompts];
+      updated[currentInputIndex].value = updated[currentInputIndex].value || '';
+      setInputPrompts(updated);
+      
+      if (currentInputIndex + 1 < inputPrompts.length) {
+        setCurrentInputIndex(currentInputIndex + 1);
+      } else {
+        // All inputs collected - run code with replacements
+        setShowInputModal(false);
+        if (pendingCode) {
+          const values = updated.map(ip => ip.value);
+          const cleanCode = replaceInputStatements(pendingCode, values);
+          runPythonCodeWithClean(cleanCode);
+        }
+      }
     }
-  }, [inputValue]);
+  }, [currentInputIndex, inputPrompts, pendingCode]);
+
+  const runPythonCodeWithClean = async (cleanCode: string) => {
+    try {
+      const result = await runPythonCode(cleanCode);
+      if (result.error) {
+        setConsoleOutput(`Hata: ${result.error}`);
+        runTestsMutation.mutate({ 
+          exerciseId: currentExerciseId, 
+          code,
+          pythonOutput: ''
+        });
+      } else {
+        setConsoleOutput(result.output);
+        runTestsMutation.mutate({ 
+          exerciseId: currentExerciseId, 
+          code,
+          pythonOutput: result.output
+        });
+      }
+    } catch (error) {
+      setConsoleOutput('Python çalıştırma hatası');
+    }
+  };
 
   const handleRunTests = useCallback(async () => {
     if (!currentExerciseId) return;
@@ -215,31 +237,25 @@ function LearningPlatform() {
     const language = isPython ? 'python' : 'csharp';
     
     if (isPython) {
+      // Extract input() calls first
+      const inputs = extractInputStatements(code);
+      
+      if (inputs.length > 0) {
+        // Show modal to collect inputs
+        const prompts = inputs.map(inp => ({ prompt: inp.prompt, value: '' }));
+        setInputPrompts(prompts);
+        setCurrentInputIndex(0);
+        setShowInputModal(true);
+        setPendingCode(code);
+        return;
+      }
+      
+      // No inputs - run directly
       toast({
         title: 'Python kodunu çalıştırıyor...',
         description: 'Lütfen bekleyin',
       });
-      
-      try {
-        const result = await runPythonCode(code);
-        if (result.error) {
-          setConsoleOutput(`Hata: ${result.error}`);
-          runTestsMutation.mutate({ 
-            exerciseId: currentExerciseId, 
-            code,
-            pythonOutput: ''
-          });
-        } else {
-          setConsoleOutput(result.output);
-          runTestsMutation.mutate({ 
-            exerciseId: currentExerciseId, 
-            code,
-            pythonOutput: result.output
-          });
-        }
-      } catch (error) {
-        setConsoleOutput('Python çalıştırma hatası');
-      }
+      await runPythonCodeWithClean(code);
     } else {
       // C# - use pattern matching
       const output = extractConsoleOutput(code, language);
@@ -560,14 +576,19 @@ function LearningPlatform() {
           progressData={progressData}
         />
 
-        {showInputModal && (
+        {showInputModal && inputPrompts.length > 0 && (
           <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
             <div className="bg-card border border-border rounded-lg p-6 shadow-lg max-w-sm mx-4">
-              <p className="text-sm font-medium mb-3">{inputPrompt}</p>
+              <p className="text-xs text-muted-foreground mb-2">Input {currentInputIndex + 1}/{inputPrompts.length}</p>
+              <p className="text-sm font-medium mb-3">{inputPrompts[currentInputIndex]?.prompt || 'Değer girin:'}</p>
               <input
                 type="text"
-                value={inputValue}
-                onChange={(e) => setInputValue(e.target.value)}
+                value={inputPrompts[currentInputIndex]?.value || ''}
+                onChange={(e) => {
+                  const updated = [...inputPrompts];
+                  updated[currentInputIndex].value = e.target.value;
+                  setInputPrompts(updated);
+                }}
                 onKeyDown={(e) => e.key === 'Enter' && handleSubmitInput()}
                 autoFocus
                 className="w-full px-3 py-2 border border-border rounded-md bg-background text-sm mb-4 focus:outline-none focus:ring-2 focus:ring-primary"
@@ -578,7 +599,7 @@ function LearningPlatform() {
                 className="w-full px-3 py-2 bg-primary text-primary-foreground rounded-md text-sm font-medium hover:opacity-90"
                 data-testid="button-submit-input"
               >
-                Gönder
+                {currentInputIndex + 1 >= inputPrompts.length ? 'Çalıştır' : 'Sonraki'}
               </button>
             </div>
           </div>
