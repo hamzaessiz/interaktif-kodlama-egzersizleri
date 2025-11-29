@@ -4,6 +4,7 @@ import { Play, RotateCcw, ZoomIn, ZoomOut, Maximize2, Minimize2 } from 'lucide-r
 import { validateCSharpSyntax } from '@/lib/csharpValidator';
 import { validatePythonSyntax } from '@/lib/pythonValidator';
 import hljs from 'highlight.js';
+import 'highlight.js/styles/atom-one-light.css';
 
 
 const csharpSuggestions = [
@@ -74,9 +75,11 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
     }
     
     // Update syntax highlighting
-    if (highlightRef.current) {
-      highlightRef.current.textContent = code;
-      hljs.highlightElement(highlightRef.current);
+    if (highlightRef.current && highlightRef.current.firstChild) {
+      const codeEl = highlightRef.current.firstChild as HTMLElement;
+      codeEl.textContent = code;
+      codeEl.className = language === 'python' ? 'language-python hljs' : 'language-csharp hljs';
+      hljs.highlightElement(codeEl);
     }
   }, [code, language]);
 
@@ -429,10 +432,10 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
             {/* Highlight Layer (behind) */}
             <pre
               ref={highlightRef}
-              className="absolute inset-0 font-mono resize-none p-0 m-0 overflow-hidden pointer-events-none"
-              style={{ fontSize: `${fontSize}px`, lineHeight: 1.5, padding: '0.5rem', margin: 0 }}
+              className="absolute inset-0 font-mono resize-none m-0 overflow-hidden pointer-events-none bg-background text-foreground"
+              style={{ fontSize: `${fontSize}px`, lineHeight: 1.5, padding: '0.5rem', margin: 0, top: 0, left: 0, right: 0, bottom: 0, zIndex: 0 }}
             >
-              <code className={language === 'python' ? 'language-python' : 'language-csharp'}></code>
+              <code className="hljs"></code>
             </pre>
 
             {/* Textarea (on top, transparent) */}
@@ -447,8 +450,8 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
                   highlightRef.current.scrollLeft = e.currentTarget.scrollLeft;
                 }
               }}
-              className="absolute inset-0 w-full h-full font-mono resize-none outline-none"
-              style={{ fontSize: `${fontSize}px`, lineHeight: 1.5, padding: '0.5rem', margin: 0, backgroundColor: 'transparent', color: 'inherit' }}
+              className="absolute w-full h-full font-mono resize-none outline-none relative z-10"
+              style={{ fontSize: `${fontSize}px`, lineHeight: 1.5, padding: '0.5rem', margin: 0, backgroundColor: 'transparent', color: 'inherit', top: 0, left: 0, right: 0, bottom: 0 }}
               spellCheck={false}
               data-testid="input-code-editor"
             />
