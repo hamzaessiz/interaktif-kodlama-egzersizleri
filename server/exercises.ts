@@ -16,9 +16,19 @@ export function validateCode(exerciseId: string, code: string) {
   const exercise = getExerciseById(exerciseId);
   if (!exercise) return [];
   
+  // Remove comments from code for pattern matching
+  let codeWithoutComments = code;
+  
+  // Remove Python comments (# ...)
+  codeWithoutComments = codeWithoutComments.replace(/#.*?$/gm, '');
+  
+  // Remove C# comments (// ... and /* ... */)
+  codeWithoutComments = codeWithoutComments.replace(/\/\/.*?$/gm, '');
+  codeWithoutComments = codeWithoutComments.replace(/\/\*[\s\S]*?\*\//g, '');
+  
   return exercise.testCases.map((test) => ({
     ...test,
-    passed: new RegExp(test.pattern, "gi").test(code)
+    passed: new RegExp(test.pattern, "gi").test(codeWithoutComments)
   }));
 }
 

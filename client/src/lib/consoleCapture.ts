@@ -115,6 +115,12 @@ function evaluateOutput(arg: string, variables: Record<string, string>, language
     return exprResult;
   }
 
+  // Check if it's an undefined variable (single identifier that's not in variables)
+  if (/^[a-zA-Z_]\w*$/.test(arg) && !variables[arg]) {
+    // It's an undefined variable - return placeholder
+    return '[tanımsız]';
+  }
+
   // Unknown - return as is
   return arg;
 }
