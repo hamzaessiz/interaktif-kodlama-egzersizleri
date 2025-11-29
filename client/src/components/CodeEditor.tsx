@@ -319,20 +319,23 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
     }, 0);
   }, [onChange]);
 
+  const highlightCode = useCallback((code: string) => {
+    if (!highlightRef.current) return;
+    
+    try {
+      const result = hljs.highlight(code, { language: language || 'csharp', ignoreIllegals: true });
+      highlightRef.current.innerHTML = result.value;
+    } catch (err) {
+      console.error('Highlight error:', err);
+      highlightRef.current.textContent = code;
+    }
+  }, [language]);
+
   const handleInputChange = useCallback((e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const newCode = e.currentTarget.value;
     onChange(newCode);
-    
-    // Highlight on-the-fly using highlight.js
-    if (highlightRef.current) {
-      try {
-        const highlighted = hljs.highlight(newCode, { language, ignoreIllegals: true }).value;
-        highlightRef.current.innerHTML = highlighted;
-      } catch (err) {
-        highlightRef.current.textContent = newCode;
-      }
-    }
-  }, [onChange, language]);
+    highlightCode(newCode);
+  }, [onChange, highlightCode]);
 
   const editorContent = (
     <div className={`flex flex-col h-full bg-card overflow-hidden ${fullScreen ? 'border-0 rounded-none' : 'rounded-md border border-card-border'}`}>
@@ -421,6 +424,13 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
 
           {/* Code Area with On-the-fly Syntax Highlighting */}
           <div className="flex-1 overflow-hidden relative">
+            {/* Highlight Layer (bottom) */}
+            <pre
+              ref={highlightRef}
+              className="absolute inset-0 font-mono resize-none m-0 overflow-hidden pointer-events-none"
+              style={{ fontSize: `${fontSize}px`, lineHeight: 1.5, padding: '0.5rem', margin: 0, top: 0, left: 0, right: 0, bottom: 0, zIndex: 0, backgroundColor: 'transparent', color: '#333' }}
+            />
+            
             {/* Textarea (top layer) */}
             <textarea
               ref={textareaRef}
@@ -434,19 +444,10 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
                 }
               }}
               className="absolute inset-0 w-full h-full font-mono resize-none outline-none"
-              style={{ fontSize: `${fontSize}px`, lineHeight: 1.5, padding: '0.5rem', margin: 0, backgroundColor: 'transparent', color: 'transparent', caretColor: '#000', top: 0, left: 0, right: 0, bottom: 0, zIndex: 10 }}
+              style={{ fontSize: `${fontSize}px`, lineHeight: 1.5, padding: '0.5rem', margin: 0, backgroundColor: 'transparent', color: 'transparent', caretColor: '#1e293b', zIndex: 10 }}
               spellCheck={false}
               data-testid="input-code-editor"
             />
-            
-            {/* Highlight Layer (bottom) */}
-            <pre
-              ref={highlightRef}
-              className="absolute inset-0 font-mono resize-none m-0 overflow-hidden pointer-events-none"
-              style={{ fontSize: `${fontSize}px`, lineHeight: 1.5, padding: '0.5rem', margin: 0, top: 0, left: 0, right: 0, bottom: 0, zIndex: 0, backgroundColor: 'transparent' }}
-            >
-              <code></code>
-            </pre>
           </div>
         </div>
       </div>
