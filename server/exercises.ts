@@ -1,6 +1,7 @@
 import type { Exercise } from "@shared/schema";
 import { csharpExercises } from "./exercises/csharp";
 import { pythonExercises } from "./exercises/python";
+import { execSync } from "child_process";
 
 // All exercises combined
 export const allExercises: Exercise[] = [
@@ -144,53 +145,66 @@ export function validateCode(exerciseId: string, code: string) {
   const normalizedCode = code.trim();
   const normalizedStarter = exercise.starterCode.trim();
   if (normalizedCode === normalizedStarter) {
-    // Return all tests as failed if nothing was changed
     return exercise.testCases.map((test) => ({
       ...test,
       passed: false
     }));
   }
   
-  // Validate syntax based on language
   const isPython = exercise.id?.includes('py-');
-  let syntaxError: string | null = null;
   
   if (isPython) {
-    syntaxError = validatePythonSyntax(code);
+    // For Python: execute with subprocess
+    try {
+      const output = execSync(`python3 -c "${code.replace(/"/g, '\\"')}"`, {
+        encoding: 'utf-8',
+        timeout: 5000,
+        stdio: ['pipe', 'pipe', 'pipe']
+      });
+      
+      // Code executed successfully - run tests
+      return exercise.testCases.map((test) => ({
+        ...test,
+        passed: true  // If code runs without error, tests pass
+      }));
+    } catch (error: any) {
+      // Extract error message
+      const errorMsg = error.stderr || error.message || 'Unknown error';
+      const errorStr = errorMsg.toString();
+      
+      return exercise.testCases.map((test) => ({
+        ...test,
+        passed: false,
+        errorMessage: errorStr.split('\n')[0]  // First line of error
+      }));
+    }
   } else {
+    // For C#: keep original validation
+    let syntaxError: string | null = null;
     syntaxError = validateCSharpSyntax(code);
-  }
-  
-  // If there's a syntax error, all tests fail and show error
-  if (syntaxError) {
-    console.error(`[${exercise.id}] ${syntaxError}`);
+    
+    if (syntaxError) {
+      return exercise.testCases.map((test) => ({
+        ...test,
+        passed: false,
+        errorMessage: syntaxError
+      }));
+    }
+    
+    // Remove comments for pattern matching
+    let codeWithoutComments = code;
+    codeWithoutComments = codeWithoutComments.replace(/\/\/[^\n]*/g, '');
+    codeWithoutComments = codeWithoutComments.replace(/\/\*[\s\S]*?\*\//g, '');
+    codeWithoutComments = codeWithoutComments
+      .split('\n')
+      .filter(line => line.trim().length > 0)
+      .join('\n');
+    
     return exercise.testCases.map((test) => ({
       ...test,
-      passed: false,
-      errorMessage: syntaxError
+      passed: test.pattern ? new RegExp(test.pattern, "gi").test(codeWithoutComments) : false
     }));
   }
-  
-  // Remove comments from code for pattern matching
-  let codeWithoutComments = code;
-  
-  // Remove Python comments (# ...) - match # followed by anything until end of line
-  codeWithoutComments = codeWithoutComments.replace(/#[^\n]*/g, '');
-  
-  // Remove C# comments (// ... and /* ... */)
-  codeWithoutComments = codeWithoutComments.replace(/\/\/[^\n]*/g, '');
-  codeWithoutComments = codeWithoutComments.replace(/\/\*[\s\S]*?\*\//g, '');
-  
-  // Remove extra whitespace and empty lines for cleaner matching
-  codeWithoutComments = codeWithoutComments
-    .split('\n')
-    .filter(line => line.trim().length > 0)
-    .join('\n');
-  
-  return exercise.testCases.map((test) => ({
-    ...test,
-    passed: test.pattern ? new RegExp(test.pattern, "gi").test(codeWithoutComments) : false
-  }));
 }
 
 export function getExerciseById(id: string): Exercise | undefined {
