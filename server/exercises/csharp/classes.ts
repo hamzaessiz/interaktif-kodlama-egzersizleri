@@ -156,7 +156,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "this var mı?", description: "this", expected: "this", pattern: "this" }
+      { id: "t1", name: "this var mı?", description: "this", expected: "this", pattern: "this" },
+      { id: "t2", name: "Kurucu var mı?", description: "constructor", expected: "(", pattern: "\\(" },
+      { id: "t3", name: "Nesne oluşturuluyor mu?", description: "new ile nesne", expected: "new", pattern: "new" }
     ],
     status: "locked"
   },
@@ -186,7 +188,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "class var mı?", description: "class", expected: "class", pattern: "class" }
+      { id: "t1", name: "class var mı?", description: "class", expected: "class", pattern: "class" },
+      { id: "t2", name: "public metodu var mı?", description: "public method", expected: "public", pattern: "public" },
+      { id: "t3", name: "Metodu çağrılıyor mu?", description: "method call", expected: ".", pattern: "\\w+\\.\\w+" }
     ],
     status: "locked"
   },
@@ -216,7 +220,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "private var mı?", description: "private", expected: "private", pattern: "private" }
+      { id: "t1", name: "private var mı?", description: "private", expected: "private", pattern: "private" },
+      { id: "t2", name: "public var mı?", description: "public", expected: "public", pattern: "public" },
+      { id: "t3", name: "Nesne oluşturuluyor mu?", description: "new ile nesne", expected: "new", pattern: "new" }
     ],
     status: "locked"
   },
@@ -246,7 +252,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "static var mı?", description: "static", expected: "static", pattern: "static" }
+      { id: "t1", name: "static var mı?", description: "static", expected: "static", pattern: "static" },
+      { id: "t2", name: "Static alanı arttırılıyor mu?", description: "increment", expected: "++", pattern: "\\+\\+" },
+      { id: "t3", name: "Nesne oluşturuluyor mu?", description: "new ile nesne", expected: "new", pattern: "new" }
     ],
     status: "locked"
   },
@@ -276,7 +284,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "override var mı?", description: "override", expected: "override", pattern: "override" }
+      { id: "t1", name: "override var mı?", description: "override", expected: "override", pattern: "override" },
+      { id: "t2", name: "return ile string döndürülüyor mu?", description: "return string", expected: "return", pattern: "return\\s+\"" },
+      { id: "t3", name: "Console.WriteLine var mı?", description: "Console output", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -306,7 +316,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "[] var mı?", description: "array", expected: "[]", pattern: "\\[\\]" }
+      { id: "t1", name: "[] var mı?", description: "array", expected: "[]", pattern: "\\[\\]" },
+      { id: "t2", name: "new ile array oluşturuluyor mu?", description: "new array", expected: "new", pattern: "new" },
+      { id: "t3", name: "foreach var mı?", description: "foreach loop", expected: "foreach", pattern: "foreach" }
     ],
     status: "locked"
   },
@@ -338,7 +350,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: ": var mı?", description: "inheritance", expected: ":", pattern: ":\\s*\\w+" }
+      { id: "t1", name: ": var mı?", description: "inheritance", expected: ":", pattern: ":\\s*\\w+" },
+      { id: "t2", name: "class tanımı var mı?", description: "class definition", expected: "class", pattern: "class" },
+      { id: "t3", name: "Nesne oluşturuluyor mu?", description: "new ile nesne", expected: "new", pattern: "new" }
     ],
     status: "locked"
   },
@@ -368,7 +382,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "virtual var mı?", description: "virtual", expected: "virtual", pattern: "virtual" }
+      { id: "t1", name: "virtual var mı?", description: "virtual", expected: "virtual", pattern: "virtual" },
+      { id: "t2", name: "override var mı?", description: "override method", expected: "override", pattern: "override" },
+      { id: "t3", name: "Nesne oluşturuluyor mu?", description: "new ile nesne", expected: "new", pattern: "new" }
     ],
     status: "locked"
   },
@@ -398,7 +414,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "base var mı?", description: "base", expected: "base", pattern: "base" }
+      { id: "t1", name: "base var mı?", description: "base", expected: "base", pattern: "base" },
+      { id: "t2", name: "Kalıtım var mı?", description: "inheritance", expected: ":", pattern: ":" },
+      { id: "t3", name: "Nesne oluşturuluyor mu?", description: "new ile nesne", expected: "new", pattern: "new" }
     ],
     status: "locked"
   },
@@ -428,7 +446,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "abstract var mı?", description: "abstract", expected: "abstract", pattern: "abstract" }
+      { id: "t1", name: "abstract var mı?", description: "abstract", expected: "abstract", pattern: "abstract" },
+      { id: "t2", name: "Kalıtım var mı?", description: "inheritance", expected: ":", pattern: ":" },
+      { id: "t3", name: "Metodu uygulanıyor mu?", description: "method implementation", expected: "{", pattern: "\\{" }
     ],
     status: "locked"
   },
@@ -458,7 +478,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "interface var mı?", description: "interface", expected: "interface", pattern: "interface\\s+I\\w+" }
+      { id: "t1", name: "interface var mı?", description: "interface", expected: "interface", pattern: "interface\\s+I\\w+" },
+      { id: "t2", name: "class implement ediyor mu?", description: "implements interface", expected: ":", pattern: ":" },
+      { id: "t3", name: "Metodu uygulanıyor mu?", description: "method implementation", expected: "{", pattern: "\\{" }
     ],
     status: "locked"
   },
@@ -488,7 +510,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: ": var mı?", description: "interface impl", expected: ":", pattern: ":" }
+      { id: "t1", name: ": var mı?", description: "interface impl", expected: ":", pattern: ":" },
+      { id: "t2", name: "Birden fazla interface var mı?", description: "multiple interfaces", expected: ",", pattern: "," },
+      { id: "t3", name: "Metod uygulanıyor mu?", description: "method implementation", expected: "{", pattern: "\\{" }
     ],
     status: "locked"
   },
@@ -518,7 +542,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "sealed var mı?", description: "sealed", expected: "sealed", pattern: "sealed" }
+      { id: "t1", name: "sealed var mı?", description: "sealed", expected: "sealed", pattern: "sealed" },
+      { id: "t2", name: "class tanımı var mı?", description: "class definition", expected: "class", pattern: "class" },
+      { id: "t3", name: "Nesne oluşturuluyor mu?", description: "new ile nesne", expected: "new", pattern: "new" }
     ],
     status: "locked"
   },
@@ -548,7 +574,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "get; set; var mı?", description: "property", expected: "get", pattern: "get" }
+      { id: "t1", name: "get; set; var mı?", description: "property", expected: "get", pattern: "get" },
+      { id: "t2", name: "private field var mı?", description: "private field", expected: "private", pattern: "private" },
+      { id: "t3", name: "Nesne oluşturuluyor mu?", description: "new ile nesne", expected: "new", pattern: "new" }
     ],
     status: "locked"
   },
@@ -578,7 +606,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "public var mı?", description: "constructor", expected: "public", pattern: "public" }
+      { id: "t1", name: "public var mı?", description: "constructor", expected: "public", pattern: "public" },
+      { id: "t2", name: "Birden fazla kurucu var mı?", description: "overloaded constructor", expected: "(", pattern: "\\(" },
+      { id: "t3", name: "Nesne oluşturuluyor mu?", description: "new ile nesne", expected: "new", pattern: "new" }
     ],
     status: "locked"
   },
@@ -608,7 +638,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "Equals var mı?", description: "equals", expected: "Equals", pattern: "Equals" }
+      { id: "t1", name: "Equals var mı?", description: "equals", expected: "Equals", pattern: "Equals" },
+      { id: "t2", name: "override var mı?", description: "override method", expected: "override", pattern: "override" },
+      { id: "t3", name: "bool döndürülüyor mu?", description: "return boolean", expected: "return", pattern: "return" }
     ],
     status: "locked"
   },
@@ -640,7 +672,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "<T> var mı?", description: "generic", expected: "<T>", pattern: "<T>" }
+      { id: "t1", name: "<T> var mı?", description: "generic", expected: "<T>", pattern: "<T>" },
+      { id: "t2", name: "class tanımı var mı?", description: "class definition", expected: "class", pattern: "class" },
+      { id: "t3", name: "Farklı türlerle kullanılıyor mu?", description: "different types", expected: "<", pattern: "<" }
     ],
     status: "locked"
   },
@@ -670,7 +704,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "virtual var mı?", description: "virtual", expected: "virtual", pattern: "virtual" }
+      { id: "t1", name: "virtual var mı?", description: "virtual", expected: "virtual", pattern: "virtual" },
+      { id: "t2", name: "override var mı?", description: "override method", expected: "override", pattern: "override" },
+      { id: "t3", name: "Kalıtım var mı?", description: "inheritance", expected: ":", pattern: ":" }
     ],
     status: "locked"
   },
@@ -700,7 +736,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "new var mı?", description: "composition", expected: "new", pattern: "new\\s+\\w+" }
+      { id: "t1", name: "new var mı?", description: "composition", expected: "new", pattern: "new\\s+\\w+" },
+      { id: "t2", name: "Nesne içinde başka nesne var mı?", description: "has-a relationship", expected: "new", pattern: "new" },
+      { id: "t3", name: "Metod çağrılıyor mu?", description: "method call", expected: ".", pattern: "\\w+\\.\\w+" }
     ],
     status: "locked"
   },
@@ -730,7 +768,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "static constructor var mı?", description: "static", expected: "static", pattern: "static" }
+      { id: "t1", name: "static constructor var mı?", description: "static", expected: "static", pattern: "static" },
+      { id: "t2", name: "class tanımı var mı?", description: "class definition", expected: "class", pattern: "class" },
+      { id: "t3", name: "Static alanları başlatıyor mu?", description: "initialization", expected: "{", pattern: "\\{" }
     ],
     status: "locked"
   },
@@ -760,7 +800,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "CompareTo var mı?", description: "compareto", expected: "CompareTo", pattern: "CompareTo" }
+      { id: "t1", name: "CompareTo var mı?", description: "compareto", expected: "CompareTo", pattern: "CompareTo" },
+      { id: "t2", name: "IComparable implement ediyor mu?", description: "implements interface", expected: ":", pattern: ":" },
+      { id: "t3", name: "return int döndürülüyor mu?", description: "return integer", expected: "return", pattern: "return" }
     ],
     status: "locked"
   }
