@@ -39,7 +39,7 @@ export function translateErrorToTurkish(error: string): string {
   // First try C# error codes
   for (const [key, value] of Object.entries(csharpErrorMap)) {
     if (translated.includes(key)) {
-      return value + ': ' + translated;
+      return value;
     }
   }
   
