@@ -15,7 +15,7 @@ export const exercises = allExercises;
 function validatePythonSyntax(code: string): string | null {
   const lines = code.split('\n');
   let definedVars = new Set<string>();
-  let blockStack: { type: string; indent: number }[] = [];
+  let expectIndent = 0; // Next line must be at least this indented
   
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i];
@@ -29,41 +29,40 @@ function validatePythonSyntax(code: string): string | null {
     
     // Check indentation - must be multiple of 4
     if (indent % 4 !== 0) {
-      return `IndentationError: unexpected indent (line ${i + 1})`;
+      return `IndentationError: unexpected indent`;
     }
     
-    // Check if we're returning from a block without proper dedent
-    while (blockStack.length > 0 && blockStack[blockStack.length - 1].indent >= indent) {
-      blockStack.pop();
+    // If we expected indent (because previous line ended with :), enforce it
+    if (expectIndent > indent) {
+      return `IndentationError: expected an indented block`;
     }
     
-    // If previous line ended with colon, current must be indented more
-    if (blockStack.length > 0 && blockStack[blockStack.length - 1].indent === indent - 4) {
-      // This is the first line of the block - OK
-    } else if (blockStack.length > 0 && blockStack[blockStack.length - 1].indent >= indent) {
-      // We dedented - check it's valid
-    }
+    // Reset expectIndent - will be set if this line ends with :
+    expectIndent = 0;
     
-    // Track variable definitions before block structures
+    // Track variable definitions
     const assignMatch = trimmed.match(/^([a-zA-Z_][a-zA-Z0-9_]*)\s*=/);
     if (assignMatch && !trimmed.includes(':')) {
       definedVars.add(assignMatch[1]);
     }
     
-    // Check for colon-ending control structures
-    if ((trimmed.startsWith('if ') || trimmed.startsWith('for ') || trimmed.startsWith('while ') || trimmed.startsWith('elif ') || trimmed.startsWith('else:')) && trimmed.endsWith(':')) {
-      blockStack.push({ type: trimmed.split(/\s+/)[0], indent });
+    // If this line ends with colon, next line MUST be indented
+    if (trimmed.endsWith(':')) {
+      expectIndent = indent + 4;
     }
     
-    // Check for undefined variables in expressions (skip assignments RHS and special cases)
-    const codePart = trimmed.split('=')[0]; // Only check left side
-    const varMatches = codePart.match(/\b([a-zA-Z_][a-zA-Z0-9_]*)\b/g) || [];
-    
+    // Check for undefined variables in print statements
     const pythonKeywords = new Set(['if', 'else', 'elif', 'for', 'while', 'def', 'class', 'return', 'import', 'from', 'as', 'in', 'is', 'not', 'and', 'or', 'True', 'False', 'None', 'break', 'continue', 'pass', 'print', 'len', 'range', 'int', 'str', 'list', 'dict', 'set', 'tuple', 'enumerate', 'zip', 'map', 'filter', 'sorted', 'reversed', 'sum', 'min', 'max', 'all', 'any', 'type', 'isinstance', 'input']);
     
-    for (const varName of varMatches) {
-      if (!pythonKeywords.has(varName) && !definedVars.has(varName) && trimmed.includes(varName + ' ')) {
-        return `NameError: name '${varName}' is not defined (line ${i + 1})`;
+    // Look for variable usage (not in string literals)
+    const printMatch = trimmed.match(/print\s*\(\s*([^)]+)\s*\)/);
+    if (printMatch) {
+      const args = printMatch[1];
+      const varMatches = args.match(/\b([a-zA-Z_][a-zA-Z0-9_]*)\b/g) || [];
+      for (const varName of varMatches) {
+        if (!pythonKeywords.has(varName) && !definedVars.has(varName)) {
+          return `NameError: name '${varName}' is not defined`;
+        }
       }
     }
   }
