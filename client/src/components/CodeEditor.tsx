@@ -322,36 +322,17 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
   const handleInputChange = useCallback((e: React.ChangeEvent<HTMLTextAreaElement>) => {
     const newCode = e.currentTarget.value;
     onChange(newCode);
-
-    const textarea = e.currentTarget;
-    const text = textarea.value;
-    const pos = textarea.selectionStart;
-    let start = pos;
     
-    // Extract word including dots (for Console.WriteLine, etc)
-    while (start > 0 && /[a-zA-Z0-9_.]/.test(text[start - 1])) {
-      start--;
-    }
-    
-    const word = text.substring(start, pos).trim();
-    
-    // Only show suggestions if word has at least 1 char (show all suggestions for just entered ".")
-    if (word.length > 0) {
-      const filtered = getFilteredSuggestions(word);
-      
-      if (filtered.length > 0) {
-        setSuggestions(filtered);
-        setSelectedSuggestionIndex(0);
-        setSuggestionPosition(calculateSuggestionPosition());
-      } else {
-        setSuggestions([]);
-        setSelectedSuggestionIndex(-1);
+    // Highlight on-the-fly using highlight.js
+    if (highlightRef.current) {
+      try {
+        const highlighted = hljs.highlight(newCode, { language, ignoreIllegals: true }).value;
+        highlightRef.current.innerHTML = highlighted;
+      } catch (err) {
+        highlightRef.current.textContent = newCode;
       }
-    } else {
-      setSuggestions([]);
-      setSelectedSuggestionIndex(-1);
     }
-  }, [onChange, getFilteredSuggestions, calculateSuggestionPosition]);
+  }, [onChange, language]);
 
   const editorContent = (
     <div className={`flex flex-col h-full bg-card overflow-hidden ${fullScreen ? 'border-0 rounded-none' : 'rounded-md border border-card-border'}`}>
@@ -439,17 +420,34 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
           </div>
 
           {/* Code Area with On-the-fly Syntax Highlighting */}
-          <div
-            ref={highlightRef}
-            className="flex-1 overflow-auto font-mono resize-none outline-none"
-            contentEditable
-            suppressContentEditableWarning
-            onInput={handleInputChange}
-            onKeyDown={handleKeyDown}
-            spellCheck={false}
-            data-testid="input-code-editor"
-            style={{ fontSize: `${fontSize}px`, lineHeight: 1.5, padding: '0.5rem', margin: 0, backgroundColor: 'transparent', whiteSpace: 'pre', wordWrap: 'break-word', overflowWrap: 'break-word' }}
-          />
+          <div className="flex-1 overflow-hidden relative">
+            {/* Textarea (top layer) */}
+            <textarea
+              ref={textareaRef}
+              value={code}
+              onChange={handleInputChange}
+              onKeyDown={handleKeyDown}
+              onScroll={(e) => {
+                if (highlightRef.current) {
+                  highlightRef.current.scrollTop = e.currentTarget.scrollTop;
+                  highlightRef.current.scrollLeft = e.currentTarget.scrollLeft;
+                }
+              }}
+              className="absolute inset-0 w-full h-full font-mono resize-none outline-none"
+              style={{ fontSize: `${fontSize}px`, lineHeight: 1.5, padding: '0.5rem', margin: 0, backgroundColor: 'transparent', color: 'transparent', caretColor: '#000', top: 0, left: 0, right: 0, bottom: 0, zIndex: 10 }}
+              spellCheck={false}
+              data-testid="input-code-editor"
+            />
+            
+            {/* Highlight Layer (bottom) */}
+            <pre
+              ref={highlightRef}
+              className="absolute inset-0 font-mono resize-none m-0 overflow-hidden pointer-events-none"
+              style={{ fontSize: `${fontSize}px`, lineHeight: 1.5, padding: '0.5rem', margin: 0, top: 0, left: 0, right: 0, bottom: 0, zIndex: 0, backgroundColor: 'transparent' }}
+            >
+              <code></code>
+            </pre>
+          </div>
         </div>
       </div>
 
