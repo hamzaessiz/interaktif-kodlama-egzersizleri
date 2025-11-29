@@ -7,12 +7,12 @@ function extractVariableValues(code: string, language: 'python' | 'csharp'): Rec
   const variables: Record<string, string> = {};
 
   if (language === 'python') {
-    // Extract Python variable assignments: x = 5, name = "Ali", etc
+    // Extract Python variable assignments: x = 5, name = "Ali", lists, dicts, etc
     const assignRegex = /(\w+)\s*=\s*(.+?)(?=\n|$)/g;
     let match;
     while ((match = assignRegex.exec(code)) !== null) {
       const varName = match[1].trim();
-      const value = match[2].trim();
+      let value = match[2].trim();
       
       // Extract string literals
       if ((value.startsWith('"') && value.endsWith('"')) || (value.startsWith("'") && value.endsWith("'"))) {
@@ -21,6 +21,18 @@ function extractVariableValues(code: string, language: 'python' | 'csharp'): Rec
         variables[varName] = value;
       } else if (!isNaN(Number(value))) {
         variables[varName] = value;
+      } else if (value.startsWith('[') || value.startsWith('{') || value.startsWith('(')) {
+        // Handle lists, dicts, tuples
+        variables[varName] = value;
+      } else if (value.includes('[') && value.includes(':')) {
+        // Handle slices like rakamlar[2:5]
+        variables[varName] = '[slice]';
+      } else if (/^[a-zA-Z_]\w*\[/.test(value)) {
+        // Handle indexing like list[0]
+        variables[varName] = '[indexed]';
+      } else if (/^(len|range|list|dict|tuple|str|int|float)\s*\(/.test(value)) {
+        // Handle function calls
+        variables[varName] = '[function_result]';
       }
     }
   } else if (language === 'csharp') {
