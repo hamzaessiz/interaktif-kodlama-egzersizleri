@@ -9,9 +9,8 @@ const getVisitorId = (): string => {
   return visitorId;
 };
 
-export const visitorId = getVisitorId();
-
 export async function fetchExercises(): Promise<Exercise[]> {
+  const visitorId = getVisitorId();
   const response = await fetch(`/api/exercises?visitorId=${visitorId}`);
   if (!response.ok) {
     throw new Error('Failed to fetch exercises');
@@ -34,6 +33,7 @@ export interface RunTestsResult {
 }
 
 export async function runTests(exerciseId: string, code: string): Promise<RunTestsResult> {
+  const visitorId = getVisitorId();
   const response = await fetch('/api/run-tests', {
     method: 'POST',
     headers: {
@@ -64,6 +64,7 @@ export interface ProgressData {
 }
 
 export async function fetchProgress(): Promise<ProgressData> {
+  const visitorId = getVisitorId();
   const response = await fetch(`/api/progress/${visitorId}`);
   if (!response.ok) {
     throw new Error('Failed to fetch progress');
@@ -72,6 +73,7 @@ export async function fetchProgress(): Promise<ProgressData> {
 }
 
 export async function saveCode(exerciseId: string, code: string): Promise<void> {
+  const visitorId = getVisitorId();
   await fetch('/api/progress/save-code', {
     method: 'POST',
     headers: {

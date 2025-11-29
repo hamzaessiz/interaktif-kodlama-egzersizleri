@@ -60,6 +60,17 @@ export default function LoginPage({ onSubmit }: LoginPageProps) {
       }
 
       const user = await response.json();
+      // Clear old visitor data for new user
+      localStorage.removeItem('visitorId');
+      // Create new visitor ID for this user session
+      const generateId = () => {
+        if (typeof crypto !== 'undefined' && crypto.randomUUID) {
+          return crypto.randomUUID();
+        }
+        return `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+      };
+      const newVisitorId = generateId();
+      localStorage.setItem('visitorId', newVisitorId);
       localStorage.setItem('userId', user.id);
       localStorage.setItem('username', username.trim());
       localStorage.setItem('isAdmin', user.isAdmin ? 'true' : 'false');
