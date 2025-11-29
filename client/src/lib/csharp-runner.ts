@@ -35,9 +35,9 @@ export function replaceCSharpInputStatements(code: string, values: string[]): st
   result = result.replace(readLineRegex, () => {
     if (valueIndex < values.length) {
       const value = values[valueIndex++];
-      // Escape quotes in value if needed
-      const escaped = value.replace(/"/g, '\\"');
-      return `"${escaped}"`;
+      // Escape backslash and double quotes
+      const escaped = value.replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+      return '"' + escaped + '"';
     }
     return '""';
   });
