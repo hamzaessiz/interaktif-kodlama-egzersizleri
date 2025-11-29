@@ -511,17 +511,15 @@ function LearningPlatform() {
 
   return (
     <SidebarProvider style={sidebarStyle}>
-      <div className="flex h-screen w-full bg-background">
-        <div className={layoutConfig.sidebarPosition === 'right' ? 'order-last' : 'order-first'}>
-          <ExerciseSidebar
-            exercises={exercises}
-            currentExerciseId={currentExerciseId || ''}
-            onSelectExercise={handleSelectExercise}
-            username={username}
-            onLogout={handleLogout}
-            selectedLanguages={selectedLanguages}
-          />
-        </div>
+      <div className={`flex h-screen w-full bg-background ${layoutConfig.sidebarPosition === 'right' ? 'flex-row-reverse' : ''}`}>
+        <ExerciseSidebar
+          exercises={exercises}
+          currentExerciseId={currentExerciseId || ''}
+          onSelectExercise={handleSelectExercise}
+          username={username}
+          onLogout={handleLogout}
+          selectedLanguages={selectedLanguages}
+        />
 
         <div className="flex flex-col flex-1 overflow-hidden w-full">
           <ProgressHeader
