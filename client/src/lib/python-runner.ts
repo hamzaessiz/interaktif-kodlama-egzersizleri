@@ -122,11 +122,26 @@ def print(*args, **kwargs):
       error: null
     };
   } catch (error: any) {
-    // Extract Python error message - preserve full multiline errors
+    // Extract Python error message - get only the last meaningful line
     const errorMsg = error.message || error.toString();
     
-    // Clean up Pyodide error messages but keep all lines
-    const cleanError = errorMsg.replace(/^Error: /, '');
+    // Extract last line with actual error (e.g., "IndentationError: unexpected indent")
+    const lines = errorMsg.split('\n');
+    let cleanError = errorMsg.replace(/^Error: /, '');
+    
+    // Find the actual error line (usually the last non-empty line with Error/Exception)
+    for (let i = lines.length - 1; i >= 0; i--) {
+      const line = lines[i].trim();
+      if (line && (line.includes('Error:') || line.includes('Exception:') || /^[A-Z]\w+Error:/.test(line))) {
+        cleanError = line;
+        break;
+      }
+      // If line has indentation and starts with an error name
+      if (line && /^[A-Z]\w+(Error|Exception):/.test(line)) {
+        cleanError = line;
+        break;
+      }
+    }
     
     return {
       output: '',

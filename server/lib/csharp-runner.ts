@@ -30,9 +30,20 @@ export async function runCSharpCode(code: string): Promise<{
         maxBuffer: 1024 * 1024
       });
     } catch (compileErr: any) {
+      // Extract only the main error message from mcs compiler
+      const errorMsg = compileErr.stderr || compileErr.message || 'Compilation failed';
+      const lines = errorMsg.split('\n');
+      // Find first meaningful error line (usually contains .cs:line)
+      let cleanError = errorMsg;
+      for (const line of lines) {
+        if (line.includes('error') || line.includes('Error')) {
+          cleanError = line.trim();
+          break;
+        }
+      }
       return {
         output: '',
-        error: compileErr.stderr || compileErr.message || 'Compilation failed'
+        error: cleanError
       };
     }
     
@@ -45,12 +56,15 @@ export async function runCSharpCode(code: string): Promise<{
       
       return {
         output: (stdout || '').trim(),
-        error: stderr ? stderr : null
+        error: stderr ? stderr.split('\n')[0] : null
       };
     } catch (runErr: any) {
+      // Extract only first error line for runtime errors
+      const errorMsg = runErr.stderr || runErr.message || 'Runtime error';
+      const firstLine = errorMsg.split('\n')[0];
       return {
         output: '',
-        error: runErr.stderr || runErr.message || 'Runtime error'
+        error: firstLine || errorMsg
       };
     }
   } finally {
