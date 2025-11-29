@@ -11,31 +11,73 @@ interface DashboardProps {
   onClose: () => void;
   onContinue: (category: Category) => void;
   progressData?: ProgressData;
+  selectedLanguages?: ('csharp' | 'python')[];
 }
 
 const categoryNames: Record<Category, string> = {
   variables: 'Temel Veri Türleri',
   conditionals: 'Karar Yapıları',
   loops: 'Döngüler',
+  operators: 'Operatörler',
+  functions: 'Fonksiyonlar',
+  classes: 'Sınıflar',
+  py_variables: 'Temel Veri Türleri',
+  py_conditionals: 'Karar Yapıları',
+  py_loops: 'Döngüler',
+  py_operators: 'Operatörler',
+  py_functions: 'Fonksiyonlar',
+  py_lists: 'Listeler',
+  py_dictionaries: 'Sözlükler',
 };
 
 const categoryIcons: Record<Category, typeof Variable> = {
   variables: Variable,
   conditionals: GitBranch,
   loops: Repeat,
+  operators: Variable,
+  functions: Variable,
+  classes: Variable,
+  py_variables: Variable,
+  py_conditionals: GitBranch,
+  py_loops: Repeat,
+  py_operators: Variable,
+  py_functions: Variable,
+  py_lists: Variable,
+  py_dictionaries: Variable,
 };
 
 const categoryColors: Record<Category, string> = {
   variables: 'bg-chart-1/10 text-chart-1',
   conditionals: 'bg-chart-2/10 text-chart-2',
   loops: 'bg-chart-3/10 text-chart-3',
+  operators: 'bg-chart-4/10 text-chart-4',
+  functions: 'bg-chart-5/10 text-chart-5',
+  classes: 'bg-chart-1/10 text-chart-1',
+  py_variables: 'bg-chart-1/10 text-chart-1',
+  py_conditionals: 'bg-chart-2/10 text-chart-2',
+  py_loops: 'bg-chart-3/10 text-chart-3',
+  py_operators: 'bg-chart-4/10 text-chart-4',
+  py_functions: 'bg-chart-5/10 text-chart-5',
+  py_lists: 'bg-chart-1/10 text-chart-1',
+  py_dictionaries: 'bg-chart-2/10 text-chart-2',
 };
 
-export default function Dashboard({ open, onClose, onContinue, progressData }: DashboardProps) {
+export default function Dashboard({ open, onClose, onContinue, progressData, selectedLanguages = ['csharp', 'python'] }: DashboardProps) {
   const completed = progressData?.completed ?? 0;
   const total = progressData?.total ?? 16;
   const progressPercent = total > 0 ? (completed / total) * 100 : 0;
-  const categories: Category[] = ['variables', 'conditionals', 'loops'];
+  
+  const csharpCategories: Category[] = ['variables', 'operators', 'conditionals', 'loops', 'functions', 'classes'];
+  const pythonCategories: Category[] = ['py_variables', 'py_operators', 'py_conditionals', 'py_loops', 'py_functions', 'py_lists', 'py_dictionaries'];
+  
+  let categories: Category[] = [];
+  if (selectedLanguages.includes('csharp') && !selectedLanguages.includes('python')) {
+    categories = csharpCategories;
+  } else if (selectedLanguages.includes('python') && !selectedLanguages.includes('csharp')) {
+    categories = pythonCategories;
+  } else {
+    categories = [...csharpCategories, ...pythonCategories];
+  }
 
   return (
     <Dialog open={open} onOpenChange={onClose}>
