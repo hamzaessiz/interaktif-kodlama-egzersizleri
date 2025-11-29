@@ -138,7 +138,12 @@ export async function registerRoutes(
       res.json(exercisesWithStatus);
     } catch (error) {
       console.error("Error fetching exercises:", error);
-      res.json(exercises.map(e => ({ ...e, status: 'in_progress' as const })));
+      const fallbackExercises = exercises.map(e => ({
+        ...e,
+        testCases: e.testCases || [],
+        status: 'in_progress' as const
+      }));
+      res.json(fallbackExercises);
     }
   });
 
@@ -170,7 +175,10 @@ export async function registerRoutes(
       console.error("Error fetching exercise:", error);
       const exercise = getExerciseById(id);
       if (exercise) {
-        return res.json(exercise);
+        return res.json({
+          ...exercise,
+          testCases: exercise.testCases || []
+        });
       }
       res.status(404).json({ error: "Exercise not found" });
     }
