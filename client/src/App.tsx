@@ -255,15 +255,13 @@ function LearningPlatform() {
         setConsoleOutput(`Hata: ${result.error}`);
         runTestsMutation.mutate({ 
           exerciseId: currentExerciseId, 
-          code,
-          csharpOutput: ''
+          code
         });
       } else {
         setConsoleOutput(result.output);
         runTestsMutation.mutate({ 
           exerciseId: currentExerciseId, 
-          code,
-          csharpOutput: result.output
+          code
         });
       }
     } catch (error) {
@@ -609,7 +607,6 @@ function LearningPlatform() {
                   minSize={20} 
                   collapsible 
                   className="overflow-hidden"
-                  onResize={(size) => setLayoutConfig(updatePanelSize(layoutConfig, 'left', size))}
                 >
                   <PanelGroup direction="vertical" className="h-full">
                     {/* Instructions Panel */}
@@ -617,21 +614,19 @@ function LearningPlatform() {
                       defaultSize={layoutConfig.panelSizes['instructions'] || 25} 
                       minSize={10} 
                       collapsible
-                      onResize={(size) => setLayoutConfig(updatePanelSize(layoutConfig, 'instructions', size))}
                     >
                       <div className="h-full overflow-y-auto border-b border-card-border">
                         <InstructionCard exercise={currentExercise} />
                       </div>
                     </Panel>
 
-                    <PanelResizeHandle className="h-1 bg-border hover:bg-primary/50 transition-colors" />
+                    <PanelResizeHandle className="h-1 bg-border hover:bg-primary/50 transition-colors cursor-row-resize" />
 
                     {/* Editor Panel */}
                     <Panel 
                       defaultSize={layoutConfig.panelSizes['editor'] || 50} 
                       minSize={15} 
                       collapsible
-                      onResize={(size) => setLayoutConfig(updatePanelSize(layoutConfig, 'editor', size))}
                     >
                       <CodeEditor
                         code={code}
@@ -652,28 +647,26 @@ function LearningPlatform() {
                       />
                     </Panel>
 
-                    <PanelResizeHandle className="h-1 bg-border hover:bg-primary/50 transition-colors" />
+                    <PanelResizeHandle className="h-1 bg-border hover:bg-primary/50 transition-colors cursor-row-resize" />
 
                     {/* Console Panel */}
                     <Panel 
                       defaultSize={layoutConfig.panelSizes['console'] || 25} 
                       minSize={10} 
                       collapsible
-                      onResize={(size) => setLayoutConfig(updatePanelSize(layoutConfig, 'console', size))}
                     >
                       <ConsolePanel output={consoleOutput} isRunning={runTestsMutation.isPending} />
                     </Panel>
                   </PanelGroup>
                 </Panel>
 
-                <PanelResizeHandle className="w-1 bg-border hover:bg-primary/50 transition-colors" />
+                <PanelResizeHandle className="w-1 bg-border hover:bg-primary/50 transition-colors cursor-col-resize" />
 
                 {/* Right Panel - Tests */}
                 <Panel 
                   defaultSize={layoutConfig.panelSizes['tests'] || 40} 
                   minSize={15} 
                   collapsible
-                  onResize={(size) => setLayoutConfig(updatePanelSize(layoutConfig, 'tests', size))}
                 >
                   <div className="h-full overflow-y-auto">
                     <div className="flex items-center gap-2 px-4 py-2 border-b border-border sticky top-0 bg-background z-10">
