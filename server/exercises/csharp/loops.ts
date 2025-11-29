@@ -9,9 +9,9 @@ export const loopsExercises: Exercise[] = [
     difficulty: "Kolay",
     description: "For döngüsü kullanarak 1'den 5'e kadar sayıları yazdırın.",
     instructions: [
-      "For döngüsü oluşturun",
-      "i değişkenini 1'den 5'e kadar döndürün",
-      "Her iterasyonda i değerini Console.WriteLine ile yazdırın"
+      "Döngü değişkenini başlatın (1 ile)",
+      "Döngü koşulunu ayarlayın (5'e kadar)",
+      "Her adımda değişkeni yazdırın"
     ],
     hints: [
       "Syntax: for (int i = başlangıç; i <= bitiş; i++) { }",
@@ -38,9 +38,9 @@ class Program
     difficulty: "Kolay",
     description: "For döngüsü kullanarak 5'ten 1'e kadar sayıları yazdırın.",
     instructions: [
-      "For döngüsü oluşturun",
-      "i değişkenini 5'ten 1'e kadar geriye doğru döndürün",
-      "Her iterasyonda i değerini yazdırın"
+      "Döngü değişkenini başlatın (5 ile)",
+      "Döngü koşulunu tersten ayarlayın",
+      "Her adımda değişkeni yazdırın"
     ],
     hints: [
       "Başlangıç büyük değerle, koşul >= ile yazılabilir",
@@ -67,9 +67,9 @@ class Program
     difficulty: "Kolay",
     description: "While döngüsü kullanarak 1'den 5'e kadar sayıları yazdırın.",
     instructions: [
-      "Bir sayaç değişkeni tanımlayın ve başlatın",
-      "While döngüsü oluşturun",
-      "Döngü içinde sayaç değişkenini yazdırın ve artırın"
+      "Bir sayaç değişkeni başlatın",
+      "While koşulunu yazın",
+      "Döngü içinde sayaç değişkenini yazdırın ve güncelleyin"
     ],
     hints: [
       "Syntax: while (koşul) { }",
@@ -96,9 +96,9 @@ class Program
     difficulty: "Kolay",
     description: "Do-while döngüsü ile en az bir kez çalışan döngü oluşturun.",
     instructions: [
-      "i değişkenini 1 olarak başlatın",
-      "Do-while döngüsü oluşturun",
-      "Döngü içinde i'yi yazdırın ve artırın"
+      "Bir sayaç değişkeni başlatın",
+      "Do-while döngüsü yazın",
+      "Döngü içinde sayaç değişkenini yazdırın ve güncelleyin"
     ],
     hints: [
       "Do-while blok en az bir kez çalışır",
@@ -125,9 +125,9 @@ class Program
     difficulty: "Kolay",
     description: "Foreach döngüsü ile array elemanlarını dolaşın.",
     instructions: [
-      "Birkaç sayı içeren bir integer array tanımlayın",
-      "Foreach döngüsü oluşturun",
-      "Array içindeki her bir elemanı yazdırın"
+      "Birkaç sayı içeren bir array oluşturun",
+      "Foreach döngüsü yazın",
+      "Array'in tüm elemanlarını yazdırın"
     ],
     hints: [
       "Syntax: foreach kullanarak koleksiyondaki her elemanı dolaşabilirsiniz",
