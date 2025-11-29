@@ -67,9 +67,10 @@ interface ExerciseSidebarProps {
   onLogout?: () => void;
   selectedLanguages?: ('csharp' | 'python')[];
   sidebarPosition?: 'left' | 'right';
+  onLanguageChange?: (languages: ('csharp' | 'python')[]) => void;
 }
 
-export default function ExerciseSidebar({ exercises, currentExerciseId, onSelectExercise, username, onLogout, selectedLanguages = ['csharp', 'python'], sidebarPosition = 'left' }: ExerciseSidebarProps) {
+export default function ExerciseSidebar({ exercises, currentExerciseId, onSelectExercise, username, onLogout, selectedLanguages = ['csharp', 'python'], sidebarPosition = 'left', onLanguageChange }: ExerciseSidebarProps) {
   const [activeTab, setActiveTab] = useState<'csharp' | 'python'>(() => {
     if (selectedLanguages.includes('python') && !selectedLanguages.includes('csharp')) {
       return 'python';
@@ -136,10 +137,16 @@ export default function ExerciseSidebar({ exercises, currentExerciseId, onSelect
         </div>
         <div className="flex gap-2 bg-sidebar-accent/20 p-1 rounded">
           {selectedLanguages.includes('csharp') && (
-            <button onClick={() => setActiveTab('csharp')} className={`flex-1 py-1.5 text-xs font-medium rounded transition-colors ${activeTab === 'csharp' ? 'bg-sidebar-accent text-sidebar-accent-foreground' : 'text-muted-foreground hover:text-foreground'}`} data-testid="tab-csharp">C#</button>
+            <button onClick={() => {
+              setActiveTab('csharp');
+              onLanguageChange?.(['csharp']);
+            }} className={`flex-1 py-1.5 text-xs font-medium rounded transition-colors ${activeTab === 'csharp' ? 'bg-sidebar-accent text-sidebar-accent-foreground' : 'text-muted-foreground hover:text-foreground'}`} data-testid="tab-csharp">C#</button>
           )}
           {selectedLanguages.includes('python') && (
-            <button onClick={() => setActiveTab('python')} className={`flex-1 py-1.5 text-xs font-medium rounded transition-colors ${activeTab === 'python' ? 'bg-sidebar-accent text-sidebar-accent-foreground' : 'text-muted-foreground hover:text-foreground'}`} data-testid="tab-python">Python</button>
+            <button onClick={() => {
+              setActiveTab('python');
+              onLanguageChange?.(['python']);
+            }} className={`flex-1 py-1.5 text-xs font-medium rounded transition-colors ${activeTab === 'python' ? 'bg-sidebar-accent text-sidebar-accent-foreground' : 'text-muted-foreground hover:text-foreground'}`} data-testid="tab-python">Python</button>
           )}
         </div>
       </SidebarHeader>

@@ -521,6 +521,7 @@ function LearningPlatform() {
             onLogout={handleLogout}
             selectedLanguages={selectedLanguages}
             sidebarPosition={layoutConfig.sidebarPosition}
+            onLanguageChange={setSelectedLanguages}
           />
         )}
 
@@ -716,6 +717,7 @@ function LearningPlatform() {
             onLogout={handleLogout}
             selectedLanguages={selectedLanguages}
             sidebarPosition={layoutConfig.sidebarPosition}
+            onLanguageChange={setSelectedLanguages}
           />
         )}
       </div>
