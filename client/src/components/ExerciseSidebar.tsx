@@ -66,9 +66,10 @@ interface ExerciseSidebarProps {
   username?: string;
   onLogout?: () => void;
   selectedLanguages?: ('csharp' | 'python')[];
+  sidebarPosition?: 'left' | 'right';
 }
 
-export default function ExerciseSidebar({ exercises, currentExerciseId, onSelectExercise, username, onLogout, selectedLanguages = ['csharp', 'python'] }: ExerciseSidebarProps) {
+export default function ExerciseSidebar({ exercises, currentExerciseId, onSelectExercise, username, onLogout, selectedLanguages = ['csharp', 'python'], sidebarPosition = 'left' }: ExerciseSidebarProps) {
   const [activeTab, setActiveTab] = useState<'csharp' | 'python'>(() => {
     if (selectedLanguages.includes('python') && !selectedLanguages.includes('csharp')) {
       return 'python';
@@ -122,7 +123,7 @@ export default function ExerciseSidebar({ exercises, currentExerciseId, onSelect
   };
 
   return (
-    <Sidebar>
+    <Sidebar side={sidebarPosition}>
       <SidebarHeader className="border-b border-sidebar-border p-4 space-y-3">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-md bg-primary flex items-center justify-center">

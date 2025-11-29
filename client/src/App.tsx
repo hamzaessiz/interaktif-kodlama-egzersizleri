@@ -520,6 +520,7 @@ function LearningPlatform() {
             username={username}
             onLogout={handleLogout}
             selectedLanguages={selectedLanguages}
+            sidebarPosition={layoutConfig.sidebarPosition}
           />
         )}
 
@@ -714,6 +715,7 @@ function LearningPlatform() {
             username={username}
             onLogout={handleLogout}
             selectedLanguages={selectedLanguages}
+            sidebarPosition={layoutConfig.sidebarPosition}
           />
         )}
       </div>
