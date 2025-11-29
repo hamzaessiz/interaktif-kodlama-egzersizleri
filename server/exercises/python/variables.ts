@@ -397,7 +397,7 @@ export const pythonVariablesExercises: Exercise[] = [
 # print(dönüştürülmüş)`,
     testCases: [
       { id: "t1", name: "Dönüştürme yapıldı mı?", description: "int/float/str() kullanılmalı", expected: "int(", pattern: "int\\s*\\(|float\\s*\\(|str\\s*\\(" },
-      { id: "t2", name: "Değişkene atandı mı?", description: "dönüştürülmüş değişkenine", expected: "dönüştürülmüş", pattern: "dönüştürülmüş\\s*=" },
+      { id: "t2", name: "Atama yapıldı mı?", description: "Sonuç bir değişkene atanmalı", expected: "=", pattern: "\\w+\\s*=\\s*(int|float|str)\\s*\\(" },
       { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
@@ -423,8 +423,8 @@ export const pythonVariablesExercises: Exercise[] = [
 # parça = ...
 # print(parça)`,
     testCases: [
-      { id: "t1", name: "Slice kullanıldı mı?", description: "Slice operatörü kullanılmalı", expected: "[:]", pattern: "\\[.*:.*\\]" },
-      { id: "t2", name: "Değişkene atandı mı?", description: "parça değişkenine", expected: "parça", pattern: "parça\\s*=" },
+      { id: "t1", name: "Slice kullanıldı mı?", description: "Slice operatörü kullanılmalı", expected: "[:]", pattern: "\\[\\d+:\\d+\\]" },
+      { id: "t2", name: "Atama yapıldı mı?", description: "Slice sonucu atanmalı", expected: "=", pattern: "\\s*=\\s*rakamlar\\[" },
       { id: "t3", name: "print kullanılıyor mu?", description: "Sonuç yazdırılmalı", expected: "print(", pattern: "print\\s*\\(" }
     ],
     status: "locked"
