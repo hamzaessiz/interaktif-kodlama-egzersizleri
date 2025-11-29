@@ -13,6 +13,7 @@ import ProgressHeader from '@/components/ProgressHeader';
 import InstructionCard from '@/components/InstructionCard';
 import CodeEditor from '@/components/CodeEditor';
 import TestResults from '@/components/TestResults';
+import ConsolePanel from '@/components/ConsolePanel';
 import SuccessModal from '@/components/SuccessModal';
 import Dashboard from '@/components/Dashboard';
 import LoginPage from '@/pages/LoginPage';
@@ -602,12 +603,36 @@ function LearningPlatform() {
           ) : (
             <main className="flex-1 overflow-hidden p-2 sm:p-4 h-full">
               <PanelGroup direction="horizontal" className="h-full rounded-md border border-card-border">
-                <Panel defaultSize={60} minSize={20} collapsible className="overflow-hidden">
-                  <div className="h-full flex flex-col gap-3 sm:gap-4 overflow-hidden">
-                    <div className="flex-shrink-0 min-h-0 overflow-y-auto border-b border-card-border pb-3">
-                      <InstructionCard exercise={currentExercise} />
-                    </div>
-                    <div className="flex-1 min-h-0">
+                {/* Left Panel Group - Vertical: Instructions, Editor, Console */}
+                <Panel 
+                  defaultSize={layoutConfig.panelSizes['left'] || 60} 
+                  minSize={20} 
+                  collapsible 
+                  className="overflow-hidden"
+                  onResize={(size) => setLayoutConfig(updatePanelSize(layoutConfig, 'left', size))}
+                >
+                  <PanelGroup direction="vertical" className="h-full">
+                    {/* Instructions Panel */}
+                    <Panel 
+                      defaultSize={layoutConfig.panelSizes['instructions'] || 25} 
+                      minSize={10} 
+                      collapsible
+                      onResize={(size) => setLayoutConfig(updatePanelSize(layoutConfig, 'instructions', size))}
+                    >
+                      <div className="h-full overflow-y-auto border-b border-card-border">
+                        <InstructionCard exercise={currentExercise} />
+                      </div>
+                    </Panel>
+
+                    <PanelResizeHandle className="h-1 bg-border hover:bg-primary/50 transition-colors" />
+
+                    {/* Editor Panel */}
+                    <Panel 
+                      defaultSize={layoutConfig.panelSizes['editor'] || 50} 
+                      minSize={15} 
+                      collapsible
+                      onResize={(size) => setLayoutConfig(updatePanelSize(layoutConfig, 'editor', size))}
+                    >
                       <CodeEditor
                         code={code}
                         onChange={handleCodeChange}
@@ -625,19 +650,42 @@ function LearningPlatform() {
                         language={currentExercise?.category?.startsWith('py_') ? 'python' : 'csharp'}
                         consoleOutput={consoleOutput}
                       />
-                    </div>
-                  </div>
+                    </Panel>
+
+                    <PanelResizeHandle className="h-1 bg-border hover:bg-primary/50 transition-colors" />
+
+                    {/* Console Panel */}
+                    <Panel 
+                      defaultSize={layoutConfig.panelSizes['console'] || 25} 
+                      minSize={10} 
+                      collapsible
+                      onResize={(size) => setLayoutConfig(updatePanelSize(layoutConfig, 'console', size))}
+                    >
+                      <ConsolePanel output={consoleOutput} isRunning={runTestsMutation.isPending} />
+                    </Panel>
+                  </PanelGroup>
                 </Panel>
 
                 <PanelResizeHandle className="w-1 bg-border hover:bg-primary/50 transition-colors" />
 
-                <Panel defaultSize={40} minSize={15} collapsible className="overflow-hidden">
-                  <div className="h-full overflow-y-auto p-4">
-                    <TestResults
-                      testCases={testResults}
-                      isRunning={runTestsMutation.isPending}
-                      hasRun={hasRun}
-                    />
+                {/* Right Panel - Tests */}
+                <Panel 
+                  defaultSize={layoutConfig.panelSizes['tests'] || 40} 
+                  minSize={15} 
+                  collapsible
+                  onResize={(size) => setLayoutConfig(updatePanelSize(layoutConfig, 'tests', size))}
+                >
+                  <div className="h-full overflow-y-auto">
+                    <div className="flex items-center gap-2 px-4 py-2 border-b border-border sticky top-0 bg-background z-10">
+                      <h3 className="font-semibold text-sm">Testler</h3>
+                    </div>
+                    <div className="p-4">
+                      <TestResults
+                        testCases={testResults}
+                        isRunning={runTestsMutation.isPending}
+                        hasRun={hasRun}
+                      />
+                    </div>
                   </div>
                 </Panel>
               </PanelGroup>
