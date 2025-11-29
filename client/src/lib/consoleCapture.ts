@@ -3,6 +3,66 @@
  * Evaluates variable values from assignments
  */
 
+function evaluateSliceOrIndex(expr: string, variables: Record<string, string>): string | null {
+  try {
+    // Match pattern: varname[start:end:step] or varname[index]
+    const match = expr.match(/^([a-zA-Z_]\w*)\[(.+?)\]$/);
+    if (!match) return null;
+    
+    const varName = match[1];
+    const indexOrSlice = match[2];
+    const baseValue = variables[varName];
+    
+    if (!baseValue) return null;
+    
+    // Try to parse list/tuple value
+    let items: any[] = [];
+    const listMatch = baseValue.match(/^\[(.+)\]$/);
+    const tupleMatch = baseValue.match(/^\((.+)\)$/);
+    
+    if (listMatch || tupleMatch) {
+      const content = listMatch ? listMatch[1] : tupleMatch![1];
+      // Simple split by comma (doesn't handle nested structures perfectly)
+      items = content.split(',').map(s => {
+        s = s.trim();
+        // Remove quotes if string
+        if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) {
+          return s.slice(1, -1);
+        }
+        return s;
+      });
+    } else {
+      return null;
+    }
+    
+    // Handle slice notation: [start:end:step]
+    if (indexOrSlice.includes(':')) {
+      const parts = indexOrSlice.split(':').map(p => p.trim());
+      const start = parts[0] ? parseInt(parts[0]) : undefined;
+      const end = parts[1] ? parseInt(parts[1]) : undefined;
+      const step = parts[2] ? parseInt(parts[2]) : 1;
+      
+      const sliced = items.slice(start, end);
+      const result = step && step > 1 ? sliced.filter((_, i) => i % step === 0) : sliced;
+      
+      if (listMatch) {
+        return '[' + result.join(', ') + ']';
+      } else {
+        return '(' + result.join(', ') + ')';
+      }
+    } else {
+      // Single index
+      const idx = parseInt(indexOrSlice);
+      if (idx >= 0 && idx < items.length) {
+        return items[idx];
+      }
+      return null;
+    }
+  } catch (e) {
+    return null;
+  }
+}
+
 function extractVariableValues(code: string, language: 'python' | 'csharp'): Record<string, string> {
   const variables: Record<string, string> = {};
 
@@ -21,15 +81,24 @@ function extractVariableValues(code: string, language: 'python' | 'csharp'): Rec
         variables[varName] = value;
       } else if (!isNaN(Number(value))) {
         variables[varName] = value;
-      } else if (value.startsWith('[') || value.startsWith('{') || value.startsWith('(')) {
-        // Handle lists, dicts, tuples
+      } else if (value.startsWith('[') || value.startsWith('(')) {
+        // Handle lists, tuples - keep as is
+        variables[varName] = value;
+      } else if (value.startsWith('{')) {
+        // Handle dicts - keep as is
         variables[varName] = value;
       } else if (value.includes('[') && value.includes(':')) {
-        // Handle slices like rakamlar[2:5]
-        variables[varName] = '[slice]';
+        // Handle slices like rakamlar[2:5] - try to evaluate
+        const sliceResult = evaluateSliceOrIndex(value, variables);
+        if (sliceResult) {
+          variables[varName] = sliceResult;
+        }
       } else if (/^[a-zA-Z_]\w*\[/.test(value)) {
-        // Handle indexing like list[0]
-        variables[varName] = '[indexed]';
+        // Handle indexing like list[0] - try to evaluate
+        const indexResult = evaluateSliceOrIndex(value, variables);
+        if (indexResult) {
+          variables[varName] = indexResult;
+        }
       } else if (/^(len|range|list|dict|tuple|str|int|float)\s*\(/.test(value)) {
         // Handle function calls
         variables[varName] = '[function_result]';
