@@ -162,11 +162,11 @@ function LearningPlatform() {
   useEffect(() => {
     if (currentExercise) {
       setCode(currentExercise.starterCode);
-      setTestResults(currentExercise.testCases.map(t => ({ ...t, passed: undefined })));
+      setTestResults(currentExercise.testCases?.map(t => ({ ...t, passed: undefined })) || []);
       setHasRun(false);
       setShowSuccess(false);
     }
-  }, [currentExerciseId, currentExercise?.id]);
+  }, [currentExerciseId, exercises]);
 
   const handleRunTests = useCallback(() => {
     if (!currentExerciseId) return;
