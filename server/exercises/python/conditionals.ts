@@ -23,7 +23,7 @@ export const pythonConditionalsExercises: Exercise[] = [
 #     print('Yetişkin')`,
     testCases: [
       { id: "t1", name: "if kullanıldı mı?", description: "if ifadesi kullanılmalı", expected: "if", pattern: "if\\s+" },
-      { id: "t2", name: "Değişken tanımlı mı?", description: "yas değişkeni tanımlanmalı", expected: "yas = 18", pattern: "yas\\s*=\\s*18" },
+      { id: "t2", name: ">= operatörü var mı?", description: "Karşılaştırma operatörü", expected: ">=", pattern: ">=" },
       { id: "t3", name: "Yazdırılıyor mu?", description: "print() ile yazdırılmalı", expected: "print('Yetişkin')", pattern: "print\\s*\\(['\"]Yetişkin['\"]\\)" }
     ],
     status: "locked"
@@ -51,7 +51,7 @@ export const pythonConditionalsExercises: Exercise[] = [
 #     print('Kaldı')`,
     testCases: [
       { id: "t1", name: "else kullanıldı mı?", description: "else yapısı kullanılmalı", expected: "else:", pattern: "else:" },
-      { id: "t2", name: "Değişken tanımlı mı?", description: "not değişkeni tanımlanmalı", expected: "not = 45", pattern: "not\\s*=\\s*45" },
+      { id: "t2", name: ">= operatörü var mı?", description: "Karşılaştırma operatörü", expected: ">=", pattern: ">=" },
       { id: "t3", name: "print() var mı?", description: "Yazılar yazdırılmalı", expected: "print", pattern: "print\\s*\\(" }
     ],
     status: "locked"
@@ -81,7 +81,7 @@ export const pythonConditionalsExercises: Exercise[] = [
 #     print('Pozitif')`,
     testCases: [
       { id: "t1", name: "elif kullanıldı mı?", description: "elif ifadesi kullanılmalı", expected: "elif", pattern: "elif\\s+" },
-      { id: "t2", name: "Değişken tanımlı mı?", description: "sayi değişkeni tanımlanmalı", expected: "sayi = 5", pattern: "sayi\\s*=\\s*5" },
+      { id: "t2", name: "== operatörü var mı?", description: "Eşitlik kontrolü", expected: "==", pattern: "==" },
       { id: "t3", name: "print() var mı?", description: "Yazılar yazdırılmalı", expected: "print", pattern: "print\\s*\\(" }
     ],
     status: "locked"
@@ -107,8 +107,8 @@ export const pythonConditionalsExercises: Exercise[] = [
 # if yas >= 18 and lisans:
 #     print('İşe Alınabilir')`,
     testCases: [
-      { id: "t1", name: "and kullanıldı mı?", description: "and operatörü kullanılmalı", expected: "and", pattern: "and" },
-      { id: "t2", name: "Değişkenler tanımlı mı?", description: "yas ve lisans tanımlanmalı", expected: "yas = 25", pattern: "yas\\s*=\\s*25" },
+      { id: "t1", name: "and kullanıldı mı?", description: "and operatörü kullanılmalı", expected: "and", pattern: "\\band\\b" },
+      { id: "t2", name: ">= operatörü var mı?", description: "Karşılaştırma operatörü", expected: ">=", pattern: ">=" },
       { id: "t3", name: "print() var mı?", description: "Sonuç yazdırılmalı", expected: "print", pattern: "print\\s*\\(" }
     ],
     status: "locked"
@@ -133,8 +133,8 @@ export const pythonConditionalsExercises: Exercise[] = [
 # if gün == 'Cumartesi' or gün == 'Pazar':
 #     print('Hafta Sonu')`,
     testCases: [
-      { id: "t1", name: "or kullanıldı mı?", description: "or operatörü kullanılmalı", expected: "or", pattern: "or" },
-      { id: "t2", name: "Değişken tanımlı mı?", description: "gün değişkeni tanımlanmalı", expected: "gün", pattern: "gün\\s*=" },
+      { id: "t1", name: "or kullanıldı mı?", description: "or operatörü kullanılmalı", expected: "or", pattern: "\\bor\\b" },
+      { id: "t2", name: "== operatörü var mı?", description: "Eşitlik kontrolü", expected: "==", pattern: "==" },
       { id: "t3", name: "print() var mı?", description: "Sonuç yazdırılmalı", expected: "print", pattern: "print\\s*\\(" }
     ],
     status: "locked"
@@ -159,8 +159,8 @@ export const pythonConditionalsExercises: Exercise[] = [
 # if not yagmurlu:
 #     print('Dışarı Çıkabilirim')`,
     testCases: [
-      { id: "t1", name: "not kullanıldı mı?", description: "not operatörü kullanılmalı", expected: "not", pattern: "not\\s+" },
-      { id: "t2", name: "Değişken tanımlı mı?", description: "yagmurlu değişkeni tanımlanmalı", expected: "yagmurlu = False", pattern: "yagmurlu\\s*=\\s*False" },
+      { id: "t1", name: "not kullanıldı mı?", description: "not operatörü kullanılmalı", expected: "not", pattern: "\\bnot\\b" },
+      { id: "t2", name: "False değeri var mı?", description: "Boolean False değeri", expected: "False", pattern: "False" },
       { id: "t3", name: "print() var mı?", description: "Sonuç yazdırılmalı", expected: "print", pattern: "print\\s*\\(" }
     ],
     status: "locked"
@@ -185,8 +185,8 @@ export const pythonConditionalsExercises: Exercise[] = [
 # if 'elma' in meyveler:
 #     print('Bulundu')`,
     testCases: [
-      { id: "t1", name: "in kullanıldı mı?", description: "in operatörü kullanılmalı", expected: "in", pattern: "in" },
-      { id: "t2", name: "Liste tanımlı mı?", description: "meyveler listesi tanımlanmalı", expected: "meyveler", pattern: "meyveler\\s*=" },
+      { id: "t1", name: "in kullanıldı mı?", description: "in operatörü kullanılmalı", expected: "in", pattern: "\\bin\\b" },
+      { id: "t2", name: "Liste tanımlı mı?", description: "meyveler listesi tanımlanmalı", expected: "meyveler", pattern: "meyveler\\s*=.*\\[" },
       { id: "t3", name: "print() var mı?", description: "Sonuç yazdırılmalı", expected: "print", pattern: "print\\s*\\(" }
     ],
     status: "locked"
@@ -214,7 +214,7 @@ export const pythonConditionalsExercises: Exercise[] = [
 #         print('Her ikisi de doğru')`,
     testCases: [
       { id: "t1", name: "İçiçe if var mı?", description: "İçiçe if yapısı olmalı", expected: "if", pattern: "if.*if" },
-      { id: "t2", name: "Değişkenler tanımlı mı?", description: "x ve y tanımlanmalı", expected: "x = 10", pattern: "x\\s*=\\s*10" },
+      { id: "t2", name: "> operatörü var mı?", description: "Büyüktür karşılaştırması", expected: ">", pattern: ">" },
       { id: "t3", name: "print() var mı?", description: "Sonuç yazdırılmalı", expected: "print", pattern: "print\\s*\\(" }
     ],
     status: "locked"
