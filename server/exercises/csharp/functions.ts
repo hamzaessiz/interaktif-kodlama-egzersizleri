@@ -28,7 +28,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "static void var mı?", description: "static void", expected: "static void", pattern: "static\\s+void" }
+      { id: "t1", name: "static void var mı?", description: "static void Selamla()", expected: "static void", pattern: "static\\s+void\\s+Selamla" },
+      { id: "t2", name: "Fonksiyon çağrılıyor mu?", description: "Selamla() çağrısı", expected: "Selamla()", pattern: "Selamla\\s*\\(\\s*\\)" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile yazdırma", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -58,7 +60,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "parametre var mı?", description: "parameter", expected: "parameter", pattern: "\\(" }
+      { id: "t1", name: "parametre var mı?", description: "string parametre", expected: "string", pattern: "\\(\\s*string\\s+\\w+" },
+      { id: "t2", name: "Fonksiyon çağrılıyor mu?", description: "Fonksiyon çağrısı", expected: "(", pattern: "\\(\\s*\"" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile yazdırma", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -88,7 +92,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "return var mı?", description: "return", expected: "return", pattern: "return" }
+      { id: "t1", name: "return var mı?", description: "return ile toplam döndürme", expected: "return", pattern: "return" },
+      { id: "t2", name: "int dönüş türü var mı?", description: "Toplama operatörü", expected: "+", pattern: "\\+|return\\s+\\w+\\s*\\+" },
+      { id: "t3", name: "Fonksiyon çağrılıyor mu?", description: "Main'de fonksiyon çağrısı", expected: "(", pattern: "\\(.*\\)" }
     ],
     status: "locked"
   },
@@ -118,7 +124,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "virgülle ayrılmış parametre var mı?", description: "multiple params", expected: ",", pattern: "," }
+      { id: "t1", name: "virgülle ayrılmış 3 parametre var mı?", description: "int a, int b, int c", expected: ",", pattern: ",\\s*int\\s+\\w+\\s*," },
+      { id: "t2", name: "Ortalama hesaplanıyor mu?", description: "Ortalama işlemi", expected: "/", pattern: "\\/" },
+      { id: "t3", name: "return var mı?", description: "Sonuç döndürülmeli", expected: "return", pattern: "return" }
     ],
     status: "locked"
   },
@@ -148,7 +156,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "string parametre var mı?", description: "string", expected: "string", pattern: "string" }
+      { id: "t1", name: "string parametre var mı?", description: "string parametre", expected: "string", pattern: "string\\s+" },
+      { id: "t2", name: "Length var mı?", description: "string.Length", expected: "Length", pattern: "\\.Length" },
+      { id: "t3", name: "return var mı?", description: "Uzunluk döndürülmeli", expected: "return", pattern: "return" }
     ],
     status: "locked"
   },

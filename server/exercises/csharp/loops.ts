@@ -151,7 +151,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "foreach var mı?", description: "foreach", expected: "foreach", pattern: "foreach\\s*\\(" }
+      { id: "t1", name: "foreach döngüsü var mı?", description: "foreach (int e in array)", expected: "foreach", pattern: "foreach\\s*\\(" },
+      { id: "t2", name: "Array tanımlı mı?", description: "Array oluşturulmalı", expected: "[", pattern: "\\[" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile yazdırma", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -180,7 +182,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "for var mı?", description: "for", expected: "for", pattern: "for\\s*\\(" }
+      { id: "t1", name: "for döngüsü var mı?", description: "for döngüsü", expected: "for", pattern: "for\\s*\\(" },
+      { id: "t2", name: "+= operatörü var mı?", description: "toplam += i", expected: "+=", pattern: "\\+=" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile sonuç", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -209,7 +213,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "break var mı?", description: "break", expected: "break", pattern: "break" }
+      { id: "t1", name: "break var mı?", description: "if içinde break", expected: "break", pattern: "break" },
+      { id: "t2", name: "if koşulu var mı?", description: "i == 5 koşulu", expected: "==", pattern: "==\\s*5" },
+      { id: "t3", name: "for döngüsü var mı?", description: "for döngüsü", expected: "for", pattern: "for\\s*\\(" }
     ],
     status: "locked"
   },
@@ -238,7 +244,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "continue var mı?", description: "continue", expected: "continue", pattern: "continue" }
+      { id: "t1", name: "continue var mı?", description: "if içinde continue", expected: "continue", pattern: "continue" },
+      { id: "t2", name: "if koşulu var mı?", description: "i == 3 koşulu", expected: "==", pattern: "==\\s*3" },
+      { id: "t3", name: "for döngüsü var mı?", description: "for döngüsü", expected: "for", pattern: "for\\s*\\(" }
     ],
     status: "locked"
   },
@@ -267,7 +275,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "iki for var mı?", description: "for", expected: "for", pattern: "for\\s*\\(" }
+      { id: "t1", name: "nested for var mı?", description: "iç içe for döngüsü", expected: "for", pattern: "for\\s*\\(.*for\\s*\\(" },
+      { id: "t2", name: "iki döngü değişkeni var mı?", description: "i ve j değişkenleri", expected: "i", pattern: "i.*j|j.*i" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile yazdırma", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -296,7 +306,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "iki for var mı?", description: "nested for", expected: "for", pattern: "for\\s*\\(" }
+      { id: "t1", name: "nested for var mı?", description: "iç içe for döngüsü", expected: "for", pattern: "for\\s*\\(.*for\\s*\\(" },
+      { id: "t2", name: "çarpım işlemi var mı?", description: "i*j çarpımı", expected: "*", pattern: "i\\s*\\*\\s*j" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile yazdırma", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },

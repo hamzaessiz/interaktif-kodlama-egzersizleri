@@ -28,7 +28,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "class var mı?", description: "class", expected: "class", pattern: "class\\s+\\w+" }
+      { id: "t1", name: "class tanımı var mı?", description: "class Kitap { }", expected: "class", pattern: "class\\s+\\w+\\s*\\{" },
+      { id: "t2", name: "new ile nesne oluşturuluyor mu?", description: "new Kitap()", expected: "new", pattern: "new\\s+\\w+" },
+      { id: "t3", name: "Main fonksiyonunda var mı?", description: "Main fonksiyonunda tanımlı", expected: "Main", pattern: "static\\s+void\\s+Main" }
     ],
     status: "locked"
   },
@@ -58,7 +60,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "public var mı?", description: "public", expected: "public", pattern: "public" }
+      { id: "t1", name: "public property var mı?", description: "public string Marka { get; set; }", expected: "public", pattern: "public.*get.*set" },
+      { id: "t2", name: "get; set; var mı?", description: "Auto-property", expected: "get", pattern: "get\\s*;\\s*set" },
+      { id: "t3", name: "nesne oluşturuluyor mu?", description: "Nesne oluşturma ve property set", expected: "new", pattern: "new\\s+\\w+" }
     ],
     status: "locked"
   },
@@ -88,7 +92,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "public var mı?", description: "public", expected: "public", pattern: "public" }
+      { id: "t1", name: "public metodu var mı?", description: "public void Topla()", expected: "public", pattern: "public\\s+\\w+\\s+\\w+\\s*\\(" },
+      { id: "t2", name: "Console.WriteLine var mı?", description: "Metodu içinde çıktı", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" },
+      { id: "t3", name: "Metodu çağrılıyor mu?", description: "Main'de çağrı", expected: ".", pattern: "\\w+\\.\\w+\\s*\\(" }
     ],
     status: "locked"
   },
@@ -118,7 +124,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "parametre var mı?", description: "parameter", expected: "parameter", pattern: "\\(" }
+      { id: "t1", name: "kurucu var mı?", description: "Sınıf adı ile aynı isimli metod", expected: "(", pattern: "\\w+\\s*\\(.*\\)\\s*\\{" },
+      { id: "t2", name: "kurucu parametresi var mı?", description: "Kurucu parametresi", expected: "(", pattern: "\\(\\s*\\w+" },
+      { id: "t3", name: "new ile çağrılıyor mu?", description: "new ile kurucu çağrısı", expected: "new", pattern: "new\\s+\\w+\\s*\\(" }
     ],
     status: "locked"
   },
