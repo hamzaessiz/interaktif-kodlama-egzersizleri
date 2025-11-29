@@ -179,7 +179,7 @@ export function validateCode(exerciseId: string, code: string) {
     
     return exercise.testCases.map((test) => ({
       ...test,
-      passed: test.pattern ? new RegExp(test.pattern, "gi").test(codeWithoutComments) : false
+      passed: test.pattern ? new RegExp(test.pattern, "gis").test(codeWithoutComments) : false
     }));
   } else {
     // For C#: keep original validation
@@ -205,7 +205,7 @@ export function validateCode(exerciseId: string, code: string) {
     
     return exercise.testCases.map((test) => ({
       ...test,
-      passed: test.pattern ? new RegExp(test.pattern, "gi").test(codeWithoutComments) : false
+      passed: test.pattern ? new RegExp(test.pattern, "gis").test(codeWithoutComments) : false
     }));
   }
 }
@@ -225,7 +225,7 @@ export function validatePythonOutput(exerciseId: string, actualOutput: string): 
     expectedLine = expectedLine.replace(/\bTrue\b/g, 'true').replace(/\bFalse\b/g, 'false');
     
     const passed = actualLine === expectedLine || 
-                   (test.pattern ? new RegExp(test.pattern, "gi").test(actualLine) : false);
+                   (test.pattern ? new RegExp(test.pattern, "gis").test(actualLine) : false);
     
     return {
       ...test,
