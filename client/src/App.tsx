@@ -17,7 +17,7 @@ import Dashboard from '@/components/Dashboard';
 import LoginPage from '@/pages/LoginPage';
 import AdminPanel from '@/pages/AdminPanel';
 
-import { fetchExercises, runTests, fetchProgress, saveCode, type ProgressData } from '@/lib/api';
+import { fetchExercises, runTests, fetchProgress, saveCode, runCSharpCode, type ProgressData } from '@/lib/api';
 import { extractConsoleOutput } from '@/lib/consoleCapture';
 import { runPythonCode, extractInputStatements, replaceInputStatements } from '@/lib/python-runner';
 import type { Exercise, TestCase, Category } from '@shared/schema';
@@ -257,10 +257,32 @@ function LearningPlatform() {
       });
       await runPythonCodeWithClean(code);
     } else {
-      // C# - use pattern matching
-      const output = extractConsoleOutput(code, language);
-      setConsoleOutput(output);
-      runTestsMutation.mutate({ exerciseId: currentExerciseId, code });
+      // C# - run via Mono backend
+      toast({
+        title: 'C# kodunu çalıştırıyor...',
+        description: 'Lütfen bekleyin',
+      });
+      
+      try {
+        const result = await runCSharpCode(code);
+        if (result.error) {
+          setConsoleOutput(`Hata: ${result.error}`);
+          runTestsMutation.mutate({ 
+            exerciseId: currentExerciseId, 
+            code,
+            csharpOutput: ''
+          });
+        } else {
+          setConsoleOutput(result.output);
+          runTestsMutation.mutate({ 
+            exerciseId: currentExerciseId, 
+            code,
+            csharpOutput: result.output
+          });
+        }
+      } catch (error) {
+        setConsoleOutput('C# çalıştırma hatası');
+      }
     }
   }, [currentExerciseId, code, currentExercise, runTestsMutation, toast]);
 

@@ -73,6 +73,22 @@ export async function fetchProgress(language: 'csharp' | 'python' = 'csharp'): P
   return response.json();
 }
 
+export async function runCSharpCode(code: string): Promise<{ output: string; error: string | null }> {
+  const response = await fetch('/api/run-csharp', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({ code }),
+  });
+  
+  if (!response.ok) {
+    throw new Error('Failed to run C# code');
+  }
+  
+  return response.json();
+}
+
 export async function saveCode(exerciseId: string, code: string): Promise<void> {
   const visitorId = getVisitorId();
   await fetch('/api/progress/save-code', {

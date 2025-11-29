@@ -4,6 +4,7 @@ hidden = [".config", ".git", "generated-icon.png", "node_modules", "dist"]
 
 [nix]
 channel = "stable-24_05"
+packages = ["mono"]
 
 [deployment]
 deploymentTarget = "autoscale"
@@ -23,12 +24,12 @@ localPort = 38505
 externalPort = 3001
 
 [[ports]]
-localPort = 40919
-externalPort = 3003
-
-[[ports]]
 localPort = 45119
 externalPort = 3000
+
+[[ports]]
+localPort = 45729
+externalPort = 3003
 
 [env]
 PORT = "5000"

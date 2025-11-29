@@ -5,6 +5,7 @@ import { exercises, validateCode, getExerciseById } from "./exercises";
 import { z } from "zod";
 import type { Exercise } from "@shared/schema";
 import bcrypt from "bcrypt";
+import { runCSharpCode } from "./lib/csharp-runner";
 
 export async function registerRoutes(
   httpServer: Server,
@@ -189,11 +190,28 @@ export async function registerRoutes(
     code: z.string(),
     visitorId: z.string(),
     pythonOutput: z.string().optional(),
+    csharpOutput: z.string().optional(),
+  });
+
+  // C# code execution endpoint
+  app.post("/api/run-csharp", async (req, res) => {
+    try {
+      const { code } = req.body;
+      if (!code) {
+        return res.status(400).json({ error: "Code required" });
+      }
+      
+      const result = await runCSharpCode(code);
+      res.json(result);
+    } catch (error: any) {
+      console.error("Error running C# code:", error);
+      res.status(500).json({ error: "Failed to run C# code" });
+    }
   });
 
   app.post("/api/run-tests", async (req, res) => {
     try {
-      const { exerciseId, code, visitorId, pythonOutput } = runTestsSchema.parse(req.body);
+      const { exerciseId, code, visitorId, pythonOutput, csharpOutput } = runTestsSchema.parse(req.body);
       
       const exercise = getExerciseById(exerciseId);
       if (!exercise) {
@@ -205,6 +223,9 @@ export async function registerRoutes(
       if (pythonOutput !== undefined) {
         const { validatePythonOutput } = await import('./exercises');
         results = validatePythonOutput(exerciseId, pythonOutput);
+      } else if (csharpOutput !== undefined) {
+        const { validatePythonOutput } = await import('./exercises');
+        results = validatePythonOutput(exerciseId, csharpOutput);
       } else {
         results = validateCode(exerciseId, code);
       }
