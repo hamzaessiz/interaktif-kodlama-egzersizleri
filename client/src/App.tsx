@@ -509,7 +509,7 @@ function LearningPlatform() {
 
   return (
     <SidebarProvider style={sidebarStyle}>
-      <div className={`flex h-screen w-full bg-background flex-col md:flex-row ${layoutConfig.sidebarPosition === 'right' ? 'flex-row-reverse' : ''}`}>
+      <div className={`flex h-screen w-full bg-background ${layoutConfig.sidebarPosition === 'right' ? 'flex-row-reverse' : 'flex-row'}`}>
         <ExerciseSidebar
           exercises={exercises}
           currentExerciseId={currentExerciseId || ''}
