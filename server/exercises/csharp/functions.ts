@@ -188,7 +188,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "if var mı?", description: "if", expected: "if", pattern: "if\\s*\\(" }
+      { id: "t1", name: "if var mı?", description: "if", expected: "if", pattern: "if\\s*\\(" },
+      { id: "t2", name: "return var mı?", description: "return", expected: "return", pattern: "return" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile sonuç", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -218,7 +220,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "for var mı?", description: "for", expected: "for", pattern: "for\\s*\\(" }
+      { id: "t1", name: "for var mı?", description: "for", expected: "for", pattern: "for\\s*\\(" },
+      { id: "t2", name: "return var mı?", description: "return", expected: "return", pattern: "return" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile sonuç", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -248,7 +252,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "bool var mı?", description: "bool", expected: "bool", pattern: "bool" }
+      { id: "t1", name: "bool var mı?", description: "bool", expected: "bool", pattern: "bool" },
+      { id: "t2", name: "return true/false var mı?", description: "return ile boolean", expected: "return", pattern: "return\\s*(true|false)" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile sonuç", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -278,7 +284,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "int[] var mı?", description: "int[]", expected: "[]", pattern: "\\[\\]" }
+      { id: "t1", name: "int[] var mı?", description: "int[]", expected: "[]", pattern: "\\[\\]" },
+      { id: "t2", name: "return var mı?", description: "return ile dönüş", expected: "return", pattern: "return" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile sonuç", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -308,7 +316,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "void var mı?", description: "void", expected: "void", pattern: "void" }
+      { id: "t1", name: "void var mı?", description: "void", expected: "void", pattern: "void" },
+      { id: "t2", name: "Fonksiyon çağrısı var mı?", description: "Fonksiyon çağrısı", expected: "(", pattern: "\\(\\s*\\)" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile mesaj", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -340,7 +350,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "static var mı?", description: "static", expected: "static", pattern: "static" }
+      { id: "t1", name: "static var mı?", description: "static", expected: "static", pattern: "static" },
+      { id: "t2", name: "Overload fonksiyonlar var mı?", description: "Aynı ad farklı parametre", expected: "(", pattern: "\\(" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile sonuç", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -370,7 +382,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "return var mı?", description: "return", expected: "return", pattern: "return" }
+      { id: "t1", name: "return var mı?", description: "return", expected: "return", pattern: "return" },
+      { id: "t2", name: "Fonksiyon kendini çağırıyor mu?", description: "recursion", expected: "fonksiyon adı", pattern: "\\(" },
+      { id: "t3", name: "if koşulu var mı?", description: "base case", expected: "if", pattern: "if\\s*\\(" }
     ],
     status: "locked"
   },
@@ -400,7 +414,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "= kullanılmış mı?", description: "default", expected: "=", pattern: "=" }
+      { id: "t1", name: "= kullanılmış mı?", description: "default", expected: "=", pattern: "=" },
+      { id: "t2", name: "Parametre var mı?", description: "fonksiyon parametresi", expected: "(", pattern: "\\(" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile sonuç", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -430,7 +446,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "parametre var mı?", description: "parameter", expected: "parameter", pattern: "\\(" }
+      { id: "t1", name: "parametre var mı?", description: "parameter", expected: "parameter", pattern: "\\(" },
+      { id: "t2", name: "Adlandırılmış parametre var mı?", description: "ad: değer", expected: ":", pattern: ":\\s*" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile sonuç", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -460,7 +478,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "int[] var mı?", description: "int[]", expected: "[]", pattern: "\\[\\]" }
+      { id: "t1", name: "int[] var mı?", description: "int[]", expected: "[]", pattern: "\\[\\]" },
+      { id: "t2", name: "for döngüsü var mı?", description: "array değiştirme", expected: "for", pattern: "for\\s*\\(" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile sonuç", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -490,7 +510,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "out var mı?", description: "out", expected: "out", pattern: "out" }
+      { id: "t1", name: "out var mı?", description: "out", expected: "out", pattern: "out" },
+      { id: "t2", name: "Parametre atama var mı?", description: "out parametreler set", expected: "=", pattern: "=" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile sonuç", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -520,7 +542,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "string dönüş var mı?", description: "string", expected: "string", pattern: "return\\s+\"" }
+      { id: "t1", name: "string dönüş var mı?", description: "string", expected: "string", pattern: "return\\s+\"" },
+      { id: "t2", name: "String birleştirme var mı?", description: "+", expected: "+", pattern: "\\+" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile sonuç", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -550,7 +574,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "Math.PI var mı?", description: "double", expected: "double", pattern: "double" }
+      { id: "t1", name: "Math.PI var mı?", description: "double", expected: "double", pattern: "double" },
+      { id: "t2", name: "Çarpım işlemi var mı?", description: "*", expected: "*", pattern: "\\*" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile sonuç", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -580,7 +606,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "if var mı?", description: "if", expected: "if", pattern: "if" }
+      { id: "t1", name: "if var mı?", description: "if", expected: "if", pattern: "if" },
+      { id: "t2", name: "return var mı?", description: "return", expected: "return", pattern: "return" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile sonuç", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -610,7 +638,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "params var mı?", description: "params", expected: "params", pattern: "params" }
+      { id: "t1", name: "params var mı?", description: "params", expected: "params", pattern: "params" },
+      { id: "t2", name: "for döngüsü var mı?", description: "array döngüsü", expected: "for", pattern: "for\\s*\\(" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile sonuç", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -642,7 +672,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "return var mı?", description: "return", expected: "return", pattern: "return" }
+      { id: "t1", name: "return var mı?", description: "return", expected: "return", pattern: "return" },
+      { id: "t2", name: "if koşulu var mı?", description: "base case kontrol", expected: "if", pattern: "if\\s*\\(" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile sonuç", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -672,7 +704,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "int değişken var mı?", description: "int", expected: "int", pattern: "int" }
+      { id: "t1", name: "int değişken var mı?", description: "int", expected: "int", pattern: "int" },
+      { id: "t2", name: "++ ve -- operatörleri var mı?", description: "++ veya --", expected: "++", pattern: "\\+\\+|--" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile sonuç", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -702,7 +736,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "delegate var mı?", description: "delegate", expected: "delegate", pattern: "delegate" }
+      { id: "t1", name: "delegate var mı?", description: "delegate", expected: "delegate", pattern: "delegate" },
+      { id: "t2", name: "Fonksiyon referansı var mı?", description: "callback", expected: "(", pattern: "\\(" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile sonuç", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -732,7 +768,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "ref var mı?", description: "ref", expected: "ref", pattern: "ref" }
+      { id: "t1", name: "ref var mı?", description: "ref", expected: "ref", pattern: "ref" },
+      { id: "t2", name: "Döngü var mı?", description: "for veya while", expected: "for", pattern: "for\\s*\\(|while\\s*\\(" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile sonuç", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   },
@@ -762,7 +800,9 @@ class Program
     }
 }`,
     testCases: [
-      { id: "t1", name: "=> var mı?", description: "lambda", expected: "=>", pattern: "=>" }
+      { id: "t1", name: "=> var mı?", description: "lambda", expected: "=>", pattern: "=>" },
+      { id: "t2", name: "Parametre var mı?", description: "lambda parametresi", expected: "(", pattern: "\\(" },
+      { id: "t3", name: "Çıktı var mı?", description: "Console.WriteLine ile sonuç", expected: "Console.WriteLine", pattern: "Console\\.WriteLine" }
     ],
     status: "locked"
   }
