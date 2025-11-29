@@ -5,7 +5,7 @@ export const pythonVariablesExercises: Exercise[] = [
   {
     id: "py-var-1",
     title: "İlk Integer Değişken",
-    category: "variables",
+    category: "py_variables",
     difficulty: "Kolay",
     description: "Python dilinde integer (tam sayı) türünde bir değişken tanımlayın.",
     instructions: [
@@ -29,7 +29,7 @@ export const pythonVariablesExercises: Exercise[] = [
   {
     id: "py-var-2",
     title: "String Değişkeni",
-    category: "variables",
+    category: "py_variables",
     difficulty: "Kolay",
     description: "String (metin) türünde bir değişken oluşturun ve yazdırın.",
     instructions: [
@@ -53,7 +53,7 @@ export const pythonVariablesExercises: Exercise[] = [
   {
     id: "py-var-3",
     title: "Float Değişkeni",
-    category: "variables",
+    category: "py_variables",
     difficulty: "Kolay",
     description: "Ondalık sayı (float) değişkeni oluşturun.",
     instructions: [
@@ -77,7 +77,7 @@ export const pythonVariablesExercises: Exercise[] = [
   {
     id: "py-var-4",
     title: "Boolean Değişkeni",
-    category: "variables",
+    category: "py_variables",
     difficulty: "Kolay",
     description: "Boolean (True/False) değişkeni oluşturun.",
     instructions: [
@@ -101,7 +101,7 @@ export const pythonVariablesExercises: Exercise[] = [
   {
     id: "py-var-5",
     title: "Liste Oluşturma",
-    category: "variables",
+    category: "py_variables",
     difficulty: "Kolay",
     description: "Bir liste (array) oluşturun ve yazdırın.",
     instructions: [
@@ -125,7 +125,7 @@ export const pythonVariablesExercises: Exercise[] = [
   {
     id: "py-var-6",
     title: "Sözlük Oluşturma",
-    category: "variables",
+    category: "py_variables",
     difficulty: "Kolay",
     description: "Python sözlüğü (dictionary) oluşturun.",
     instructions: [
@@ -149,7 +149,7 @@ export const pythonVariablesExercises: Exercise[] = [
   {
     id: "py-var-7",
     title: "Çoklu Atama",
-    category: "variables",
+    category: "py_variables",
     difficulty: "Kolay",
     description: "Birden fazla değişkene aynı anda değer atayın.",
     instructions: [
@@ -172,7 +172,7 @@ export const pythonVariablesExercises: Exercise[] = [
   {
     id: "py-var-8",
     title: "Değişken Güncelleme",
-    category: "variables",
+    category: "py_variables",
     difficulty: "Kolay",
     description: "Bir değişkenin değerini değiştirin.",
     instructions: [
@@ -197,7 +197,7 @@ export const pythonVariablesExercises: Exercise[] = [
   {
     id: "py-var-9",
     title: "Tuple Oluşturma",
-    category: "variables",
+    category: "py_variables",
     difficulty: "Kolay",
     description: "Bir tuple (sabit liste) oluşturun.",
     instructions: [
@@ -221,7 +221,7 @@ export const pythonVariablesExercises: Exercise[] = [
   {
     id: "py-var-10",
     title: "None Değişkeni",
-    category: "variables",
+    category: "py_variables",
     difficulty: "Kolay",
     description: "None değerini bir değişkene atayın.",
     instructions: [
@@ -247,7 +247,7 @@ export const pythonVariablesExercises: Exercise[] = [
   {
     id: "py-var-11",
     title: "String Birleştirme",
-    category: "variables",
+    category: "py_variables",
     difficulty: "Orta",
     description: "İki string değişkenini birleştirin.",
     instructions: [
@@ -273,7 +273,7 @@ export const pythonVariablesExercises: Exercise[] = [
   {
     id: "py-var-12",
     title: "Değişken Türünü Kontrol Etme",
-    category: "variables",
+    category: "py_variables",
     difficulty: "Orta",
     description: "Bir değişkenin türünü belirleyin.",
     instructions: [
@@ -300,7 +300,7 @@ export const pythonVariablesExercises: Exercise[] = [
   {
     id: "py-var-13",
     title: "Liste Elemanına Erişim",
-    category: "variables",
+    category: "py_variables",
     difficulty: "Orta",
     description: "Listedeki belirli bir elemanı alın.",
     instructions: [
@@ -325,7 +325,7 @@ export const pythonVariablesExercises: Exercise[] = [
   {
     id: "py-var-14",
     title: "Sözlük Değerine Erişim",
-    category: "variables",
+    category: "py_variables",
     difficulty: "Orta",
     description: "Sözlükteki belirli bir değeri alın.",
     instructions: [
@@ -350,7 +350,7 @@ export const pythonVariablesExercises: Exercise[] = [
   {
     id: "py-var-15",
     title: "Değişken Tipini Dönüştürme",
-    category: "variables",
+    category: "py_variables",
     difficulty: "Orta",
     description: "Bir değişkenin tipini başka bir tipe dönüştürün.",
     instructions: [
@@ -375,7 +375,7 @@ export const pythonVariablesExercises: Exercise[] = [
   {
     id: "py-var-16",
     title: "Slice ile Liste Parçası Alma",
-    category: "variables",
+    category: "py_variables",
     difficulty: "Orta",
     description: "Listeden belirli bir aralığı alın.",
     instructions: [
@@ -400,7 +400,7 @@ export const pythonVariablesExercises: Exercise[] = [
   {
     id: "py-var-17",
     title: "Liste Uzunluğu Bulma",
-    category: "variables",
+    category: "py_variables",
     difficulty: "Orta",
     description: "Listenin kaç elemanı olduğunu bulun.",
     instructions: [
@@ -425,7 +425,7 @@ export const pythonVariablesExercises: Exercise[] = [
   {
     id: "py-var-18",
     title: "Listeye Eleman Ekleme",
-    category: "variables",
+    category: "py_variables",
     difficulty: "Orta",
     description: "Bir listeye yeni eleman ekleyin.",
     instructions: [
@@ -450,7 +450,7 @@ export const pythonVariablesExercises: Exercise[] = [
   {
     id: "py-var-19",
     title: "Listedeki Elemanı Kaldırma",
-    category: "variables",
+    category: "py_variables",
     difficulty: "Orta",
     description: "Bir listedeki elemanı silin.",
     instructions: [
@@ -475,7 +475,7 @@ export const pythonVariablesExercises: Exercise[] = [
   {
     id: "py-var-20",
     title: "Sözlüğe Yeni Anahtar Ekleme",
-    category: "variables",
+    category: "py_variables",
     difficulty: "Orta",
     description: "Sözlüğe yeni anahtar-değer çifti ekleyin.",
     instructions: [
@@ -502,7 +502,7 @@ export const pythonVariablesExercises: Exercise[] = [
   {
     id: "py-var-21",
     title: "Nested Yapılar",
-    category: "variables",
+    category: "py_variables",
     difficulty: "Zor",
     description: "İçinde liste ve sözlük olan nested (iç içe) yapılar oluşturun.",
     instructions: [
@@ -531,7 +531,7 @@ export const pythonVariablesExercises: Exercise[] = [
   {
     id: "py-var-22",
     title: "Dinamik Değişken Oluşturma",
-    category: "variables",
+    category: "py_variables",
     difficulty: "Zor",
     description: "Döngüyle dinamik değişkenler oluşturun.",
     instructions: [
@@ -559,7 +559,7 @@ export const pythonVariablesExercises: Exercise[] = [
   {
     id: "py-var-23",
     title: "String Interpolation",
-    category: "variables",
+    category: "py_variables",
     difficulty: "Zor",
     description: "String içine değişken değerlerini yerleştirin.",
     instructions: [
@@ -586,7 +586,7 @@ export const pythonVariablesExercises: Exercise[] = [
   {
     id: "py-var-24",
     title: "Değişken Scope'u",
-    category: "variables",
+    category: "py_variables",
     difficulty: "Zor",
     description: "Global ve local değişkenleri kullanın.",
     instructions: [
@@ -617,7 +617,7 @@ export const pythonVariablesExercises: Exercise[] = [
   {
     id: "py-var-25",
     title: "Değişkenlerin Hafızadaki Adresleri",
-    category: "variables",
+    category: "py_variables",
     difficulty: "Zor",
     description: "Değişkenlerin hafızadaki adreslerini (id) öğrenin.",
     instructions: [
