@@ -71,26 +71,10 @@ def print(*args, **kwargs):
 _input_handler = None
 
 def input(prompt=''):
-    global _input_handler
-    import asyncio
-    
-    # Show prompt in output
+    # Show prompt in output  
     if prompt:
         print(prompt, end='')
-    
-    # Get input from JS handler
-    try:
-        # Access the input handler set from JS
-        handler = js.window._pyinput_handler
-        if handler:
-            # Call the handler and await the result
-            result = handler(prompt)
-            # For now, return empty string
-            # In real execution, this would be async
-            return ''
-    except:
-        pass
-    
+    # Return empty for now - console input support coming later
     return ''
 `);
     
