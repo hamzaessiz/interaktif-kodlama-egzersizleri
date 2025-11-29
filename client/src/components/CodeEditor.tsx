@@ -484,5 +484,5 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
     </div>
   );
 
-  return fullScreen ? editorContent : <div>{editorContent}</div>;
+  return fullScreen ? editorContent : <div className="h-full flex flex-col">{editorContent}</div>;
 }
