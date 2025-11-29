@@ -166,16 +166,16 @@ export default function ExerciseSidebar({ exercises, currentExerciseId, onSelect
             <p className="text-xs text-muted-foreground">Egzersizler</p>
           </div>
         </div>
-        <div className="flex flex-wrap gap-1 bg-sidebar-accent/20 p-1 rounded items-center justify-center">
+        <div className="flex gap-2 bg-sidebar-accent/20 p-1 rounded">
           {selectedLanguages.includes('csharp') && (
             <button onClick={() => {
               setActiveTab('csharp');
-            }} className={`flex-1 min-w-12 py-1.5 px-2 text-xs font-medium rounded transition-colors ${activeTab === 'csharp' ? 'bg-sidebar-accent text-sidebar-accent-foreground' : 'text-muted-foreground hover:text-foreground'}`} data-testid="tab-csharp">C#</button>
+            }} className={`flex-1 py-1.5 text-xs font-medium rounded transition-colors ${activeTab === 'csharp' ? 'bg-sidebar-accent text-sidebar-accent-foreground' : 'text-muted-foreground hover:text-foreground'}`} data-testid="tab-csharp">C#</button>
           )}
           {selectedLanguages.includes('python') && (
             <button onClick={() => {
               setActiveTab('python');
-            }} className={`flex-1 min-w-12 py-1.5 px-2 text-xs font-medium rounded transition-colors ${activeTab === 'python' ? 'bg-sidebar-accent text-sidebar-accent-foreground' : 'text-muted-foreground hover:text-foreground'}`} data-testid="tab-python">Python</button>
+            }} className={`flex-1 py-1.5 text-xs font-medium rounded transition-colors ${activeTab === 'python' ? 'bg-sidebar-accent text-sidebar-accent-foreground' : 'text-muted-foreground hover:text-foreground'}`} data-testid="tab-python">Python</button>
           )}
         </div>
       </SidebarHeader>
