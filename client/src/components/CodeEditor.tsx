@@ -166,15 +166,15 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
       return;
     }
 
-    // Ctrl+Shift+T toggles tests (fullscreen only)
-    if (fullScreen && (e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'T') {
+    // Alt+T toggles tests (fullscreen only)
+    if (fullScreen && e.altKey && e.key === 't') {
       e.preventDefault();
       onTestsToggle?.(!showTests);
       return;
     }
 
-    // Ctrl+Shift+G toggles instructions/tasks (fullscreen only)
-    if (fullScreen && (e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'G') {
+    // Alt+G toggles instructions/tasks (fullscreen only)
+    if (fullScreen && e.altKey && e.key === 'g') {
       e.preventDefault();
       onInstructionsToggle?.(!showInstructions);
       return;
@@ -388,7 +388,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
                 variant={showTests ? "default" : "ghost"}
                 onClick={() => onTestsToggle?.(!showTests)}
                 data-testid="button-toggle-tests-fullscreen"
-                title="Testleri aç/kapat (Ctrl+Shift+T)"
+                title="Testleri aç/kapat (Alt+T)"
               >
                 <span className="text-xs">📋 Testler</span>
               </Button>
@@ -397,7 +397,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
                 variant={showInstructions ? "default" : "ghost"}
                 onClick={() => onInstructionsToggle?.(!showInstructions)}
                 data-testid="button-toggle-instructions-fullscreen"
-                title="Görevleri aç/kapat (Ctrl+Shift+G)"
+                title="Görevleri aç/kapat (Alt+G)"
               >
                 <span className="text-xs">📝 Görevler</span>
               </Button>
