@@ -67,9 +67,9 @@ class Program
     difficulty: "Kolay",
     description: "While döngüsü kullanarak 1'den 5'e kadar sayıları yazdırın.",
     instructions: [
-      "i değişkenini 1 olarak başlatın",
-      "While döngüsü ile i <= 5 koşulunu kontrol edin",
-      "Döngü içinde i'yi yazdırın ve artırın"
+      "Bir sayaç değişkeni tanımlayın ve başlatın",
+      "While döngüsü oluşturun",
+      "Döngü içinde sayaç değişkenini yazdırın ve artırın"
     ],
     hints: [
       "Syntax: while (koşul) { }",
@@ -97,7 +97,7 @@ class Program
     description: "Do-while döngüsü ile en az bir kez çalışan döngü oluşturun.",
     instructions: [
       "i değişkenini 1 olarak başlatın",
-      "Do-while döngüsü kullanın: do { } while (koşul);",
+      "Do-while döngüsü oluşturun",
       "Döngü içinde i'yi yazdırın ve artırın"
     ],
     hints: [
@@ -125,12 +125,12 @@ class Program
     difficulty: "Kolay",
     description: "Foreach döngüsü ile array elemanlarını dolaşın.",
     instructions: [
-      "int[] sayilar = { 1, 2, 3, 4, 5 }; array'i tanımlayın",
+      "Birkaç sayı içeren bir integer array tanımlayın",
       "Foreach döngüsü oluşturun",
       "Array içindeki her bir elemanı yazdırın"
     ],
     hints: [
-      "Syntax: foreach (tip degisken in koleksiyon) { }",
+      "Syntax: foreach kullanarak koleksiyondaki her elemanı dolaşabilirsiniz",
       "Foreach otomatik olarak tüm elemanları dolaşır"
     ],
     starterCode: `using System;
