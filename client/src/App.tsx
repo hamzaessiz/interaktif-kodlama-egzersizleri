@@ -22,6 +22,7 @@ import { fetchExercises, runTests, fetchProgress, saveCode, runCSharpCode, type 
 import { extractConsoleOutput } from '@/lib/consoleCapture';
 import { runPythonCode, extractInputStatements, replaceInputStatements } from '@/lib/python-runner';
 import { extractCSharpInputStatements, replaceCSharpInputStatements } from '@/lib/csharp-runner';
+import { loadLayoutConfig, saveLayoutConfig, updatePanelSize, setSidebarPosition, type LayoutConfig } from '@/lib/layoutConfig';
 import type { Exercise, TestCase, Category } from '@shared/schema';
 
 function LearningPlatform() {
@@ -78,6 +79,8 @@ function LearningPlatform() {
   const [showInputModal, setShowInputModal] = useState(false);
   const [currentInputIndex, setCurrentInputIndex] = useState(0);
   const [pendingCode, setPendingCode] = useState<string | null>(null);
+  const [layoutConfig, setLayoutConfig] = useState<LayoutConfig>(() => loadLayoutConfig());
+  const [showLayoutModal, setShowLayoutModal] = useState(false);
 
   const { data: exercises = [], isLoading: exercisesLoading, refetch: refetchExercises } = useQuery<Exercise[]>({
     queryKey: ['/api/exercises'],
@@ -156,6 +159,10 @@ function LearningPlatform() {
       localStorage.setItem('theme', 'light');
     }
   }, [isDarkMode]);
+
+  useEffect(() => {
+    saveLayoutConfig(layoutConfig);
+  }, [layoutConfig]);
 
   // Auto-open tests when tests run
   useEffect(() => {
@@ -501,7 +508,7 @@ function LearningPlatform() {
 
   return (
     <SidebarProvider style={sidebarStyle}>
-      <div className="flex h-screen w-full bg-background flex-col md:flex-row">
+      <div className={`flex h-screen w-full bg-background flex-col md:flex-row ${layoutConfig.sidebarPosition === 'right' ? 'flex-row-reverse' : ''}`}>
         <ExerciseSidebar
           exercises={exercises}
           currentExerciseId={currentExerciseId || ''}
@@ -519,6 +526,13 @@ function LearningPlatform() {
             progressData={progressData}
             username={username}
             onLogout={handleLogout}
+            onLayoutClick={() => setShowLayoutModal(true)}
+            sidebarPosition={layoutConfig.sidebarPosition}
+            onSidebarPositionChange={(pos) => {
+              setLayoutConfig(setSidebarPosition(layoutConfig, pos));
+              setShowLayoutModal(false);
+            }}
+            showLayoutModal={showLayoutModal}
           />
 
           {editorFullScreen ? (

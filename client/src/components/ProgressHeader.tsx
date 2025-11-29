@@ -1,7 +1,7 @@
 import { Progress } from '@/components/ui/progress';
 import { SidebarTrigger } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
-import { Moon, Sun, BarChart3, LogOut, User } from 'lucide-react';
+import { Moon, Sun, BarChart3, LogOut, User, Layout } from 'lucide-react';
 import type { ProgressData } from '@/lib/api';
 
 interface ProgressHeaderProps {
@@ -11,15 +11,19 @@ interface ProgressHeaderProps {
   progressData?: ProgressData;
   username?: string;
   onLogout?: () => void;
+  onLayoutClick?: () => void;
+  sidebarPosition?: 'left' | 'right';
+  onSidebarPositionChange?: (pos: 'left' | 'right') => void;
+  showLayoutModal?: boolean;
 }
 
-export default function ProgressHeader({ isDarkMode, onToggleDarkMode, onShowDashboard, progressData, username, onLogout }: ProgressHeaderProps) {
+export default function ProgressHeader({ isDarkMode, onToggleDarkMode, onShowDashboard, progressData, username, onLogout, onLayoutClick, sidebarPosition, onSidebarPositionChange, showLayoutModal }: ProgressHeaderProps) {
   const completed = progressData?.completed ?? 0;
   const total = progressData?.total ?? 16;
   const progressPercent = total > 0 ? (completed / total) * 100 : 0;
 
   return (
-    <header className="h-14 border-b border-border bg-background flex items-center justify-between px-4 gap-4">
+    <header className="h-14 border-b border-border bg-background flex items-center justify-between px-4 gap-4 relative">
       <div className="flex items-center gap-2">
         <SidebarTrigger data-testid="button-sidebar-toggle" />
       </div>
@@ -49,6 +53,40 @@ export default function ProgressHeader({ isDarkMode, onToggleDarkMode, onShowDas
         >
           <BarChart3 className="w-4 h-4" />
         </Button>
+        <div className="relative">
+          <Button 
+            size="icon" 
+            variant="ghost" 
+            onClick={onLayoutClick}
+            data-testid="button-layout-settings"
+            title="Düzen Ayarları"
+          >
+            <Layout className="w-4 h-4" />
+          </Button>
+          {showLayoutModal && (
+            <div className="absolute right-0 mt-1 w-48 bg-card border border-border rounded-md shadow-lg z-50">
+              <div className="p-3 border-b border-border">
+                <p className="text-xs font-semibold text-muted-foreground">Sidebar Konumu</p>
+              </div>
+              <div className="p-2 space-y-1">
+                <button
+                  onClick={() => onSidebarPositionChange?.('left')}
+                  className={`w-full px-3 py-2 text-sm rounded text-left ${sidebarPosition === 'left' ? 'bg-primary/20 text-primary' : 'hover:bg-sidebar/50'}`}
+                  data-testid="button-sidebar-left"
+                >
+                  ← Sol Tarafta
+                </button>
+                <button
+                  onClick={() => onSidebarPositionChange?.('right')}
+                  className={`w-full px-3 py-2 text-sm rounded text-left ${sidebarPosition === 'right' ? 'bg-primary/20 text-primary' : 'hover:bg-sidebar/50'}`}
+                  data-testid="button-sidebar-right"
+                >
+                  Sağ Tarafta →
+                </button>
+              </div>
+            </div>
+          )}
+        </div>
         <Button 
           size="icon" 
           variant="ghost" 
