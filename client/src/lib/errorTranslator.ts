@@ -1,7 +1,11 @@
 // Turkish error translator for C# and Python
 export function translateErrorToTurkish(error: string): string {
   if (!error) return '';
-  
+
+  // Extract line number if present
+  const lineMatch = error.match(/line (\d+)|Satır (\d+)|:(\d+):/);
+  const lineNum = lineMatch ? (lineMatch[1] || lineMatch[2] || lineMatch[3]) : null;
+
   const csharpErrorMap: Record<string, string> = {
     'CS1002': 'Sözdizimi Hatası: Noktalı virgül (;) bekleniyor',
     'CS0103': 'Değişken Tanımlanmamış: Adı tanımlanmamış',
@@ -10,12 +14,11 @@ export function translateErrorToTurkish(error: string): string {
     'CS0246': 'Tür Bulunamadı: Sınıf tanımlanmamış',
     'CS0019': 'Operator Hatası: Operatör bu türde kullanılamaz',
     'CS0029': 'Dönüştürme Hatası: Türler uyuşmuyor',
-    'error CS': 'C# Derleme Hatası',
   };
 
   const pythonErrorMap: Record<string, string> = {
-    'SyntaxError': 'Sözdizimi Hatası',
     'IndentationError': 'Girinti Hatası',
+    'SyntaxError': 'Sözdizimi Hatası',
     'NameError': 'Değişken Tanımlanmamış',
     'TypeError': 'Tür Hatası',
     'ValueError': 'Değer Hatası',
@@ -26,32 +29,31 @@ export function translateErrorToTurkish(error: string): string {
     'ZeroDivisionError': 'Sıfıra Bölme Hatası',
   };
 
-  const generalMap: Record<string, string> = {
-    'expected': 'beklenen',
-    'missing': 'eksik',
-    'undefined': 'tanımlı değil',
-    'cannot': 'yapılamaz',
-    'not defined': 'tanımlanmamış',
-  };
-  
-  let translated = error;
-  
-  // First try C# error codes
-  for (const [key, value] of Object.entries(csharpErrorMap)) {
-    if (translated.includes(key)) {
-      return value;
+  // Check for C# error codes first
+  for (const [code, message] of Object.entries(csharpErrorMap)) {
+    if (error.includes(code)) {
+      return lineNum ? `Satır ${lineNum}: ${message}` : message;
     }
   }
-  
-  // Then Python errors
-  for (const [key, value] of Object.entries(pythonErrorMap)) {
-    translated = translated.replace(new RegExp(`\\b${key}\\b`, 'gi'), value);
+
+  // Check for Python errors
+  for (const [errorType, message] of Object.entries(pythonErrorMap)) {
+    if (error.includes(errorType)) {
+      return lineNum ? `Satır ${lineNum}: ${message}` : message;
+    }
   }
-  
-  // Then general keywords
-  for (const [key, value] of Object.entries(generalMap)) {
-    translated = translated.replace(new RegExp(key, 'gi'), value);
-  }
-  
-  return translated;
+
+  // If no specific error type found, clean up the message
+  let cleaned = error
+    .replace(/expected/gi, 'beklenen')
+    .replace(/missing/gi, 'eksik')
+    .replace(/undefined/gi, 'tanımlı değil')
+    .replace(/cannot/gi, 'yapılamaz')
+    .replace(/not defined/gi, 'tanımlanmamış')
+    .replace(/unbekeli/gi, 'beklenen')
+    .trim();
+
+  // Remove extra details after first meaningful part
+  const firstLine = cleaned.split('\n')[0];
+  return lineNum ? `Satır ${lineNum}: ${firstLine}` : firstLine;
 }
