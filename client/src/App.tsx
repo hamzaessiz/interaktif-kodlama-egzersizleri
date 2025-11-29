@@ -20,6 +20,7 @@ import AdminPanel from '@/pages/AdminPanel';
 import { fetchExercises, runTests, fetchProgress, saveCode, runCSharpCode, type ProgressData } from '@/lib/api';
 import { extractConsoleOutput } from '@/lib/consoleCapture';
 import { runPythonCode, extractInputStatements, replaceInputStatements } from '@/lib/python-runner';
+import { extractCSharpInputStatements, replaceCSharpInputStatements } from '@/lib/csharp-runner';
 import type { Exercise, TestCase, Category } from '@shared/schema';
 
 function LearningPlatform() {
@@ -201,12 +202,19 @@ function LearningPlatform() {
         setShowInputModal(false);
         if (pendingCode) {
           const values = updated.map(ip => ip.value);
-          const cleanCode = replaceInputStatements(pendingCode, values);
-          runPythonCodeWithClean(cleanCode);
+          const isPython = currentExercise?.category?.startsWith('py_');
+          
+          if (isPython) {
+            const cleanCode = replaceInputStatements(pendingCode, values);
+            runPythonCodeWithClean(cleanCode);
+          } else {
+            const cleanCode = replaceCSharpInputStatements(pendingCode, values);
+            runCSharpCodeWithClean(cleanCode);
+          }
         }
       }
     }
-  }, [currentInputIndex, inputPrompts, pendingCode]);
+  }, [currentInputIndex, inputPrompts, pendingCode, currentExercise]);
 
   const runPythonCodeWithClean = async (cleanCode: string) => {
     try {
@@ -228,6 +236,29 @@ function LearningPlatform() {
       }
     } catch (error) {
       setConsoleOutput('Python çalıştırma hatası');
+    }
+  };
+
+  const runCSharpCodeWithClean = async (cleanCode: string) => {
+    try {
+      const result = await runCSharpCode(cleanCode);
+      if (result.error) {
+        setConsoleOutput(`Hata: ${result.error}`);
+        runTestsMutation.mutate({ 
+          exerciseId: currentExerciseId, 
+          code,
+          csharpOutput: ''
+        });
+      } else {
+        setConsoleOutput(result.output);
+        runTestsMutation.mutate({ 
+          exerciseId: currentExerciseId, 
+          code,
+          csharpOutput: result.output
+        });
+      }
+    } catch (error) {
+      setConsoleOutput('C# çalıştırma hatası');
     }
   };
 
@@ -257,7 +288,18 @@ function LearningPlatform() {
       });
       await runPythonCodeWithClean(code);
     } else {
-      // C# - run via Mono backend
+      // C# - check for ReadLine inputs
+      const csharpInputs = extractCSharpInputStatements(code);
+      
+      if (csharpInputs.length > 0) {
+        // Show input modal for C#
+        setInputPrompts(csharpInputs.map(inp => ({ prompt: inp.prompt, value: '' })));
+        setShowInputModal(true);
+        setPendingCode(code);
+        return;
+      }
+      
+      // No inputs - run directly
       toast({
         title: 'C# kodunu çalıştırıyor...',
         description: 'Lütfen bekleyin',
