@@ -18,14 +18,16 @@ function validatePythonSyntax(code: string): string | null {
   let expectIndent = 0; // Next line must be at least this indented
   
   for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
+    let line = lines[i];
     const trimmed = line.trim();
     
     // Skip empty lines and comments
     if (!trimmed || trimmed.startsWith('#')) continue;
     
-    const indent = line.search(/\S/);
-    if (indent === -1) continue; // Empty line
+    // Normalize tabs to spaces (1 tab = 4 spaces)
+    const leadingWhitespace = line.match(/^(\s*)/)?.[1] || '';
+    const normalizedLeading = leadingWhitespace.replace(/\t/g, '    ');
+    const indent = normalizedLeading.length;
     
     // Check indentation - must be multiple of 4
     if (indent % 4 !== 0) {
