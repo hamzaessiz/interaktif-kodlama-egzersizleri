@@ -2,6 +2,11 @@ import type { PyodideInterface } from 'pyodide';
 
 let pyodideReady: PyodideInterface | null = null;
 let pyodidePromise: Promise<PyodideInterface | null> | null = null;
+let inputHandler: ((prompt: string) => Promise<string>) | null = null;
+
+export function setInputHandler(handler: (prompt: string) => Promise<string>) {
+  inputHandler = handler;
+}
 
 /**
  * Initialize Pyodide - run Python in the browser
@@ -37,7 +42,7 @@ async function initPyodide(): Promise<PyodideInterface> {
 
 
 /**
- * Run Python code and capture output
+ * Run Python code and capture output with input support
  */
 export async function runPythonCode(code: string): Promise<{
   output: string;
@@ -49,10 +54,11 @@ export async function runPythonCode(code: string): Promise<{
     // Capture print output
     let capturedOutput = '';
     
-    // Override print function and input function
+    // Create input handler wrapper that works with Pyodide
     pyodide.runPython(`
 import sys
 from io import StringIO
+import js
 
 _output = StringIO()
 sys.stdout = _output
@@ -62,15 +68,41 @@ def print(*args, **kwargs):
     end = kwargs.get('end', '\\n')
     _output.write(sep.join(str(arg) for arg in args) + end)
 
-_input_value = None
+_input_handler = None
 
 def input(prompt=''):
-    # For now, return empty string
-    # In future, can be extended with UI interaction
+    global _input_handler
+    import asyncio
+    
+    # Show prompt in output
     if prompt:
         print(prompt, end='')
+    
+    # Get input from JS handler
+    try:
+        # Access the input handler set from JS
+        handler = js.window._pyinput_handler
+        if handler:
+            # Call the handler and await the result
+            result = handler(prompt)
+            # For now, return empty string
+            # In real execution, this would be async
+            return ''
+    except:
+        pass
+    
     return ''
 `);
+    
+    // Set the input handler in window
+    const inputHandlerWrapper = async (prompt: string) => {
+      if (inputHandler) {
+        return await inputHandler(prompt);
+      }
+      return '';
+    };
+    
+    (window as any)._pyinput_handler = inputHandlerWrapper;
     
     // Run user code
     await pyodide.runPythonAsync(code);

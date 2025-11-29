@@ -19,7 +19,7 @@ import AdminPanel from '@/pages/AdminPanel';
 
 import { fetchExercises, runTests, fetchProgress, saveCode, type ProgressData } from '@/lib/api';
 import { extractConsoleOutput } from '@/lib/consoleCapture';
-import { runPythonCode } from '@/lib/python-runner';
+import { runPythonCode, setInputHandler } from '@/lib/python-runner';
 import type { Exercise, TestCase, Category } from '@shared/schema';
 
 function LearningPlatform() {
@@ -72,6 +72,8 @@ function LearningPlatform() {
   const [fullScreenShowInstructions, setFullScreenShowInstructions] = useState(false);
   const [fullScreenShowTests, setFullScreenShowTests] = useState(false);
   const [consoleOutput, setConsoleOutput] = useState('');
+  const [inputPrompt, setInputPrompt] = useState('');
+  const [showInputField, setShowInputField] = useState(false);
 
   const { data: exercises = [], isLoading: exercisesLoading, refetch: refetchExercises } = useQuery<Exercise[]>({
     queryKey: ['/api/exercises'],
@@ -190,7 +192,20 @@ function LearningPlatform() {
     const language = isPython ? 'python' : 'csharp';
     
     if (isPython) {
-      // Run Python code using Pyodide and send output to backend
+      // Set up input handler for Python input()
+      setInputHandler(async (prompt: string) => {
+        return new Promise((resolve) => {
+          setInputPrompt(prompt);
+          setShowInputField(true);
+          // Store resolve in window for the input handler to call
+          (window as any)._inputResolve = (value: string) => {
+            setShowInputField(false);
+            setInputPrompt('');
+            resolve(value);
+          };
+        });
+      });
+      
       toast({
         title: 'Python kodunu çalıştırıyor...',
         description: 'Lütfen bekleyin',
