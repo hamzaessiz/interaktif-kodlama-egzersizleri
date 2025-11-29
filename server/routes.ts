@@ -188,18 +188,27 @@ export async function registerRoutes(
     exerciseId: z.string(),
     code: z.string(),
     visitorId: z.string(),
+    pythonOutput: z.string().optional(),
   });
 
   app.post("/api/run-tests", async (req, res) => {
     try {
-      const { exerciseId, code, visitorId } = runTestsSchema.parse(req.body);
+      const { exerciseId, code, visitorId, pythonOutput } = runTestsSchema.parse(req.body);
       
       const exercise = getExerciseById(exerciseId);
       if (!exercise) {
         return res.status(404).json({ error: "Exercise not found" });
       }
 
-      const results = validateCode(exerciseId, code);
+      // If Python output provided, use it for validation
+      let results;
+      if (pythonOutput !== undefined) {
+        const { validatePythonOutput } = await import('./exercises');
+        results = validatePythonOutput(exerciseId, pythonOutput);
+      } else {
+        results = validateCode(exerciseId, code);
+      }
+      
       const allPassed = results.every(r => r.passed);
 
       if (allPassed) {

@@ -32,7 +32,7 @@ export interface RunTestsResult {
   exerciseId: string;
 }
 
-export async function runTests(exerciseId: string, code: string): Promise<RunTestsResult> {
+export async function runTests(exerciseId: string, code: string, pythonOutput?: string): Promise<RunTestsResult> {
   const visitorId = getVisitorId();
   const response = await fetch('/api/run-tests', {
     method: 'POST',
@@ -43,6 +43,7 @@ export async function runTests(exerciseId: string, code: string): Promise<RunTes
       exerciseId,
       code,
       visitorId,
+      ...(pythonOutput !== undefined && { pythonOutput }),
     }),
   });
   

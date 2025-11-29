@@ -19,6 +19,7 @@ import AdminPanel from '@/pages/AdminPanel';
 
 import { fetchExercises, runTests, fetchProgress, saveCode, type ProgressData } from '@/lib/api';
 import { extractConsoleOutput } from '@/lib/consoleCapture';
+import { runPythonCode } from '@/lib/python-runner';
 import type { Exercise, TestCase, Category } from '@shared/schema';
 
 function LearningPlatform() {
@@ -183,13 +184,45 @@ function LearningPlatform() {
     }
   }, [currentExercise]);
 
-  const handleRunTests = useCallback(() => {
+  const handleRunTests = useCallback(async () => {
     if (!currentExerciseId) return;
-    const language = currentExercise?.category?.startsWith('py_') ? 'python' : 'csharp';
-    const output = extractConsoleOutput(code, language);
-    setConsoleOutput(output);
-    runTestsMutation.mutate({ exerciseId: currentExerciseId, code });
-  }, [currentExerciseId, code, currentExercise, runTestsMutation]);
+    const isPython = currentExercise?.category?.startsWith('py_');
+    const language = isPython ? 'python' : 'csharp';
+    
+    if (isPython) {
+      // Run Python code using Pyodide and send output to backend
+      toast({
+        title: 'Python kodunu çalıştırıyor...',
+        description: 'Lütfen bekleyin',
+      });
+      
+      try {
+        const result = await runPythonCode(code);
+        if (result.error) {
+          setConsoleOutput(`Hata: ${result.error}`);
+          runTestsMutation.mutate({ 
+            exerciseId: currentExerciseId, 
+            code,
+            pythonOutput: ''
+          });
+        } else {
+          setConsoleOutput(result.output);
+          runTestsMutation.mutate({ 
+            exerciseId: currentExerciseId, 
+            code,
+            pythonOutput: result.output
+          });
+        }
+      } catch (error) {
+        setConsoleOutput('Python çalıştırma hatası');
+      }
+    } else {
+      // C# - use pattern matching
+      const output = extractConsoleOutput(code, language);
+      setConsoleOutput(output);
+      runTestsMutation.mutate({ exerciseId: currentExerciseId, code });
+    }
+  }, [currentExerciseId, code, currentExercise, runTestsMutation, toast]);
 
   const handleResetCode = useCallback(() => {
     if (currentExercise) {

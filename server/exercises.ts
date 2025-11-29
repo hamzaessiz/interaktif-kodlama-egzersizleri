@@ -1,4 +1,4 @@
-import type { Exercise } from "@shared/schema";
+import type { Exercise, TestCase } from "@shared/schema";
 import { csharpExercises } from "./exercises/csharp";
 import { pythonExercises } from "./exercises/python";
 import { validatePythonCode } from "./python-validator";
@@ -208,6 +208,27 @@ export function validateCode(exerciseId: string, code: string) {
       passed: test.pattern ? new RegExp(test.pattern, "gi").test(codeWithoutComments) : false
     }));
   }
+}
+
+export function validatePythonOutput(exerciseId: string, actualOutput: string): Array<TestCase & { passed: boolean }> {
+  const exercise = getExerciseById(exerciseId);
+  if (!exercise) return [];
+  
+  const lines = actualOutput.trim().split('\n');
+  
+  return exercise.testCases.map((test, idx) => {
+    const expectedLine = test.expected?.trim() || '';
+    const actualLine = lines[idx]?.trim() || '';
+    
+    const passed = actualLine === expectedLine || 
+                   (test.pattern ? new RegExp(test.pattern, "gi").test(actualLine) : false);
+    
+    return {
+      ...test,
+      passed,
+      actual: actualLine || '[no output]'
+    };
+  });
 }
 
 export function getExerciseById(id: string): Exercise | undefined {
