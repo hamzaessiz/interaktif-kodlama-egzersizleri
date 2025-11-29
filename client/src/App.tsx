@@ -19,7 +19,7 @@ import AdminPanel from '@/pages/AdminPanel';
 
 import { fetchExercises, runTests, fetchProgress, saveCode, type ProgressData } from '@/lib/api';
 import { extractConsoleOutput } from '@/lib/consoleCapture';
-import { runPythonCode, setInputHandler } from '@/lib/python-runner';
+import { runPythonCode, setInputCallback, provideInput } from '@/lib/python-runner';
 import type { Exercise, TestCase, Category } from '@shared/schema';
 
 function LearningPlatform() {
@@ -73,7 +73,8 @@ function LearningPlatform() {
   const [fullScreenShowTests, setFullScreenShowTests] = useState(false);
   const [consoleOutput, setConsoleOutput] = useState('');
   const [inputPrompt, setInputPrompt] = useState('');
-  const [showInputField, setShowInputField] = useState(false);
+  const [showInputModal, setShowInputModal] = useState(false);
+  const [inputValue, setInputValue] = useState('');
 
   const { data: exercises = [], isLoading: exercisesLoading, refetch: refetchExercises } = useQuery<Exercise[]>({
     queryKey: ['/api/exercises'],
@@ -185,6 +186,28 @@ function LearningPlatform() {
       setTestResults(tests);
     }
   }, [currentExercise]);
+
+  // Setup input callback for Python input() support
+  useEffect(() => {
+    setInputCallback(async (prompt: string) => {
+      return new Promise<string>((resolve) => {
+        setInputPrompt(prompt);
+        setShowInputModal(true);
+        setInputValue('');
+        (window as any)._resolveInput = (value: string) => {
+          setShowInputModal(false);
+          resolve(value);
+        };
+      });
+    });
+  }, []);
+
+  const handleSubmitInput = useCallback(() => {
+    if ((window as any)._resolveInput) {
+      (window as any)._resolveInput(inputValue);
+      setInputValue('');
+    }
+  }, [inputValue]);
 
   const handleRunTests = useCallback(async () => {
     if (!currentExerciseId) return;
@@ -536,6 +559,30 @@ function LearningPlatform() {
           onContinue={handleContinueCategory}
           progressData={progressData}
         />
+
+        {showInputModal && (
+          <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50">
+            <div className="bg-card border border-border rounded-lg p-6 shadow-lg max-w-sm mx-4">
+              <p className="text-sm font-medium mb-3">{inputPrompt}</p>
+              <input
+                type="text"
+                value={inputValue}
+                onChange={(e) => setInputValue(e.target.value)}
+                onKeyDown={(e) => e.key === 'Enter' && handleSubmitInput()}
+                autoFocus
+                className="w-full px-3 py-2 border border-border rounded-md bg-background text-sm mb-4 focus:outline-none focus:ring-2 focus:ring-primary"
+                data-testid="input-console-value"
+              />
+              <button
+                onClick={handleSubmitInput}
+                className="w-full px-3 py-2 bg-primary text-primary-foreground rounded-md text-sm font-medium hover:opacity-90"
+                data-testid="button-submit-input"
+              >
+                Gönder
+              </button>
+            </div>
+          </div>
+        )}
 
       </div>
     </SidebarProvider>

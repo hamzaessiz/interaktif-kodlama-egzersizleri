@@ -2,10 +2,18 @@ import type { PyodideInterface } from 'pyodide';
 
 let pyodideReady: PyodideInterface | null = null;
 let pyodidePromise: Promise<PyodideInterface | null> | null = null;
-let inputHandler: ((prompt: string) => Promise<string>) | null = null;
+let inputQueue: { prompt: string; resolve: (value: string) => void }[] = [];
+let inputCallback: ((prompt: string) => Promise<string>) | null = null;
 
-export function setInputHandler(handler: (prompt: string) => Promise<string>) {
-  inputHandler = handler;
+export function setInputCallback(callback: (prompt: string) => Promise<string>) {
+  inputCallback = callback;
+}
+
+export async function provideInput(value: string) {
+  if (inputQueue.length > 0) {
+    const { resolve } = inputQueue.shift()!;
+    resolve(value);
+  }
 }
 
 /**
@@ -42,7 +50,7 @@ async function initPyodide(): Promise<PyodideInterface> {
 
 
 /**
- * Run Python code and capture output with input support
+ * Run Python code and capture output with async input support
  */
 export async function runPythonCode(code: string): Promise<{
   output: string;
@@ -54,7 +62,7 @@ export async function runPythonCode(code: string): Promise<{
     // Capture print output
     let capturedOutput = '';
     
-    // Create input handler wrapper that works with Pyodide
+    // Create async-friendly input handler that works with Pyodide + JS interop
     pyodide.runPython(`
 import sys
 from io import StringIO
@@ -68,25 +76,29 @@ def print(*args, **kwargs):
     end = kwargs.get('end', '\\n')
     _output.write(sep.join(str(arg) for arg in args) + end)
 
-_input_handler = None
-
-def input(prompt=''):
+async def input(prompt=''):
     # Show prompt in output  
     if prompt:
         print(prompt, end='')
-    # Return empty for now - console input support coming later
+    
+    # Call JS function to handle input via modal
+    if hasattr(js, '_inputFunction'):
+        result = await js._inputFunction(prompt)
+        return result
+    
     return ''
 `);
     
-    // Set the input handler in window
-    const inputHandlerWrapper = async (prompt: string) => {
-      if (inputHandler) {
-        return await inputHandler(prompt);
-      }
-      return '';
+    // Set the input function that will be called from Python
+    (window as any)._inputFunction = async (prompt: string) => {
+      return new Promise<string>((resolve) => {
+        inputQueue.push({ prompt, resolve });
+        // Trigger callback so React can show modal
+        if (inputCallback) {
+          inputCallback(prompt).then(resolve);
+        }
+      });
     };
-    
-    (window as any)._pyinput_handler = inputHandlerWrapper;
     
     // Run user code
     await pyodide.runPythonAsync(code);
