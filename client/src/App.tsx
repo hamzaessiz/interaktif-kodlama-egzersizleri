@@ -661,7 +661,7 @@ function LearningPlatform() {
                 >
                   <PanelGroup 
                     direction="vertical" 
-                    className="h-full"
+                    className="h-full gap-0"
                     onLayout={(sizes) => {
                       setLayoutConfig({ ...layoutConfig, panelSizes: { ...layoutConfig.panelSizes, instructions: sizes[0], editor: sizes[1], console: sizes[2] } });
                     }}
