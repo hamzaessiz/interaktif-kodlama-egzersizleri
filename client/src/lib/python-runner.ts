@@ -122,13 +122,11 @@ def print(*args, **kwargs):
       error: null
     };
   } catch (error: any) {
-    // Extract Python error message
+    // Extract Python error message - preserve full multiline errors
     const errorMsg = error.message || error.toString();
     
-    // Clean up Pyodide error messages
-    const cleanError = errorMsg
-      .replace(/^Error: /, '')
-      .split('\n')[0]; // Get first line only
+    // Clean up Pyodide error messages but keep all lines
+    const cleanError = errorMsg.replace(/^Error: /, '');
     
     return {
       output: '',

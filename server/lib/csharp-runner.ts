@@ -32,7 +32,7 @@ export async function runCSharpCode(code: string): Promise<{
     } catch (compileErr: any) {
       return {
         output: '',
-        error: (compileErr.stderr || compileErr.message || 'Compilation failed').substring(0, 500)
+        error: compileErr.stderr || compileErr.message || 'Compilation failed'
       };
     }
     
@@ -45,12 +45,12 @@ export async function runCSharpCode(code: string): Promise<{
       
       return {
         output: (stdout || '').trim(),
-        error: stderr ? stderr.substring(0, 500) : null
+        error: stderr ? stderr : null
       };
     } catch (runErr: any) {
       return {
         output: '',
-        error: (runErr.stderr || runErr.message || 'Runtime error').substring(0, 500)
+        error: runErr.stderr || runErr.message || 'Runtime error'
       };
     }
   } finally {
