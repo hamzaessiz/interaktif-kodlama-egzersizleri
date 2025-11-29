@@ -269,6 +269,10 @@ function LearningPlatform() {
     }
   };
 
+  useEffect(() => {
+    saveLayoutConfig(layoutConfig);
+  }, [layoutConfig]);
+
   const handleRunTests = useCallback(async () => {
     if (!currentExerciseId) return;
     const isPython = currentExercise?.category?.startsWith('py_');
@@ -600,7 +604,13 @@ function LearningPlatform() {
             </main>
           ) : (
             <main className="flex-1 overflow-hidden p-2 sm:p-4 h-full">
-              <PanelGroup direction="horizontal" className="h-full rounded-md border border-card-border">
+              <PanelGroup 
+                direction="horizontal" 
+                className="h-full rounded-md border border-card-border"
+                onLayout={(sizes) => {
+                  setLayoutConfig({ ...layoutConfig, panelSizes: { ...layoutConfig.panelSizes, left: sizes[0], tests: sizes[1] } });
+                }}
+              >
                 {/* Left Panel Group - Vertical: Instructions, Editor, Console */}
                 <Panel 
                   defaultSize={layoutConfig.panelSizes['left'] || 60} 
@@ -608,7 +618,13 @@ function LearningPlatform() {
                   collapsible 
                   className="overflow-hidden"
                 >
-                  <PanelGroup direction="vertical" className="h-full">
+                  <PanelGroup 
+                    direction="vertical" 
+                    className="h-full"
+                    onLayout={(sizes) => {
+                      setLayoutConfig({ ...layoutConfig, panelSizes: { ...layoutConfig.panelSizes, instructions: sizes[0], editor: sizes[1], console: sizes[2] } });
+                    }}
+                  >
                     {/* Instructions Panel */}
                     <Panel 
                       defaultSize={layoutConfig.panelSizes['instructions'] || 25} 
