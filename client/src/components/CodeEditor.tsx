@@ -350,7 +350,36 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
     const newCode = e.currentTarget.value;
     onChange(newCode);
     highlightCode(newCode);
-  }, [onChange, highlightCode]);
+
+    // Update suggestions
+    const textarea = e.currentTarget;
+    const pos = textarea.selectionStart;
+    const text = textarea.value;
+    const beforeCursor = text.substring(0, pos);
+    const lines = beforeCursor.split('\n');
+    const currentLine = lines[lines.length - 1];
+    
+    let wordStart = currentLine.length - 1;
+    while (wordStart >= 0 && /[a-zA-Z0-9_.]/.test(currentLine[wordStart])) {
+      wordStart--;
+    }
+    
+    const word = currentLine.substring(wordStart + 1);
+    
+    if (word.length > 0) {
+      const filtered = getFilteredSuggestions(word);
+      setSuggestions(filtered.slice(0, 10));
+      setSelectedSuggestionIndex(-1);
+      
+      if (filtered.length > 0) {
+        const position = calculateSuggestionPosition();
+        setSuggestionPosition(position);
+      }
+    } else {
+      setSuggestions([]);
+      setSelectedSuggestionIndex(-1);
+    }
+  }, [onChange, highlightCode, getFilteredSuggestions, calculateSuggestionPosition]);
 
   const editorContent = (
     <div className={`flex flex-col h-full bg-card overflow-hidden ${fullScreen ? 'border-0 rounded-none' : 'rounded-md border border-card-border'}`}>
