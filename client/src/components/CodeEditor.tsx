@@ -152,6 +152,34 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
       return;
     }
 
+    // Ctrl+Shift+F toggles fullscreen
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'F') {
+      e.preventDefault();
+      onFullScreenChange?.(!fullScreen);
+      return;
+    }
+
+    // Ctrl+R resets code
+    if ((e.ctrlKey || e.metaKey) && e.key === 'r') {
+      e.preventDefault();
+      onReset();
+      return;
+    }
+
+    // Ctrl+Shift+T toggles tests (fullscreen only)
+    if (fullScreen && (e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'T') {
+      e.preventDefault();
+      onTestsToggle?.(!showTests);
+      return;
+    }
+
+    // Ctrl+Shift+G toggles instructions/tasks (fullscreen only)
+    if (fullScreen && (e.ctrlKey || e.metaKey) && e.shiftKey && e.key === 'G') {
+      e.preventDefault();
+      onInstructionsToggle?.(!showInstructions);
+      return;
+    }
+
     if (suggestions.length > 0) {
       if (e.key === 'ArrowDown') {
         e.preventDefault();
@@ -291,7 +319,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
       return;
     }
 
-  }, [code, onChange, onRun, suggestions, selectedSuggestionIndex, getLineIndentation]);
+  }, [code, onChange, onRun, onReset, suggestions, selectedSuggestionIndex, getLineIndentation, fullScreen, showTests, showInstructions, onFullScreenChange, onTestsToggle, onInstructionsToggle]);
 
   const insertSuggestion = useCallback((suggestion: string) => {
     const textarea = textareaRef.current;
@@ -337,6 +365,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
             onClick={onRun}
             disabled={isRunning}
             data-testid="button-run-tests"
+            title="Testleri çalıştır (Ctrl+Enter)"
           >
             <Play className="w-4 h-4 mr-1" />
             <span className="hidden sm:inline">{isRunning ? 'Çalışıyor...' : 'Testleri Çalıştır'}</span>
@@ -347,6 +376,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
             variant="ghost"
             onClick={onReset}
             data-testid="button-reset-code"
+            title="Kodu sıfırla (Ctrl+R)"
           >
             <RotateCcw className="w-4 h-4 mr-1" />
             <span className="hidden sm:inline">Sıfırla</span>
@@ -358,6 +388,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
                 variant={showTests ? "default" : "ghost"}
                 onClick={() => onTestsToggle?.(!showTests)}
                 data-testid="button-toggle-tests-fullscreen"
+                title="Testleri aç/kapat (Ctrl+Shift+T)"
               >
                 <span className="text-xs">📋 Testler</span>
               </Button>
@@ -366,6 +397,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
                 variant={showInstructions ? "default" : "ghost"}
                 onClick={() => onInstructionsToggle?.(!showInstructions)}
                 data-testid="button-toggle-instructions-fullscreen"
+                title="Görevleri aç/kapat (Ctrl+Shift+G)"
               >
                 <span className="text-xs">📝 Görevler</span>
               </Button>
@@ -380,7 +412,13 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
           <Button size="icon" variant="ghost" onClick={() => setFontSize(prev => Math.min(prev + 2, 24))} data-testid="button-zoom-in">
             <ZoomIn className="w-3 h-3 sm:w-4 sm:h-4" />
           </Button>
-          <Button size="icon" variant="ghost" onClick={() => onFullScreenChange?.(!fullScreen)} data-testid="button-fullscreen">
+          <Button 
+            size="icon" 
+            variant="ghost" 
+            onClick={() => onFullScreenChange?.(!fullScreen)} 
+            data-testid="button-fullscreen"
+            title="Tam ekran aç/kapat (Ctrl+Shift+F)"
+          >
             {fullScreen ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
           </Button>
         </div>
