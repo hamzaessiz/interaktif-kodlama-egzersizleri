@@ -1,9 +1,9 @@
 import type { Exercise, TestCase } from "@shared/schema";
-import { csharpExercises, validateCode as csharpValidateCode } from "./exercises-csharp";
+import { allCsharpExercises, validateCode as csharpValidateCode } from "./exercises-csharp";
 import { pythonExercises } from "./exercises-python";
 
 export const exercises: Exercise[] = [
-  ...csharpExercises,
+  ...allCsharpExercises,
   ...pythonExercises,
 ];
 

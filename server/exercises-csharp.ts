@@ -1,11 +1,12 @@
 import type { Exercise, TestCase } from "@shared/schema";
+import { csharpExercises } from "./exercises/csharp";
 
-export const csharpExercises: Exercise[] = [];
+export const allCsharpExercises: Exercise[] = csharpExercises;
 
 export function validateCode(exerciseId: string, code: string): TestCase[] {
   const results: TestCase[] = [];
   
-  const exercise = csharpExercises.find(e => e.id === exerciseId);
+  const exercise = allCsharpExercises.find(e => e.id === exerciseId);
   if (!exercise) return results;
   
   for (const testCase of exercise.testCases) {
