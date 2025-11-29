@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { 
   Sidebar, 
   SidebarContent, 
@@ -105,10 +105,18 @@ export default function ExerciseSidebar({ exercises, currentExerciseId, onSelect
     setOpenCategories(prev => ({ ...prev, [category]: !prev[category] }));
   };
 
-  // Auto-expand category when expandCategory prop changes
-  if (expandCategory && !openCategories[expandCategory]) {
-    setOpenCategories(prev => ({ ...prev, [expandCategory]: true }));
-  }
+  // Auto-expand selected category and close others when expandCategory prop changes
+  useEffect(() => {
+    if (expandCategory) {
+      setOpenCategories(prev => {
+        const newState: Record<Category, boolean> = {};
+        Object.keys(prev).forEach((cat) => {
+          newState[cat as Category] = cat === expandCategory;
+        });
+        return newState;
+      });
+    }
+  }, [expandCategory]);
 
   const difficultyOrder: Record<string, number> = { 'Kolay': 0, 'Orta': 1, 'Zor': 2 };
   
