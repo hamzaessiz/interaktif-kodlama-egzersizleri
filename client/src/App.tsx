@@ -18,6 +18,7 @@ import LoginPage from '@/pages/LoginPage';
 import AdminPanel from '@/pages/AdminPanel';
 
 import { fetchExercises, runTests, fetchProgress, saveCode, type ProgressData } from '@/lib/api';
+import { extractConsoleOutput } from '@/lib/consoleCapture';
 import type { Exercise, TestCase, Category } from '@shared/schema';
 
 function LearningPlatform() {
@@ -69,6 +70,7 @@ function LearningPlatform() {
   const [editorFullScreen, setEditorFullScreen] = useState(false);
   const [fullScreenShowInstructions, setFullScreenShowInstructions] = useState(false);
   const [fullScreenShowTests, setFullScreenShowTests] = useState(false);
+  const [consoleOutput, setConsoleOutput] = useState('');
 
   const { data: exercises = [], isLoading: exercisesLoading, refetch: refetchExercises } = useQuery<Exercise[]>({
     queryKey: ['/api/exercises'],
@@ -166,8 +168,11 @@ function LearningPlatform() {
 
   const handleRunTests = useCallback(() => {
     if (!currentExerciseId) return;
+    const language = currentExercise?.category?.startsWith('py_') ? 'python' : 'csharp';
+    const output = extractConsoleOutput(code, language);
+    setConsoleOutput(output);
     runTestsMutation.mutate({ exerciseId: currentExerciseId, code });
-  }, [currentExerciseId, code, runTestsMutation]);
+  }, [currentExerciseId, code, currentExercise, runTestsMutation]);
 
   const handleResetCode = useCallback(() => {
     if (currentExercise) {
@@ -368,6 +373,7 @@ function LearningPlatform() {
                   showTests={fullScreenShowTests}
                   onTestsToggle={setFullScreenShowTests}
                   language={currentExercise?.category?.startsWith('py_') ? 'python' : 'csharp'}
+                  consoleOutput={consoleOutput}
                 />
               </div>
 
@@ -435,6 +441,7 @@ function LearningPlatform() {
                       showTests={fullScreenShowTests}
                       onTestsToggle={setFullScreenShowTests}
                       language={currentExercise?.category?.startsWith('py_') ? 'python' : 'csharp'}
+                      consoleOutput={consoleOutput}
                     />
                   </div>
                 </div>

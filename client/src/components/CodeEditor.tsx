@@ -50,15 +50,17 @@ export interface CodeEditorProps {
   showTests?: boolean;
   onTestsToggle?: (show: boolean) => void;
   language?: 'python' | 'csharp';
+  consoleOutput?: string;
 }
 
-export default function CodeEditor({ code, onChange, onRun, onReset, isRunning = false, exerciseTitle, fullScreen = false, onFullScreenChange, variableNames = [], showInstructions = false, onInstructionsToggle, showTests = false, onTestsToggle, language = 'csharp' }: CodeEditorProps) {
+export default function CodeEditor({ code, onChange, onRun, onReset, isRunning = false, exerciseTitle, fullScreen = false, onFullScreenChange, variableNames = [], showInstructions = false, onInstructionsToggle, showTests = false, onTestsToggle, language = 'csharp', consoleOutput = '' }: CodeEditorProps) {
   const [fontSize, setFontSize] = useState(14);
   const [lineCount, setLineCount] = useState(1);
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [selectedSuggestionIndex, setSelectedSuggestionIndex] = useState(-1);
   const [suggestionPosition, setSuggestionPosition] = useState({ top: 0, left: 0 });
   const [syntaxErrors, setSyntaxErrors] = useState<Array<{ line: number; message: string; severity: string }>>([]);
+  const [showConsole, setShowConsole] = useState(true);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
 
   useEffect(() => {
@@ -384,28 +386,56 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
         </div>
       )}
 
-      {/* Editor Container */}
-      <div className="flex-1 flex overflow-hidden">
-        {/* Line Numbers */}
-        <div className="flex-shrink-0 select-none bg-sidebar/30 border-r border-card-border text-muted-foreground text-right text-xs sm:text-sm p-2 sm:p-3 font-mono overflow-hidden"
-          style={{ fontSize: `${fontSize}px`, lineHeight: '1.5', width: 'auto', minWidth: '2.5rem' }}>
-          {Array.from({ length: lineCount }, (_, i) => (
-            <div key={i} className="h-6">{i + 1}</div>
-          ))}
+      {/* Editor and Console Container */}
+      <div className="flex-1 flex flex-col overflow-hidden">
+        {/* Editor Area */}
+        <div className="flex-1 flex overflow-hidden">
+          {/* Line Numbers */}
+          <div className="flex-shrink-0 select-none bg-sidebar/30 border-r border-card-border text-muted-foreground text-right text-xs sm:text-sm p-2 sm:p-3 font-mono overflow-hidden"
+            style={{ fontSize: `${fontSize}px`, lineHeight: '1.5', width: 'auto', minWidth: '2.5rem' }}>
+            {Array.from({ length: lineCount }, (_, i) => (
+              <div key={i} className="h-6">{i + 1}</div>
+            ))}
+          </div>
+
+          {/* Code Area */}
+          <div className="flex-1 overflow-hidden">
+            <textarea
+              ref={textareaRef}
+              value={code}
+              onChange={handleInputChange}
+              onKeyDown={handleKeyDown}
+              className="w-full h-full p-2 sm:p-3 font-mono resize-none bg-background text-foreground outline-none text-sm"
+              style={{ fontSize: `${fontSize}px`, lineHeight: '1.5', margin: 0 }}
+              spellCheck={false}
+              data-testid="input-code-editor"
+            />
+          </div>
         </div>
 
-        {/* Code Area */}
-        <div className="flex-1 overflow-hidden">
-          <textarea
-            ref={textareaRef}
-            value={code}
-            onChange={handleInputChange}
-            onKeyDown={handleKeyDown}
-            className="w-full h-full p-2 sm:p-3 font-mono resize-none bg-background text-foreground outline-none text-sm"
-            style={{ fontSize: `${fontSize}px`, lineHeight: '1.5', margin: 0 }}
-            spellCheck={false}
-            data-testid="input-code-editor"
-          />
+        {/* Console Panel */}
+        <div className="border-t border-card-border bg-sidebar/30 max-h-40 flex flex-col">
+          <div className="flex items-center justify-between px-3 py-2 border-b border-card-border bg-sidebar/50">
+            <span className="text-xs font-semibold text-foreground">Konsol Çıktısı</span>
+            <Button
+              size="sm"
+              variant="ghost"
+              onClick={() => setShowConsole(!showConsole)}
+              className="h-6 w-6 p-0"
+              data-testid="button-toggle-console"
+            >
+              {showConsole ? '▼' : '▶'}
+            </Button>
+          </div>
+          {showConsole && (
+            <div className="flex-1 overflow-y-auto p-2 font-mono text-xs text-foreground bg-background">
+              {consoleOutput ? (
+                <pre className="whitespace-pre-wrap break-words">{consoleOutput}</pre>
+              ) : (
+                <span className="text-muted-foreground">Çıktı burada görünecek...</span>
+              )}
+            </div>
+          )}
         </div>
       </div>
 
