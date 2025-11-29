@@ -107,7 +107,7 @@ export async function registerRoutes(
     const visitorId = req.query.visitorId as string;
     
     try {
-      // Get all exercises from database + static file exercises
+      // Get all exercises from database only (database is source of truth)
       const dbExercises = await storage.getAllExercises();
       const converted = dbExercises.map((ex: any) => ({
         ...ex,
@@ -116,10 +116,8 @@ export async function registerRoutes(
         testCases: typeof ex.testCases === 'string' ? JSON.parse(ex.testCases) : ex.testCases,
       }));
       
-      // Combine with static exercises (avoid duplicates)
-      const dbIds = new Set(converted.map((e: any) => e.id));
-      const staticExercises = exercises.filter(e => !dbIds.has(e.id));
-      const allExercises = [...converted, ...staticExercises];
+      // Use only database exercises (no static combination)
+      const allExercises = converted;
       
       if (!visitorId) {
         return res.json(allExercises.map(e => ({ ...e, status: 'in_progress' as const })));
