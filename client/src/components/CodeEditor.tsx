@@ -434,16 +434,7 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
 
           {/* Code Area with Syntax Highlighting */}
           <div className="flex-1 overflow-hidden relative">
-            {/* Highlight Layer (behind) */}
-            <pre
-              ref={highlightRef}
-              className="absolute inset-0 font-mono resize-none m-0 overflow-hidden pointer-events-none bg-background"
-              style={{ fontSize: `${fontSize}px`, lineHeight: 1.5, padding: '0.5rem', margin: 0, top: 0, left: 0, right: 0, bottom: 0, zIndex: 0 }}
-            >
-              <code className="hljs" style={{ color: 'inherit' }}></code>
-            </pre>
-
-            {/* Textarea (on top, transparent) */}
+            {/* Textarea (bottom) */}
             <textarea
               ref={textareaRef}
               value={code}
@@ -455,11 +446,20 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
                   highlightRef.current.scrollLeft = e.currentTarget.scrollLeft;
                 }
               }}
-              className="absolute w-full h-full font-mono resize-none outline-none relative z-10"
-              style={{ fontSize: `${fontSize}px`, lineHeight: 1.5, padding: '0.5rem', margin: 0, backgroundColor: 'transparent', color: 'inherit', top: 0, left: 0, right: 0, bottom: 0 }}
+              className="absolute inset-0 w-full h-full font-mono resize-none outline-none"
+              style={{ fontSize: `${fontSize}px`, lineHeight: 1.5, padding: '0.5rem', margin: 0, backgroundColor: 'transparent', color: 'transparent', caretColor: 'currentColor', top: 0, left: 0, right: 0, bottom: 0, zIndex: 10, position: 'absolute' }}
               spellCheck={false}
               data-testid="input-code-editor"
             />
+
+            {/* Highlight Layer (on top, but behind text) */}
+            <pre
+              ref={highlightRef}
+              className="absolute inset-0 font-mono resize-none m-0 overflow-hidden pointer-events-none"
+              style={{ fontSize: `${fontSize}px`, lineHeight: 1.5, padding: '0.5rem', margin: 0, top: 0, left: 0, right: 0, bottom: 0, zIndex: 9, backgroundColor: 'transparent' }}
+            >
+              <code className="hljs" style={{ backgroundColor: 'transparent' }}></code>
+            </pre>
           </div>
         </div>
       </div>
