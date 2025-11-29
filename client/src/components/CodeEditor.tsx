@@ -438,35 +438,18 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
             ))}
           </div>
 
-          {/* Code Area with Syntax Highlighting */}
-          <div className="flex-1 overflow-hidden relative">
-            {/* Textarea (bottom) */}
-            <textarea
-              ref={textareaRef}
-              value={code}
-              onChange={handleInputChange}
-              onKeyDown={handleKeyDown}
-              onScroll={(e) => {
-                if (highlightRef.current) {
-                  highlightRef.current.scrollTop = e.currentTarget.scrollTop;
-                  highlightRef.current.scrollLeft = e.currentTarget.scrollLeft;
-                }
-              }}
-              className="absolute inset-0 w-full h-full font-mono resize-none outline-none"
-              style={{ fontSize: `${fontSize}px`, lineHeight: 1.5, padding: '0.5rem', margin: 0, backgroundColor: 'transparent', color: 'transparent', caretColor: 'currentColor', top: 0, left: 0, right: 0, bottom: 0, zIndex: 10, position: 'absolute' }}
-              spellCheck={false}
-              data-testid="input-code-editor"
-            />
-
-            {/* Highlight Layer (on top, but behind text) */}
-            <pre
-              ref={highlightRef}
-              className="absolute inset-0 font-mono resize-none m-0 overflow-hidden pointer-events-none"
-              style={{ fontSize: `${fontSize}px`, lineHeight: 1.5, padding: '0.5rem', margin: 0, top: 0, left: 0, right: 0, bottom: 0, zIndex: 9, backgroundColor: 'transparent', color: '#333' }}
-            >
-              <code></code>
-            </pre>
-          </div>
+          {/* Code Area with On-the-fly Syntax Highlighting */}
+          <div
+            ref={highlightRef}
+            className="flex-1 overflow-auto font-mono resize-none outline-none"
+            contentEditable
+            suppressContentEditableWarning
+            onInput={handleInputChange}
+            onKeyDown={handleKeyDown}
+            spellCheck={false}
+            data-testid="input-code-editor"
+            style={{ fontSize: `${fontSize}px`, lineHeight: 1.5, padding: '0.5rem', margin: 0, backgroundColor: 'transparent', whiteSpace: 'pre', wordWrap: 'break-word', overflowWrap: 'break-word' }}
+          />
         </div>
       </div>
 
