@@ -192,20 +192,6 @@ function LearningPlatform() {
     const language = isPython ? 'python' : 'csharp';
     
     if (isPython) {
-      // Set up input handler for Python input()
-      setInputHandler(async (prompt: string) => {
-        return new Promise((resolve) => {
-          setInputPrompt(prompt);
-          setShowInputField(true);
-          // Store resolve in window for the input handler to call
-          (window as any)._inputResolve = (value: string) => {
-            setShowInputField(false);
-            setInputPrompt('');
-            resolve(value);
-          };
-        });
-      });
-      
       toast({
         title: 'Python kodunu çalıştırıyor...',
         description: 'Lütfen bekleyin',
