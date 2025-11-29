@@ -47,6 +47,31 @@ function extractVariableValues(code: string, language: 'python' | 'csharp'): Rec
   return variables;
 }
 
+function evaluateSimpleExpression(expr: string, language: 'python' | 'csharp'): string | null {
+  try {
+    // Convert Python/C# boolean to JavaScript
+    let jsExpr = expr
+      .replace(/true/gi, 'true')
+      .replace(/false/gi, 'false')
+      .replace(/True/g, 'true')
+      .replace(/False/g, 'false');
+    
+    // Simple eval for basic expressions (arithmetic, comparisons)
+    // Only allow safe operations
+    if (/^[\d\s\(\)\+\-\*\/%<>=!&|.]+$/.test(jsExpr)) {
+      const result = Function('"use strict"; return (' + jsExpr + ')')();
+      if (typeof result === 'boolean') {
+        return result ? 'True' : 'False';
+      } else if (typeof result === 'number') {
+        return String(result);
+      }
+    }
+  } catch (e) {
+    // Ignore eval errors
+  }
+  return null;
+}
+
 function evaluateOutput(arg: string, variables: Record<string, string>, language: 'python' | 'csharp'): string {
   // Try variable lookup first
   if (variables[arg]) {
@@ -70,6 +95,12 @@ function evaluateOutput(arg: string, variables: Record<string, string>, language
   // Numbers
   if (!isNaN(Number(arg))) {
     return arg;
+  }
+
+  // Try simple expression evaluation (3>5, 10+2, etc)
+  const exprResult = evaluateSimpleExpression(arg, language);
+  if (exprResult !== null) {
+    return exprResult;
   }
 
   // Unknown - return as is
