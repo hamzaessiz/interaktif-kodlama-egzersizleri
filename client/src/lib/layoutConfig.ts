@@ -11,10 +11,11 @@ const DEFAULT_LAYOUT: LayoutConfig = {
   panelLayout: 'vertical',
   panelOrder: ['instructions', 'editor', 'console', 'tests'],
   panelSizes: {
-    instructions: 25,
-    editor: 35,
-    console: 15,
-    tests: 25,
+    instructions: 20,
+    editor: 50,
+    console: 30,
+    tests: 40,
+    left: 60,
   },
   collapsedPanels: [],
 };
