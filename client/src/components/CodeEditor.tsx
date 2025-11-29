@@ -80,11 +80,17 @@ export default function CodeEditor({ code, onChange, onRun, onReset, isRunning =
     }
     
     // Update syntax highlighting
-    if (highlightRef.current && highlightRef.current.firstChild) {
-      const codeEl = highlightRef.current.firstChild as HTMLElement;
-      codeEl.textContent = code;
-      codeEl.className = language === 'python' ? 'language-python hljs' : 'language-csharp hljs';
-      hljs.highlightElement(codeEl);
+    if (highlightRef.current) {
+      const codeEl = highlightRef.current.querySelector('code');
+      if (codeEl) {
+        codeEl.textContent = code;
+        codeEl.className = `hljs language-${language}`;
+        try {
+          hljs.highlightElement(codeEl);
+        } catch (e) {
+          console.log('Highlight error:', e);
+        }
+      }
     }
   }, [code, language]);
 
