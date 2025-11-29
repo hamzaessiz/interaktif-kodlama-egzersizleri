@@ -68,9 +68,10 @@ interface ExerciseSidebarProps {
   selectedLanguages?: ('csharp' | 'python')[];
   sidebarPosition?: 'left' | 'right';
   onLanguageChange?: (languages: ('csharp' | 'python')[]) => void;
+  expandCategory?: Category | null;
 }
 
-export default function ExerciseSidebar({ exercises, currentExerciseId, onSelectExercise, username, onLogout, selectedLanguages = ['csharp', 'python'], sidebarPosition = 'left', onLanguageChange }: ExerciseSidebarProps) {
+export default function ExerciseSidebar({ exercises, currentExerciseId, onSelectExercise, username, onLogout, selectedLanguages = ['csharp', 'python'], sidebarPosition = 'left', onLanguageChange, expandCategory }: ExerciseSidebarProps) {
   const [activeTab, setActiveTab] = useState<'csharp' | 'python'>(() => {
     if (selectedLanguages.includes('python') && !selectedLanguages.includes('csharp')) {
       return 'python';
@@ -103,6 +104,11 @@ export default function ExerciseSidebar({ exercises, currentExerciseId, onSelect
   const toggleCategory = (category: Category) => {
     setOpenCategories(prev => ({ ...prev, [category]: !prev[category] }));
   };
+
+  // Auto-expand category when expandCategory prop changes
+  if (expandCategory && !openCategories[expandCategory]) {
+    setOpenCategories(prev => ({ ...prev, [expandCategory]: true }));
+  }
 
   const difficultyOrder: Record<string, number> = { 'Kolay': 0, 'Orta': 1, 'Zor': 2 };
   

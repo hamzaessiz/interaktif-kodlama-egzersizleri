@@ -82,6 +82,7 @@ function LearningPlatform() {
   const [pendingCode, setPendingCode] = useState<string | null>(null);
   const [layoutConfig, setLayoutConfig] = useState<LayoutConfig>(() => loadLayoutConfig());
   const [showLayoutModal, setShowLayoutModal] = useState(false);
+  const [expandedCategory, setExpandedCategory] = useState<Category | null>(null);
 
   const { data: exercises = [], isLoading: exercisesLoading, refetch: refetchExercises } = useQuery<Exercise[]>({
     queryKey: ['/api/exercises'],
@@ -416,6 +417,7 @@ function LearningPlatform() {
     } else if (categoryExercises.length > 0) {
       setCurrentExerciseId(categoryExercises[0].id);
     }
+    setExpandedCategory(category);
     setShowDashboard(false);
   }, [exercises]);
 
@@ -522,6 +524,7 @@ function LearningPlatform() {
             selectedLanguages={selectedLanguages}
             sidebarPosition={layoutConfig.sidebarPosition}
             onLanguageChange={setSelectedLanguages}
+            expandCategory={expandedCategory}
           />
         )}
 
@@ -718,6 +721,7 @@ function LearningPlatform() {
             selectedLanguages={selectedLanguages}
             sidebarPosition={layoutConfig.sidebarPosition}
             onLanguageChange={setSelectedLanguages}
+            expandCategory={expandedCategory}
           />
         )}
       </div>
